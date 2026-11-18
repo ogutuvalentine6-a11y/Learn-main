@@ -1,9 +1,14 @@
 from functools import lru_cache
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    # Environment
+    ENV: str = "development"
+    COOKIE_SECURE: bool = False
+
     # Database — env names match legacy (MONGODB_URI)
     MONGODB_URI: str = "mongodb://localhost:27017/learn_db"
     DATABASE_NAME: str = "learn_db"
@@ -27,6 +32,17 @@ class Settings(BaseSettings):
     REDIS_URL: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @model_validator(mode="after")
+    def _enforce_production_secrets(self):
+        if self.ENV == "production":
+            if not self.JWT_SECRET or self.JWT_SECRET == "change-me-to-a-random-64-char-string":
+                raise ValueError("JWT_SECRET must be set to a strong secret in production")
+            if len(self.JWT_SECRET) < 32:
+                raise ValueError("JWT_SECRET must be at least 32 characters in production")
+            if not self.COOKIE_SECURE:
+                raise ValueError("COOKIE_SECURE must be true in production")
+        return self
 
 
 @lru_cache()

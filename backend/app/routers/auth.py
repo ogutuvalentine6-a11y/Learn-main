@@ -30,7 +30,7 @@ def _set_auth_cookie(response: Response, token: str) -> None:
         max_age=settings.ACCESS_TOKEN_EXPIRE_DAYS * 24 * 3600,
         httponly=True,
         samesite="lax",
-        secure=False,  # set True behind HTTPS in prod
+        secure=settings.COOKIE_SECURE,
         path="/",
     )
 
