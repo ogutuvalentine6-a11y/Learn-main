@@ -4,10 +4,44 @@ Environment must be set BEFORE importing app.* so Settings picks up
 the test database name. This avoids ever touching learn_db during tests.
 """
 import os
+from pymongo.uri_parser import parse_uri
+
+# ── Destructive test database safety guard ──
+# Tests drop the test database and clear collections.
+# Require an explicit opt-in and a local MongoDB server.
+if os.environ.get("LEARN_ALLOW_DESTRUCTIVE_TEST_DB") != "1":
+    raise RuntimeError(
+        "Refusing to run tests: set "
+        "LEARN_ALLOW_DESTRUCTIVE_TEST_DB=1 explicitly "
+        "to authorize destructive operations on the local test database."
+    )
 
 # ── Set test env FIRST — before any app imports ──
 os.environ["DATABASE_NAME"] = "learn_test"
 os.environ.setdefault("MONGODB_URI", "mongodb://localhost:27017")
+
+_test_uri = os.environ["MONGODB_URI"]
+
+try:
+    _parsed_uri = parse_uri(_test_uri)
+except Exception as exc:
+    raise RuntimeError(
+        "Refusing to run tests: MONGODB_URI could not be safely parsed."
+    ) from exc
+
+_allowed_test_hosts = {"localhost", "127.0.0.1", "::1"}
+_test_nodes = _parsed_uri.get("nodelist", [])
+
+if not _test_nodes or any(
+    host.strip("[]").lower() not in _allowed_test_hosts
+    for host, _port in _test_nodes
+):
+    raise RuntimeError(
+        "Refusing to run tests: destructive tests are permitted only "
+        "against localhost, 127.0.0.1, or ::1."
+    )
+
+print("TEST DATABASE SAFETY: local MongoDB only; database=learn_test")
 os.environ["JWT_SECRET"] = "test-secret-" + "x" * 52
 os.environ["PAYSTACK_SECRET_KEY"] = "sk_test_dummy"
 os.environ["CLOUDINARY_CLOUD_NAME"] = "test_cloud"
@@ -48,8 +82,33 @@ def _init_indexes():
     from app.core.config import get_settings
     s = get_settings()
 
+    # Independent safety barrier immediately before destructive operations.
+    if s.DATABASE_NAME != "learn_test":
+        raise RuntimeError(
+            "Refusing destructive tests: expected database 'learn_test', "
+            f"received {s.DATABASE_NAME!r}."
+        )
+
+    try:
+        parsed = parse_uri(s.MONGODB_URI)
+        nodes = parsed.get("nodelist", [])
+    except Exception as exc:
+        raise RuntimeError(
+            "Refusing destructive tests: database URI validation failed."
+        ) from exc
+
+    allowed_hosts = {"localhost", "127.0.0.1", "::1"}
+
+    if not nodes or any(
+        host.strip("[]").lower() not in allowed_hosts
+        for host, _port in nodes
+    ):
+        raise RuntimeError(
+            "Refusing destructive tests: database connection is not local."
+        )
+
     sync_client = MongoClient(s.MONGODB_URI)
-    sync_client.drop_database(s.DATABASE_NAME)
+    sync_client.drop_database("learn_test")
     db = sync_client[s.DATABASE_NAME]
 
     db.users.create_index("email", unique=True)
