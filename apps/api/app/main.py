@@ -82,6 +82,29 @@ app.include_router(study_assistant.router)
 from app.routers import meetings  # noqa: E402
 app.include_router(meetings.router)
 
+# ── Background workers (added 2026-11-26) ──
+# Self-disabling: any failure here is logged, never crashes the app.
+try:
+    import asyncio as _asyncio
+    from app.workers.scheduler import Job, scheduler
+    from app.workers.class_reminders import run as _class_reminders_run
+
+    scheduler.register(Job(
+        name="class_reminders",
+        interval_seconds=60,
+        fn=_class_reminders_run,
+    ))
+
+    @app.on_event("startup")
+    async def _start_workers():
+        scheduler.start()
+
+    @app.on_event("shutdown")
+    async def _stop_workers():
+        await scheduler.stop()
+except Exception as _e:  # noqa: BLE001
+    print(f"[workers] disabled: {_e}")
+
 
 if __name__ == "__main__":
     import uvicorn
