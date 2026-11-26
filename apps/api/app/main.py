@@ -78,6 +78,10 @@ async def health():
 from app.routers import study_assistant  # noqa: E402
 app.include_router(study_assistant.router)
 
+# ── WebRTC meeting signaling (added 2026-11-26) ──
+from app.routers import meetings  # noqa: E402
+app.include_router(meetings.router)
+
 
 if __name__ == "__main__":
     import uvicorn
