@@ -36,3 +36,17 @@ apps/web.bak-*/
 theme-backup-*/
 _legacy_nextjs/node_modules/
 videos/
+
+# Large/generated dirs that shouldn't be in git
+_legacy_nextjs/node_modules/
+**/node_modules/
+**/.next/
+**/.next.backup-*/
+apps/web/public_existing/
+videos/
+theme-backup-*/
+apps/api.snapshot-*/
+apps/web.bak-*/
+*.pyc
+__pycache__/
+*.log
