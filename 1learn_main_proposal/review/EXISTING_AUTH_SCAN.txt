@@ -1,0 +1,275 @@
+=== A. Size of existing auth-related files ===
+   95 apps/api/app/dependencies.py
+   43 apps/api/app/core/security.py
+   91 apps/api/app/models/user.py
+  141 apps/api/app/routers/auth.py
+  250 apps/api/app/routers/admin.py
+  274 apps/api/app/routers/guardian.py
+  894 total
+
+=== B. Roles / enums defined in existing code ===
+apps/api/app/models/user.py:58:    role: Role = "student"
+apps/api/app/models/user.py:71:    role: Role
+apps/api/app/models/user.py:83:    role: Role
+
+=== C. dependencies.py (redacted) ===
+from typing import Optional
+
+from bson import ObjectId
+from fastapi import Cookie, Depends, HTTPException, Request, status
+from fastapi.security import OAuth2PasswordBearer
+
+from app.core.config import get_settings
+from app.core.security import decode_token
+from app.db.mongodb import get_database
+from app.services.rate_limiter import enforce
+from app.models.user import UserInDB
+
+settings = get_settings()
+
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl=<REDACTED>
+)
+
+
+async def get_current_user(
+    token_cookie: <REDACTED>
+    token_bearer: <REDACTED>
+) -> UserInDB:
+    token = <REDACTED>
+    if not token:<REDACTED>
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    payload = decode_token(token)
+    if not payload or "id" not in payload:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    try:
+        user_id = ObjectId(payload["id"])
+    except Exception:
+        raise HTTPException(status_code=401, detail="Invalid user id")
+
+    doc = await get_database().users.find_one({"_id": user_id})
+    if not doc:
+        raise HTTPException(status_code=401, detail="User not found")
+    if doc.get("status") == "blocked":
+        raise HTTPException(status_code=403, detail="Account blocked")
+
+    doc["_id"] = str(doc["_id"])
+    return UserInDB(**doc)
+
+
+def require_role(*roles: str):
+    """Usage: Depends(require_role('admin')) or Depends(require_role('staff','admin'))."""
+    async def checker(current: UserInDB = Depends(get_current_user)) -> UserInDB:
+        if current.role not in roles:
+            raise HTTPException(status_code=403, detail="Forbidden")
+        return current
+    return checker
+
+
+async def write_rate_guard(request: Request) -> None:
+    """Dependency: reject with 429 if this IP exceeds 20 writes/minute."""
+    if not await enforce("write", request):
+        raise HTTPException(status_code=429, detail="Too many write requests")
+
+async def get_optional_user(
+    token_cookie: <REDACTED>
+    token_bearer: <REDACTED>
+) -> Optional[UserInDB]:
+    """Like get_current_user, but returns None instead of raising 401.
+
+    Use this for endpoints that are public but enrich output when a
+    user is authenticated (e.g. public reels feed, resource library).
+    """
+    token = <REDACTED>
+    if not token:<REDACTED>
+        return None
+    payload = decode_token(token)
+    if not payload or "id" not in payload:
+        return None
+    try:
+        user_id = ObjectId(payload["id"])
+    except Exception:
+        return None
+    doc = await get_database().users.find_one({"_id": user_id})
+    if not doc:
+        return None
+    if doc.get("status") == "blocked":
+        return None
+    doc["_id"] = str(doc["_id"])
+    return UserInDB(**doc)
+
+
+=== D. core/security.py: function signatures only ===
+1:from datetime import datetime, timedelta, timezone
+3:import bcrypt
+4:from jose import jwt
+6:from app.core.config import get_settings
+13:def hash_password(password: <REDACTED>
+14:    return bcrypt.hashpw(
+15:        password.encode("utf-8"), bcrypt.gensalt(rounds=BCRYPT_ROUNDS)
+19:def verify_password(plain: str, hashed: str) -> bool:
+21:        return bcrypt.checkpw(plain.encode("utf-8"), hashed.encode("utf-8"))
+26:def create_access_token(user_id: str, role: str, email: str) -> str:
+36:    return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.ALGORITHM)
+39:def decode_token(token: <REDACTED>
+41:        return jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.ALGORITHM])
+
+=== E. Route-level protection per router (Depends / require_*) ===
+academic.py: routes=13 auth_depends=8
+admin.py: routes=7 auth_depends=7
+admissions.py: routes=6 auth_depends=4
+analytics.py: routes=6 auth_depends=6
+assignments.py: routes=7 auth_depends=7
+attendance.py: routes=7 auth_depends=7
+auth.py: routes=5 auth_depends=2
+certificates.py: routes=3 auth_depends=3
+community.py: routes=12 auth_depends=12
+courses.py: routes=4 auth_depends=3
+finance.py: routes=6 auth_depends=6
+gamification.py: routes=2 auth_depends=1
+guardian.py: routes=6 auth_depends=6
+homepage.py: routes=3 auth_depends=2
+__init__.py: routes=0 auth_depends=0
+jobs.py: routes=7 auth_depends=5
+learning.py: routes=6 auth_depends=5
+live.py: routes=8 auth_depends=8
+media.py: routes=3 auth_depends=3
+modules.py: routes=8 auth_depends=5
+notifications.py: routes=4 auth_depends=4
+payments.py: routes=3 auth_depends=2
+public_api.py: routes=5 auth_depends=0
+public.py: routes=1 auth_depends=0
+quizzes.py: routes=8 auth_depends=8
+reels.py: routes=9 auth_depends=7
+resources.py: routes=7 auth_depends=5
+search.py: routes=1 auth_depends=0
+timetable.py: routes=7 auth_depends=5
+uploads.py: routes=3 auth_depends=3
+welfare.py: routes=8 auth_depends=8
+
+=== F. Tenant / institution fields in models ===
+
+=== G. Database layer ===
+apps/api/app/db:
+__init__.py
+migrations
+mongodb.py
+__pycache__
+
+apps/api/app/db/migrations:
+apps/api/requirements.txt:3:motor==3.7.1
+
+=== H. Audit logging present? ===
+apps/api/app/models/invoice.py
+apps/api/app/models/__pycache__/invoice.cpython-314.pyc
+
+=== I. Rate limiting / MFA / CORS / cookies ===
+apps/api/app/services/rate_limiter.py:1:"""Rate limiter matching legacy lib/rate-limit.ts.
+apps/api/app/main.py:2:from fastapi.middleware.cors import CORSMiddleware
+apps/api/app/main.py:38:    CORSMiddleware,
+apps/api/app/main.py:39:    allow_origins=[settings.FRONTEND_URL, "http://localhost:3000"],
+apps/api/app/dependencies.py:10:from app.services.rate_limiter import enforce
+apps/api/app/routers/auth.py:19:from app.services.rate_limiter import enforce
+apps/api/app/routers/auth.py:31:        httponly=True,
+apps/api/app/routers/auth.py:32:        samesite="lax",
+apps/api/app/routers/community.py:61:# -- rate-limited via dependency in signature --
+apps/api/app/routers/community.py:220:# -- rate-limited via dependency in signature --
+apps/api/app/routers/community.py:286:# -- rate-limited via dependency in signature --
+apps/api/app/routers/uploads.py:13:from app.services.rate_limiter import enforce
+apps/api/app/routers/public_api.py:4:list, certificate verification. All read-only, all rate-limited by
+
+=== J. Deleted legacy files: do equivalents exist in apps/web? ===
+NO COPY in apps/web  <-  _legacy_nextjs/_archived/e2e/auth-flow.spec.ts
+NO COPY in apps/web  <-  _legacy_nextjs/_archived/e2e/public-pages.spec.ts
+NO COPY in apps/web  <-  _legacy_nextjs/_archived/playwright.config.ts
+NO COPY in apps/web  <-  _legacy_nextjs/e2e_selenium.py
+NO COPY in apps/web  <-  _legacy_nextjs/public/icon-192.svg
+NO COPY in apps/web  <-  _legacy_nextjs/public/icon-512.svg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/christian-agbede-vBHL9r3332A-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/classroom-learning.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/collaborative-learning.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/dan-meyers-0AgtPoAARtE-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/desiray-green-d-CVlBe5G0g-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/hero-classroom.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/irewolede-PvwdlXqo85k-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/james-baltz-jAt6cN6zl8M-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/james-baltz-YbBWmI4hZys-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/library-study-support.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/marios-gkortsilas-hGzbN1vy_CA-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/pexels-katerina-holmes-5905560.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/pexels-max-fischer-5212329.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/pexels-max-fischer-5212363.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/pexels-mikhail-nilov-9159087.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/pexels-tima-miroshnichenko-5427831.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/pexels-yankrukov-8617888.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/shubham-sharan-Z-fq3wBVfMU-unsplash.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/images/education/teacher-helping.jpg
+NO COPY in apps/web  <-  _legacy_nextjs/public/manifest.json
+NO COPY in apps/web  <-  _legacy_nextjs/public/offline.html
+NO COPY in apps/web  <-  _legacy_nextjs/public/sw.js
+NO COPY in apps/web  <-  _legacy_nextjs/README.md
+NO COPY in apps/web  <-  _legacy_nextjs/verify_pwa.sh
+present in apps/web  <-  _legacy_nextjs/app/globals.css
+present in apps/web  <-  _legacy_nextjs/components/CourseCard.tsx
+present in apps/web  <-  _legacy_nextjs/components/FileUploader.tsx
+present in apps/web  <-  _legacy_nextjs/components/FooterMega.tsx
+present in apps/web  <-  _legacy_nextjs/components/Footer.tsx
+present in apps/web  <-  _legacy_nextjs/components/InstallPrompt.tsx
+present in apps/web  <-  _legacy_nextjs/components/LanguageSelector.tsx
+present in apps/web  <-  _legacy_nextjs/components/layout/AppShell.tsx
+present in apps/web  <-  _legacy_nextjs/components/layout/icons.tsx
+present in apps/web  <-  _legacy_nextjs/components/Layout.tsx
+present in apps/web  <-  _legacy_nextjs/components/Modal.tsx
+present in apps/web  <-  _legacy_nextjs/components/Navbar.tsx
+present in apps/web  <-  _legacy_nextjs/components/PaymentButton.tsx
+present in apps/web  <-  _legacy_nextjs/components/QuizTimer.tsx
+present in apps/web  <-  _legacy_nextjs/components/SearchPalette.tsx
+present in apps/web  <-  _legacy_nextjs/components/SessionStepper.tsx
+present in apps/web  <-  _legacy_nextjs/components/Sidebar.tsx
+present in apps/web  <-  _legacy_nextjs/components/StatusBadge.tsx
+present in apps/web  <-  _legacy_nextjs/contexts/LanguageContext.tsx
+present in apps/web  <-  _legacy_nextjs/emails/CertificateEmail.tsx
+present in apps/web  <-  _legacy_nextjs/emails/VerificationEmail.tsx
+present in apps/web  <-  _legacy_nextjs/.env.local.example
+present in apps/web  <-  _legacy_nextjs/lib/auth.ts
+present in apps/web  <-  _legacy_nextjs/lib/cloudinary.ts
+present in apps/web  <-  _legacy_nextjs/lib/i18n.ts
+present in apps/web  <-  _legacy_nextjs/lib/logger.ts
+present in apps/web  <-  _legacy_nextjs/lib/mongodb.ts
+present in apps/web  <-  _legacy_nextjs/lib/paystack.ts
+present in apps/web  <-  _legacy_nextjs/lib/rate-limit.ts
+present in apps/web  <-  _legacy_nextjs/lib/resend.ts
+present in apps/web  <-  _legacy_nextjs/lib/validators.ts
+present in apps/web  <-  _legacy_nextjs/middleware.ts
+present in apps/web  <-  _legacy_nextjs/models/Certificate.ts
+present in apps/web  <-  _legacy_nextjs/models/Course.ts
+present in apps/web  <-  _legacy_nextjs/models/Enrollment.ts
+present in apps/web  <-  _legacy_nextjs/models/Log.ts
+present in apps/web  <-  _legacy_nextjs/models/Payment.ts
+present in apps/web  <-  _legacy_nextjs/models/Progress.ts
+present in apps/web  <-  _legacy_nextjs/models/Session.ts
+present in apps/web  <-  _legacy_nextjs/models/StaffAssignment.ts
+present in apps/web  <-  _legacy_nextjs/models/User.ts
+present in apps/web  <-  _legacy_nextjs/next.config.js
+present in apps/web  <-  _legacy_nextjs/package.json
+present in apps/web  <-  _legacy_nextjs/package-lock.json
+present in apps/web  <-  _legacy_nextjs/pages/about.tsx
+present in apps/web  <-  _legacy_nextjs/pages/academic-calendar.tsx
+present in apps/web  <-  _legacy_nextjs/pages/admin/admissions.tsx
+present in apps/web  <-  _legacy_nextjs/pages/admin/analytics.tsx
+present in apps/web  <-  _legacy_nextjs/pages/admin/assign-staff.tsx
+present in apps/web  <-  _legacy_nextjs/pages/admin/calendar.tsx
+
+Legacy deleted count: 184
+Legacy dir still on disk? _legacy_nextjs
+Legacy copy in _archive?  _archived e2e_selenium.py README_legacy.md test-results tsconfig.tsbuildinfo 

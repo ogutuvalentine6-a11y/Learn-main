@@ -1,0 +1,372 @@
+=== A. sizes ===
+  113 apps/api/app/core/policy_adapter.py
+  272 apps/api/app/core/tenant.py
+  221 apps/api/app/routers/institutions.py
+  136 apps/api/app/routers/work_items.py
+   61 apps/api/app/models/institution.py
+  803 total
+
+=== B. policy_adapter.py (first 140 lines) ===
+"""Shadow policy adapter for the existing role model.
+
+This module builds verified, least-privilege policy context and records
+disagreements. It does not widen or replace existing authorization yet.
+"""
+from datetime import datetime, timezone
+from typing import Literal
+
+from bson import ObjectId
+
+from app.db.mongodb import get_database
+from app.services.logger import log_action
+from app.policy_engine import (
+    Action, Principal, Resource, Role, Scope, ScopeNode,
+    TargetContext, Sensitivity, evaluate,
+)
+
+Role = Literal["student", "staff", "admin", "guardian"]
+
+def map_role(role: str) -> str:
+    return {
+        "student": "student",
+        "staff": "lecturer",
+        "admin": "platform_admin",
+        "guardian": "parent",
+    }.get(role, "")
+
+async def build_shadow_context(user_id: str, resource: str, action: str) -> dict:
+    """Build context only from the authenticated DB record and course assignments."""
+    try:
+        oid = ObjectId(user_id)
+    except Exception:
+        return {"allowed": False, "reason": "invalid_principal"}
+
+    doc = await get_database().users.find_one({"_id": oid})
+    if not doc:
+        return {"allowed": False, "reason": "unknown_principal"}
+
+    assignments = await get_database().staffassignments.find(
+        {"staffId": oid}
+    ).to_list(length=200)
+    course_ids = [str(a["courseId"]) for a in assignments if a.get("courseId")]
+
+    return {
+        "allowed": doc.get("status") == "active",
+        "reason": "verified_db_principal",
+        "policy_role": map_role(doc.get("role", "")),
+        "course_scope": course_ids,
+        "account_verified": bool(doc.get("emailVerified", False)),
+        "shadow": True,
+        "resource": resource,
+        "action": action,
+    }
+
+async def evaluate_shadow_decision(
+    user_id: str,
+    legacy_role: str,
+    resource: str,
+    action: str,
+    *,
+    institution_id: str | None = None,
+) -> dict:
+    """Evaluate the existing policy engine in shadow mode only."""
+    try:
+        policy_role = Role(map_role(legacy_role))
+        policy_resource = Resource(resource)
+        policy_action = Action(action)
+    except (ValueError, TypeError):
+        return {"allowed": False, "code": "deny_invalid_input", "shadow": True}
+
+    anchors = ()
+    if institution_id:
+        anchors = (ScopeNode(Scope.INSTITUTION, institution_id),)
+
+    principal = Principal(
+        user_id=user_id,
+        role=policy_role,
+        anchors=anchors,
+        account_active=True,
+        account_verified=True,
+    )
+    target = TargetContext(
+        resource=policy_resource,
+        scope_chain=anchors,
+        chain_verified=bool(institution_id),
+        sensitivity=Sensitivity.INTERNAL,
+    ) if institution_id else None
+
+    decision = evaluate(
+        principal,
+        policy_resource,
+        policy_action,
+        target,
+        now=datetime.now(timezone.utc),
+    )
+    return {
+        "allowed": decision.allowed,
+        "code": decision.code.value,
+        "shadow": True,
+        "policy_version": decision.policy_version,
+    }
+
+
+async def record_shadow_decision(*, actor_id: str, decision: dict, target: str) -> None:
+    await log_action(
+        actorId=actor_id,
+        action="policy_shadow_decision",
+        target=target,
+        meta={
+            **decision,
+            "evaluatedAt": datetime.now(timezone.utc).isoformat(),
+        },
+    )
+
+=== C. tenant.py (first 100 lines) ===
+from datetime import datetime, timezone
+
+from bson import ObjectId
+from fastapi import HTTPException, status
+
+from app.db.mongodb import get_database
+from app.models.user import UserInDB
+from app.policy_engine import (
+    Action, MFA, Principal, Resource, Role, Scope, ScopeNode,
+    Sensitivity, TargetContext, evaluate,
+)
+
+
+async def get_active_memberships(user_id: str) -> list[dict]:
+    return await get_database().institution_memberships.find({
+        "userId": ObjectId(user_id),
+        "status": "active",
+    }).to_list(length=500)
+
+
+async def require_user_institution_access(
+    user_id: str,
+    institution_id: str,
+) -> dict:
+    """Return an active direct/ancestor membership for a specific user."""
+    try:
+        target_oid = ObjectId(institution_id)
+        user_oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user or institution id")
+
+    db = get_database()
+    user = await db.users.find_one({"_id": user_oid, "status": "active"})
+    if not user:
+        raise HTTPException(status_code=404, detail="Active user not found")
+    target = await db.institutions.find_one({"_id": target_oid, "status": "active"})
+    if not target:
+        raise HTTPException(status_code=404, detail="Institution not found")
+
+    for membership in await get_active_memberships(str(user_oid)):
+        anchor = membership["institutionId"]
+        if anchor == target_oid or str(anchor) in target.get("ancestorIds", []):
+            return membership
+
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Outside institution scope")
+
+
+async def require_course_membership(user_id: str, course_id: str) -> dict:
+    """Require a user's active membership in a course's institution, if scoped."""
+    try:
+        course_oid = ObjectId(course_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid courseId")
+
+    course = await get_database().courses.find_one({"_id": course_oid})
+    if not course:
+        raise HTTPException(status_code=404, detail="Course not found")
+    institution_id = course.get("institutionId")
+    if not institution_id:
+        return {}
+    return await require_user_institution_access(user_id, str(institution_id))
+
+
+async def accessible_course_ids_for_user(
+    user_id: str,
+    course_ids: list[ObjectId],
+) -> list[ObjectId]:
+    """Return candidate courses whose institution is active and user-accessible."""
+    if not course_ids:
+        return []
+    try:
+        user_oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user id")
+
+    db = get_database()
+    user = await db.users.find_one(
+        {"_id": user_oid, "status": "active"},
+        {"_id": 1, "role": 1},
+    )
+    if not user:
+        raise HTTPException(status_code=404, detail="Active user not found")
+
+    memberships = await get_active_memberships(str(user_oid))
+    allowed_membership_roles = {
+        "student": {"student"},
+        "staff": {
+            "staff", "teacher", "lecturer",
+            "institution_admin", "campus_admin", "department_admin",
+        },
+        "guardian": {"parent"},
+    }.get(user.get("role"))
+    institution_ids = {
+        membership["institutionId"]
+        for membership in memberships
+        if allowed_membership_roles is None
+        or membership.get("role") in allowed_membership_roles
+    }
+    active_institutions = await db.institutions.find({
+        "_id": {"$in": list(institution_ids)},
+
+=== D1. how routers use the engine (enforce vs shadow?) ===
+apps/api/app/routers/resources.py:14:from app.core.tenant import require_course_access, require_policy_and_course_access
+apps/api/app/routers/resources.py:93:                Resource.LIBRARY_ITEM,
+apps/api/app/routers/resources.py:94:                Action.CREATE,
+apps/api/app/routers/resources.py:251:            Resource.LIBRARY_ITEM,
+apps/api/app/routers/resources.py:252:            Action.READ,
+apps/api/app/routers/quizzes.py:20:from app.core.tenant import require_course_access, require_policy_and_course_access
+apps/api/app/routers/quizzes.py:162:        await require_policy_and_course_access(auth, str(q["courseId"]), Resource.COURSE, Action.READ)
+apps/api/app/routers/quizzes.py:200:    await require_policy_and_course_access(auth, str(q["courseId"]), Resource.ASSESSMENT, Action.READ)
+apps/api/app/routers/quizzes.py:266:    # Server-enforced timer
+grep: apps/api/app/core/__pycache__/policy_adapter.cpython-314.pyc: binary file matches
+apps/api/app/core/policy_adapter.py:28:async def build_shadow_context(user_id: str, resource: str, action: str) -> dict:
+apps/api/app/core/policy_adapter.py:50:        "shadow": True,
+apps/api/app/core/policy_adapter.py:55:async def evaluate_shadow_decision(
+apps/api/app/core/policy_adapter.py:63:    """Evaluate the existing policy engine in shadow mode only."""
+apps/api/app/core/policy_adapter.py:69:        return {"allowed": False, "code": "deny_invalid_input", "shadow": True}
+apps/api/app/core/policy_adapter.py:99:        "shadow": True,
+apps/api/app/core/policy_adapter.py:104:async def record_shadow_decision(*, actor_id: str, decision: dict, target: str) -> None:
+apps/api/app/core/policy_adapter.py:107:        action="policy_shadow_decision",
+
+=== D2. F-05/F-06 search.py ===
+11:from app.services.rate_limiter import enforce
+23:    if not await enforce("general", request):
+26:    regex = {"$regex": re.escape(q), "$options": "i"}
+39:        "$or": [{"title": regex}, {"description": regex}],
+51:        "$or": [{"fullName": regex}, {"fieldOfStudy": regex}],
+63:        "$or": [{"title": regex}, {"description": regex}],
+75:        "$or": [{"title": regex}, {"description": regex}],
+87:        "$or": [{"title": regex}, {"company": regex}, {"description": regex}],
+
+=== D3. F-14 get_client_ip ===
+75:def get_client_ip(request: Request) -> str:
+76-    direct_ip = request.client.host if request.client else "unknown"
+77-    trusted = {
+78-        value.strip()
+79-        for value in settings.TRUSTED_PROXY_IPS.split(",")
+80-        if value.strip()
+81-    }
+82-    fwd = request.headers.get("x-forwarded-for")
+83-    if fwd and direct_ip in trusted:
+84-        hops = [value.strip() for value in fwd.split(",") if value.strip()]
+85-        if hops:
+86-            return hops[-1]
+87-    return direct_ip
+88-
+89-
+90-async def general_limit(ip: str) -> bool:
+91-    return await _check(f"rl:general:{ip}", 30, 60)
+
+=== D4. F-04/F-09 public_api.py ===
+14:from app.services.rate_limiter import enforce
+33:    filt: dict = {"isActive": True}
+59:            "isActive": c.get("isActive", True),
+73:        {"role": "staff", "status": "active"},
+74:        {"password": 0},
+80:            "createdBy": u["_id"], "isActive": True,
+84:            "fullName": u.get("fullName", ""),
+102:    u = await db.users.find_one({"_id": oid, "role": "staff"}, {"password": 0})
+107:    async for c in db.courses.find({"createdBy": oid, "isActive": True}).limit(20):
+117:        "fullName": u.get("fullName", ""),
+133:            "status": "scheduled",
+167:    if not await enforce("general", request):
+170:    cert = await db.certificates.find_one({"certificateId": certificate_id})
+175:        {"_id": cert["studentId"]}, {"fullName": 1},
+181:        "certificateId": cert["certificateId"],
+182:        "studentName": student.get("fullName", "") if student else "",
+
+=== D5. F-01/F-02 admin.py ===
+9:from app.dependencies import require_role
+13:from app.services.logger import log_action
+31:async def admin_users(admin: UserInDB = Depends(require_role("admin"))):
+32:    await log_action(actorId=admin.id, action="admin_user_list", target="users")
+33:    cursor = get_database().users.find({}).sort("createdAt", -1)
+52:    admin: UserInDB = Depends(require_role("admin")),
+70:    await log_action(
+87:    admin: UserInDB = Depends(require_role("admin")),
+91:    result = await db.users.delete_one({"_id": _oid(payload.userId, "userId")})
+94:    await log_action(
+115:    admin: UserInDB = Depends(require_role("admin")),
+144:    await log_action(
+154:async def admin_logs(_: UserInDB = Depends(require_role("admin"))):
+155:    cursor = get_database().logs.find({}).sort("createdAt", -1).limit(500)
+175:    admin: UserInDB = Depends(require_role("admin")),
+184:    await log_action(
+201:    admin: UserInDB = Depends(require_role("admin")),
+237:    await log_action(
+
+=== D6. F-07 guardian.py ===
+162:    temp_password = <REDACTED>
+207:        "tempPassword": temp_password,
+
+=== D7. F-03 sessions/MFA (names only) ===
+apps/api/app/dependencies.py:45:    sid = payload.get("sid")
+apps/api/app/dependencies.py:46:    if not sid:
+apps/api/app/dependencies.py:47:        raise HTTPException(status_code=401, detail="Server-side session required")
+apps/api/app/dependencies.py:48:    session = await get_database().auth_sessions.find_one({"sessionId": sid, "userId": user_id})
+apps/api/app/dependencies.py:49:    if not session or session.get("revokedAt") is not None:
+apps/api/app/dependencies.py:50:        raise HTTPException(status_code=401, detail="Session revoked")
+apps/api/app/dependencies.py:51:    if session.get("mfaPending") is True or session.get("mfaVerified") is False:
+apps/api/app/dependencies.py:52:        raise HTTPException(status_code=401, detail="MFA verification required")
+apps/api/app/dependencies.py:53:    expires_at = session.get("expiresAt")
+apps/api/app/dependencies.py:104:    sid = payload.get("sid")
+apps/api/app/dependencies.py:105:    if not sid:
+apps/api/app/dependencies.py:107:    session = await get_database().auth_sessions.find_one({"sessionId": sid, "userId": user_id})
+apps/api/app/dependencies.py:108:    if not session or session.get("revokedAt") is not None:
+apps/api/app/dependencies.py:110:    if session.get("mfaPending") is True or session.get("mfaVerified") is False:
+apps/api/app/dependencies.py:112:    expires_at = session.get("expiresAt")
+apps/api/app/core/security.py:31:def create_access_token(user_id: str, role: str, email: str, session_id: str | None = None) -> str:
+apps/api/app/core/security.py:38:        "sid": session_id,
+apps/api/app/core/security.py:49:def create_session_id() -> str:
+apps/api/app/core/security.py:57:def create_totp_secret() -> str:
+apps/api/app/core/security.py:67:def totp(secret: <REDACTED>
+apps/api/app/core/security.py:76:def verify_totp(secret: <REDACTED>
+apps/api/app/core/security.py:80:    return any(hmac.compare_digest(totp(secret, now + (step * 30)), code) for step in (-1, 0, 1))
+
+=== D8. config values that are not secrets ===
+COOKIE_SECURE: bool = False
+ACCESS_TOKEN_EXPIRE_DAYS: int = 7
+COOKIE_SECURE:
+
+=== E. docs/engineering (names, sizes, dates) ===
+total 168
+-rw-rw-r-- 1 valentine valentine  1324 2026-11-19 12:18 ARCHITECTURE_DECISION_RECORDS.md
+-rw-rw-r-- 1 valentine valentine  2235 2026-11-20 16:50 AUTHENTICATION_MFA_REPORT.md
+drwxrwxr-x 2 valentine valentine  4096 2026-11-19 13:22 _evidence
+-rw-rw-r-- 1 valentine valentine   966 2026-11-19 12:18 INTEGRATION_STATUS.md
+-rw-rw-r-- 1 valentine valentine  1877 2026-11-19 12:18 PHASE_2_REPOSITORY_ASSESSMENT.md
+-rw-rw-r-- 1 valentine valentine  1129 2026-11-19 13:33 PHASE_3_1_TEST_REPORT.md
+-rw-rw-r-- 1 valentine valentine  1120 2026-11-19 13:06 PHASE_3_SECURITY_FIX_REPORT.md
+-rw-rw-r-- 1 valentine valentine  1057 2026-11-19 16:23 PHASE_4_2_2_FINAL_REPORT.md
+-rw-rw-r-- 1 valentine valentine  6047 2026-11-20 16:50 PHASE_4_2_3_EXECUTION_REPORT.md
+-rw-rw-r-- 1 valentine valentine  7826 2026-11-20 16:50 PHASE_4_2_4_EXECUTION_REPORT.md
+-rw-rw-r-- 1 valentine valentine 26720 2026-11-20 16:50 PHASE_4_2_4_ROUTE_AUTH_INVENTORY.md
+-rw-rw-r-- 1 valentine valentine  1211 2026-11-19 16:03 PHASE_4_2_EXECUTION_LOG.md
+-rw-rw-r-- 1 valentine valentine  1882 2026-11-19 14:37 PHASE_4_BACKEND_SOURCE_OF_TRUTH.md
+-rw-rw-r-- 1 valentine valentine  2171 2026-11-19 14:36 PHASE_4_FINAL_REPORT.md
+-rw-rw-r-- 1 valentine valentine 26276 2026-11-20 16:50 PHASE_4_ROUTE_INVENTORY.md
+-rw-rw-r-- 1 valentine valentine  4200 2026-11-20 16:50 POLICY_ENFORCEMENT_REPORT.md
+-rw-rw-r-- 1 valentine valentine  1373 2026-11-19 14:36 PRODUCTION_READINESS_REPORT.md
+-rw-rw-r-- 1 valentine valentine  3767 2026-11-20 16:50 REMAINING_GAPS.md
+-rw-rw-r-- 1 valentine valentine  1520 2026-11-19 13:06 REMAINING_IMPLEMENTATION_GAPS.md
+-rw-rw-r-- 1 valentine valentine  2233 2026-11-19 14:38 REPOSITORY_COMPLETION_REGISTER.md
+-rw-rw-r-- 1 valentine valentine  4675 2026-11-20 21:10 REPOSITORY_STRUCTURE.txt
+-rw-rw-r-- 1 valentine valentine  2261 2026-11-19 15:15 SECURITY_ASSESSMENT.md
+-rw-rw-r-- 1 valentine valentine  2658 2026-11-20 16:50 SECURITY_FIX_REPORT.md
+-rw-rw-r-- 1 valentine valentine  5665 2026-11-20 16:50 TENANT_ISOLATION_REPORT.md
+-rw-rw-r-- 1 valentine valentine  1733 2026-11-19 14:36 TESTING_AND_VERIFICATION_REPORT.md

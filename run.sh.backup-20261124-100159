@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -f .env ] || cp .env.example .env
+
+# --- Frontend: prefer apps/web if it exists, else _legacy_nextjs ---
+if [ -d apps/web ] && [ -f apps/web/package.json ]; then
+  WEB_DIR=apps/web
+elif [ -d _legacy_nextjs ] && [ -f _legacy_nextjs/package.json ]; then
+  WEB_DIR=_legacy_nextjs
+else
+  echo "⚠️  No Next.js app found (neither apps/web nor _legacy_nextjs has package.json)"; WEB_DIR=""
+fi
+
+# --- Backend ---
+if [ -d apps/api ]; then
+  echo "→ API on :8000 (apps/api)"
+  (cd apps/api && ( [ -f ../../venv/bin/activate ] && . ../../venv/bin/activate || true )
+    pip install -q -r requirements.txt
+    uvicorn app.main:app --reload --port 8000) &
+  API_PID=$!
+else
+  echo "⚠️  apps/api missing — skipping backend"
+  API_PID=""
+fi
+
+# --- Frontend ---
+if [ -n "$WEB_DIR" ]; then
+  echo "→ Web on :3000 ($WEB_DIR)"
+  ( cd "$WEB_DIR" && npm run dev ) &
+  WEB_PID=$!
+else
+  WEB_PID=""
+fi
+
+trap "kill $API_PID $WEB_PID 2>/dev/null || true" EXIT
+wait

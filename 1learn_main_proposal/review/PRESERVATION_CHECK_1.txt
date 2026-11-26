@@ -1,0 +1,7 @@
+=== 1. Baseline files whose content changed or that are now missing ===
+
+=== 2. Files present now that were not in the baseline ===
+
+=== 3. git status: difference from the Step 2 snapshot ===
+(branch now: redesign/mobile-first; at baseline: redesign/mobile-first)
+(HEAD now: e02e9b0 test(conftest): require explicit opt-in + local Mongo for destructive tests; at baseline: e02e9b0 test(conftest): require explicit opt-in + local Mongo for destructive tests)

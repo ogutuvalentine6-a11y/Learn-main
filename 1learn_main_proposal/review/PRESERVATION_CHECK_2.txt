@@ -1,0 +1,6 @@
+=== 1. Baseline files changed or missing ===
+
+=== 2. New files since baseline ===
+
+=== 3. git status diff vs Step 2 ===
+branch: redesign/mobile-first  head: e02e9b0 

@@ -1,0 +1,15 @@
+{
+  "/_app": "pages/_app.js",
+  "/_document": "pages/_document.js",
+  "/_error": "pages/_error.js",
+  "/": "pages/index.js",
+  "/courses/[id]": "pages/courses/[id].js",
+  "/courses": "pages/courses.js",
+  "/academic-calendar": "pages/academic-calendar.js",
+  "/careers": "pages/careers.js",
+  "/about": "pages/about.js",
+  "/contact": "pages/contact.js",
+  "/quizzes": "pages/quizzes.js",
+  "/login": "pages/login.js",
+  "/register": "pages/register.js"
+}

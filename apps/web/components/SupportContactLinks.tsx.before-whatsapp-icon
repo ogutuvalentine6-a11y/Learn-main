@@ -1,0 +1,38 @@
+import React from "react";
+
+type Props = {
+  variant?: "header" | "footer";
+};
+
+export default function SupportContactLinks({
+  variant = "footer",
+}: Props) {
+  const header = variant === "header";
+
+  return (
+    <div
+      className={
+        header
+          ? "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
+          : "flex flex-wrap items-center gap-x-6 gap-y-2 text-sm"
+      }
+    >
+      <a
+        href="tel:0182862949"
+        className="hover:underline transition-colors"
+        aria-label="Call Help and Support at 0182862949"
+      >
+        Help &amp; Support: 0182862949
+      </a>
+      <a
+        href="https://wa.me/254751775084"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline transition-colors"
+        aria-label="Send feedback on WhatsApp"
+      >
+        Feedback on WhatsApp
+      </a>
+    </div>
+  );
+}

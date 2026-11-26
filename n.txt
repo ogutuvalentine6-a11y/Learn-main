@@ -1,0 +1,407 @@
+.
+├── apps
+│   ├── api
+│   │   ├── app
+│   │   ├── index.py
+│   │   ├── main.py
+│   │   ├── pytest.ini
+│   │   ├── README_legacy.md
+│   │   ├── requirements.txt
+│   │   ├── scripts
+│   │   └── tests
+│   └── web
+│       ├── app
+│       ├── components
+│       ├── contexts
+│       ├── emails
+│       ├── lib
+│       ├── middleware.ts
+│       ├── models
+│       ├── next.config.js
+│       ├── next-env.d.ts
+│       ├── node_modules
+│       ├── package.json
+│       ├── package-lock.json
+│       ├── pages
+│       ├── postcss.config.js
+│       ├── public
+│       ├── public_existing
+│       ├── src.scaffold.bak
+│       ├── tailwind.config.ts
+│       ├── tsconfig.json
+│       ├── tsconfig.tsbuildinfo
+│       └── types
+├── _archive
+│   └── legacy_nextjs_artifacts
+│       ├── _archived
+│       ├── e2e_selenium.py
+│       ├── README_legacy.md
+│       ├── test-results
+│       ├── tsconfig.tsbuildinfo
+│       └── verify_pwa.sh
+├── backend
+├── backups
+│   └── homepage-redesign-20261116-033105
+│       ├── globals.css
+│       └── index.tsx
+├── _claude_learn_main_proposal
+│   ├── architecture
+│   ├── baseline
+│   │   ├── files.nul
+│   │   ├── git_branch.txt
+│   │   ├── git_head.txt
+│   │   ├── git_status.txt
+│   │   └── manifest.sha256
+│   ├── integration_design
+│   ├── policy_engine
+│   │   ├── conditions.py
+│   │   ├── decisions.py
+│   │   ├── enums.py
+│   │   ├── grants.py
+│   │   ├── __init__.py
+│   │   ├── policy.py
+│   │   ├── principals.py
+│   │   └── scopes.py
+│   ├── review
+│   │   ├── _candidate_hashes.tsv
+│   │   ├── _candidates.txt
+│   │   ├── EXISTING_AUTH_SCAN.txt
+│   │   ├── EXISTING_IMPLEMENTATION_INVENTORY.md
+│   │   ├── _h.tmp.txt
+│   │   ├── INTEGRATION_GAPS.md
+│   │   ├── LEGACY_MATCH.txt
+│   │   ├── PRESERVATION_CHECK_1.txt
+│   │   ├── PRESERVATION_CHECK_2.txt
+│   │   ├── PROPOSED_CHANGES.md
+│   │   ├── SECURITY_FINDINGS.md
+│   │   ├── SECURITY_FINDINGS_v2.md
+│   │   └── STEP11_FACTS.txt
+│   └── tests
+│       ├── _helpers.py
+│       ├── test_global_admin.py
+│       ├── test_grants.py
+│       ├── test_negative_authorization.py
+│       ├── test_policy.py
+│       ├── test_scopes.py
+│       └── test_tenant_isolation.py
+├── _copilot_learn_main_proposal
+│   ├── architecture
+│   ├── assessment
+│   ├── baseline
+│   │   ├── git_branch.txt
+│   │   ├── git_head.txt
+│   │   ├── git_status.txt
+│   │   └── manifest.sha256
+│   ├── logs
+│   ├── reports
+│   │   ├── completion-register.md
+│   │   └── engineering-completion-report.md
+│   └── specifications
+├── data
+│   ├── media
+│   ├── seeds
+│   └── uploads
+├── DEPLOYMENT.md
+├── docs
+│   ├── api
+│   ├── architecture
+│   │   └── REPO_AUDIT.md
+│   ├── engineering
+│   │   ├── ARCHITECTURE_DECISION_RECORDS.md
+│   │   ├── AUTHENTICATION_MFA_REPORT.md
+│   │   ├── _evidence
+│   │   ├── INTEGRATION_STATUS.md
+│   │   ├── PHASE_2_REPOSITORY_ASSESSMENT.md
+│   │   ├── PHASE_3_1_TEST_REPORT.md
+│   │   ├── PHASE_3_SECURITY_FIX_REPORT.md
+│   │   ├── PHASE_4_2_2_FINAL_REPORT.md
+│   │   ├── PHASE_4_2_3_EXECUTION_REPORT.md
+│   │   ├── PHASE_4_2_4_EXECUTION_REPORT.md
+│   │   ├── PHASE_4_2_4_ROUTE_AUTH_INVENTORY.md
+│   │   ├── PHASE_4_2_EXECUTION_LOG.md
+│   │   ├── PHASE_4_BACKEND_SOURCE_OF_TRUTH.md
+│   │   ├── PHASE_4_FINAL_REPORT.md
+│   │   ├── PHASE_4_ROUTE_INVENTORY.md
+│   │   ├── POLICY_ENFORCEMENT_REPORT.md
+│   │   ├── PRODUCTION_READINESS_REPORT.md
+│   │   ├── REMAINING_GAPS.md
+│   │   ├── REMAINING_IMPLEMENTATION_GAPS.md
+│   │   ├── REPOSITORY_COMPLETION_REGISTER.md
+│   │   ├── SECURITY_ASSESSMENT.md
+│   │   ├── SECURITY_FIX_REPORT.md
+│   │   ├── TENANT_ISOLATION_REPORT.md
+│   │   └── TESTING_AND_VERIFICATION_REPORT.md
+│   ├── onboarding
+│   ├── roadmap
+│   └── security
+├── ENGINEERING_REPORT.md
+├── ENGINEERING_REPORT.md.save
+├── infra
+│   ├── ci
+│   ├── compose
+│   ├── docker
+│   ├── k8s
+│   └── monitoring
+├── _legacy_nextjs
+│   └── node_modules
+│       ├── abbrev
+│       ├── @alloc
+│       ├── ansi-regex
+│       ├── ansi-styles
+│       ├── anymatch
+│       ├── any-promise
+│       ├── arg
+│       ├── asynckit
+│       ├── autoprefixer
+│       ├── axios
+│       ├── balanced-match
+│       ├── baseline-browser-mapping
+│       ├── bcryptjs
+│       ├── binary-extensions
+│       ├── brace-expansion
+│       ├── braces
+│       ├── browserslist
+│       ├── bson
+│       ├── buffer-equal-constant-time
+│       ├── busboy
+│       ├── call-bind-apply-helpers
+│       ├── camelcase-css
+│       ├── caniuse-lite
+│       ├── chokidar
+│       ├── client-only
+│       ├── cloudinary
+│       ├── color-convert
+│       ├── color-name
+│       ├── combined-stream
+│       ├── commander
+│       ├── config-chain
+│       ├── cookie
+│       ├── cross-spawn
+│       ├── crypto-js
+│       ├── csstype
+│       ├── debug
+│       ├── deepmerge
+│       ├── delayed-stream
+│       ├── didyoumean
+│       ├── dlv
+│       ├── domelementtype
+│       ├── domhandler
+│       ├── dom-serializer
+│       ├── domutils
+│       ├── dunder-proto
+│       ├── eastasianwidth
+│       ├── ecdsa-sig-formatter
+│       ├── editorconfig
+│       ├── electron-to-chromium
+│       ├── emoji-regex
+│       ├── entities
+│       ├── escalade
+│       ├── es-define-property
+│       ├── es-errors
+│       ├── es-object-atoms
+│       ├── es-set-tostringtag
+│       ├── fast-deep-equal
+│       ├── fast-glob
+│       ├── fastq
+│       ├── fill-range
+│       ├── follow-redirects
+│       ├── foreground-child
+│       ├── form-data
+│       ├── fraction.js
+│       ├── function-bind
+│       ├── get-intrinsic
+│       ├── get-proto
+│       ├── glob
+│       ├── glob-parent
+│       ├── goober
+│       ├── gopd
+│       ├── graceful-fs
+│       ├── hasown
+│       ├── has-symbols
+│       ├── has-tostringtag
+│       ├── htmlparser2
+│       ├── html-to-text
+│       ├── ini
+│       ├── @isaacs
+│       ├── is-binary-path
+│       ├── is-core-module
+│       ├── isexe
+│       ├── is-extglob
+│       ├── is-fullwidth-code-point
+│       ├── is-glob
+│       ├── is-number
+│       ├── jackspeak
+│       ├── jiti
+│       ├── jose
+│       ├── @jridgewell
+│       ├── js-beautify
+│       ├── js-cookie
+│       ├── jsonwebtoken
+│       ├── js-tokens
+│       ├── jwa
+│       ├── jws
+│       ├── kareem
+│       ├── leac
+│       ├── lilconfig
+│       ├── lines-and-columns
+│       ├── lodash
+│       ├── lodash.includes
+│       ├── lodash.isboolean
+│       ├── lodash.isinteger
+│       ├── lodash.isnumber
+│       ├── lodash.isplainobject
+│       ├── lodash.isstring
+│       ├── lodash.once
+│       ├── loose-envify
+│       ├── lru-cache
+│       ├── marked
+│       ├── math-intrinsics
+│       ├── md-to-react-email
+│       ├── memory-pager
+│       ├── merge2
+│       ├── micromatch
+│       ├── mime-db
+│       ├── mime-types
+│       ├── minimatch
+│       ├── minipass
+│       ├── mongodb
+│       ├── mongodb-connection-string-url
+│       ├── @mongodb-js
+│       ├── mongoose
+│       ├── mpath
+│       ├── mquery
+│       ├── ms
+│       ├── mz
+│       ├── nanoid
+│       ├── @next
+│       ├── next
+│       ├── @nodelib
+│       ├── node-releases
+│       ├── nopt
+│       ├── normalize-path
+│       ├── normalize-range
+│       ├── object-assign
+│       ├── object-hash
+│       ├── @one-ini
+│       ├── package-json-from-dist
+│       ├── parseley
+│       ├── path-key
+│       ├── path-parse
+│       ├── path-scurry
+│       ├── peberminta
+│       ├── picocolors
+│       ├── picomatch
+│       ├── pirates
+│       ├── @pkgjs
+│       ├── @playwright
+│       ├── playwright
+│       ├── playwright-core
+│       ├── postcss
+│       ├── postcss-import
+│       ├── postcss-js
+│       ├── postcss-load-config
+│       ├── postcss-nested
+│       ├── postcss-selector-parser
+│       ├── postcss-value-parser
+│       ├── prismjs
+│       ├── proto-list
+│       ├── proxy-from-env
+│       ├── punycode
+│       ├── q
+│       ├── queue-microtask
+│       ├── @radix-ui
+│       ├── react
+│       ├── react-dom
+│       ├── @react-email
+│       ├── react-hot-toast
+│       ├── react-promise-suspense
+│       ├── read-cache
+│       ├── readdirp
+│       ├── resend
+│       ├── resolve
+│       ├── reusify
+│       ├── run-parallel
+│       ├── safe-buffer
+│       ├── scheduler
+│       ├── @selderee
+│       ├── selderee
+│       ├── semver
+│       ├── shebang-command
+│       ├── shebang-regex
+│       ├── sift
+│       ├── signal-exit
+│       ├── source-map-js
+│       ├── sparse-bitfield
+│       ├── streamsearch
+│       ├── string-width
+│       ├── string-width-cjs
+│       ├── strip-ansi
+│       ├── strip-ansi-cjs
+│       ├── styled-jsx
+│       ├── sucrase
+│       ├── supports-preserve-symlinks-flag
+│       ├── @swc
+│       ├── tailwindcss
+│       ├── thenify
+│       ├── thenify-all
+│       ├── tinyglobby
+│       ├── to-regex-range
+│       ├── tr46
+│       ├── ts-interface-checker
+│       ├── tslib
+│       ├── @types
+│       ├── typescript
+│       ├── undici-types
+│       ├── update-browserslist-db
+│       ├── @upstash
+│       ├── util-deprecate
+│       ├── webidl-conversions
+│       ├── whatwg-url
+│       ├── which
+│       ├── wrap-ansi
+│       ├── wrap-ansi-cjs
+│       ├── yaml
+│       └── zod
+├── n.fixed.txt
+├── n.txt
+├── packages
+│   ├── api-client
+│   ├── config
+│   ├── design-system
+│   └── types
+├── README.md
+├── repo-files.txt
+├── run.sh
+├── scripts
+├── _security_proposal
+│   ├── architecture
+│   ├── baseline
+│   │   ├── git_branch.txt
+│   │   ├── git_head.txt
+│   │   ├── git_status.txt
+│   │   └── hashes.sha256
+│   ├── integration_design
+│   ├── policy_engine
+│   │   ├── conditions.py
+│   │   ├── decisions.py
+│   │   ├── enums.py
+│   │   ├── grants.py
+│   │   ├── __init__.py
+│   │   ├── policy.py
+│   │   ├── principals.py
+│   │   └── scopes.py
+│   ├── review
+│   ├── tests
+│   └── verify_preservation.sh
+├── vercel.json
+└── videos
+    ├── downloads
+    ├── educational
+    ├── mathematics
+    ├── programming
+    ├── science
+    ├── technology
+    ├── thumbnails
+    └── tutorials
+
+300 directories, 105 files

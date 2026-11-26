@@ -1,0 +1,189 @@
+=== B1. rate_limiter.py remainder ===
+
+
+async def general_limit(ip: str) -> bool:
+    return await _check(f"rl:general:{ip}", 30, 60)
+
+
+async def auth_limit(ip: str) -> bool:
+    return await _check(f"rl:auth:{ip}", 5, 60)
+
+
+async def upload_limit(ip: str) -> bool:
+    return await _check(f"rl:upload:{ip}", 10, 60)
+
+
+async def write_limit(ip: str) -> bool:
+    return await _check(f"rl:write:{ip}", 20, 60)
+
+
+async def enforce(kind: str, request: Request) -> bool:
+    """kind ∈ {'general','auth','upload','write'}. Returns True if allowed."""
+    ip = get_client_ip(request)
+    if kind == "auth":
+        return await auth_limit(ip)
+    if kind == "upload":
+        return await upload_limit(ip)
+    if kind == "write":
+        return await write_limit(ip)
+    return await general_limit(ip)
+
+=== B2. token lifetime and config validators ===
+= 7
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @model_validator(mode="after")
+    def _enforce_production_secrets(self):
+        if self.ENV == "production":
+            if not self.JWT_SECRET or self.JWT_SECRET =<REDACTED>
+                raise ValueError("JWT_SECRET must be set to a strong secret in production")
+            if len(self.JWT_SECRET) < 32:
+                raise ValueError("JWT_SECRET must be at least 32 characters in production")
+            if not self.COOKIE_SECURE:
+                raise ValueError("COOKIE_SECURE must be true in production")
+        return self
+
+
+@lru_cache()
+def get_settings() -> Settings:
+    return Settings()
+
+=== B3. login handler ===
+
+@router.post("/auth-login", response_model=LoginResponse)
+async def login(payload: UserLogin, response: Response, request: Request):
+    if not await enforce("auth", request):
+        raise HTTPException(status_code=429, detail="Too many requests")
+
+    db = get_database()
+    doc = await db.users.find_one({"email": payload.email.lower()})
+    if not doc or not verify_password(payload.password, doc["password"]):
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+    if doc.get("status") == "blocked":
+        raise HTTPException(status_code=403, detail="Account blocked")
+
+    token = <REDACTED>
+        user_id=str(doc["_id"]), role=doc["role"], email=doc["email"]
+    )
+    _set_auth_cookie(response, token)
+    return {
+        "id": str(doc["_id"]),
+        "role": doc["role"],
+        "email": doc["email"],
+        "fullName": doc["fullName"],
+    }
+
+
+@router.post("/auth-logout")
+async def logout(response: Response):
+    response.delete_cookie(settings.COOKIE_NAME, path="/")
+    return {"ok": True}
+
+
+
+=== B4. staffassignments usage ===
+apps/api/app/routers/learning.py:48:    assigned = await get_database().staffassignments.find_one(
+apps/api/app/routers/community.py:51:        a = await db.staffassignments.find_one({
+apps/api/app/routers/modules.py:29:    a = await get_database().staffassignments.find_one({
+apps/api/app/routers/assignments.py:38:    a = await get_database().staffassignments.find_one({
+apps/api/app/routers/assignments.py:118:        assigned = await db.staffassignments.distinct(
+apps/api/app/routers/admin.py:127:    assignment = await db.staffassignments.find_one_and_update(
+apps/api/app/routers/timetable.py:38:    a = await get_database().staffassignments.find_one({
+apps/api/app/routers/analytics.py:288:    async for a in db.staffassignments.find({"staffId": uid}):
+apps/api/app/routers/live.py:78:        a = await get_database().staffassignments.find_one({
+apps/api/app/routers/live.py:103:        a = await get_database().staffassignments.find_one({
+apps/api/app/routers/live.py:181:        assigned = await db.staffassignments.distinct(
+apps/api/app/routers/resources.py:114:    return bool(await get_database().staffassignments.find_one({
+apps/api/app/routers/attendance.py:33:    a = await get_database().staffassignments.find_one({
+apps/api/app/routers/quizzes.py:38:    a = await get_database().staffassignments.find_one({
+apps/api/app/routers/quizzes.py:123:            assigned = await db.staffassignments.distinct(
+
+=== B6. apps/web server-side API routes and auth ===
+admin-assign-staff.ts
+admin-logs.ts
+admin-marks-edit.ts
+admin-user-delete.ts
+admin-users.ts
+admin-user-update.ts
+admin-verify-payment.ts
+auth-login.ts
+auth-logout.ts
+auth-me.ts
+auth-register.ts
+course-create.ts
+course-delete.ts
+course-list.ts
+course-update.ts
+paystack-initialize.ts
+paystack-verify.ts
+paystack-webhook.ts
+quiz-submit.ts
+session-create.ts
+session-list.ts
+session-progress.ts
+session-update.ts
+submission-review.ts
+upload-material.ts
+upload-student-file.ts
+apps/web/pages/api/admin-assign-staff.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-assign-staff.ts:17:  await connectDB();
+apps/web/pages/api/admin-assign-staff.ts:20:  if (staff.role !== "staff") {
+apps/web/pages/api/admin-assign-staff.ts:21:    staff.role = "staff";
+apps/web/pages/api/admin-logs.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-logs.ts:11:  await connectDB();
+apps/web/pages/api/admin-marks-edit.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-marks-edit.ts:16:  await connectDB();
+apps/web/pages/api/admin-user-delete.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-user-delete.ts:15:  await connectDB();
+apps/web/pages/api/admin-users.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-users.ts:11:  await connectDB();
+apps/web/pages/api/admin-user-update.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-user-update.ts:17:  await connectDB();
+apps/web/pages/api/admin-verify-payment.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/admin-verify-payment.ts:17:  await connectDB();
+apps/web/pages/api/auth-login.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/auth-login.ts:17:  await connectDB();
+apps/web/pages/api/auth-login.ts:25:  const token = <REDACTED>
+apps/web/pages/api/auth-login.ts:30:    role: user.role,
+apps/web/pages/api/auth-me.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/auth-me.ts:10:  await connectDB();
+apps/web/pages/api/auth-register.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/auth-register.ts:18:  await connectDB();
+apps/web/pages/api/auth-register.ts:23:  const user = await User.create({ ...parsed.data, password: <REDACTED>
+apps/web/pages/api/course-create.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/course-create.ts:16:  await connectDB();
+apps/web/pages/api/course-delete.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/course-delete.ts:13:  await connectDB();
+apps/web/pages/api/course-list.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/course-list.ts:7:  await connectDB();
+apps/web/pages/api/course-update.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/course-update.ts:15:  await connectDB();
+apps/web/pages/api/paystack-initialize.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/paystack-initialize.ts:19:  await connectDB();
+apps/web/pages/api/paystack-verify.ts:2:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/paystack-verify.ts:16:  await connectDB();
+apps/web/pages/api/paystack-webhook.ts:3:import { connectDB } from "@/lib/mongodb";
+apps/web/pages/api/paystack-webhook.ts:32:  await connectDB();
+apps/web/pages/api/quiz-submit.ts:2:import { connectDB } from "@/lib/mongodb";
+
+=== B7. does the web app call FastAPI or Mongo directly? ===
+apps/web/pages/api/auth-me.ts
+apps/web/pages/api/admin-user-delete.ts
+apps/web/pages/api/submission-review.ts
+apps/web/pages/api/course-list.ts
+apps/web/pages/api/admin-verify-payment.ts
+apps/web/pages/api/course-update.ts
+apps/web/pages/api/admin-logs.ts
+apps/web/pages/api/admin-assign-staff.ts
+apps/web/pages/api/course-delete.ts
+apps/web/pages/api/paystack-webhook.ts
+apps/web/pages/api/session-list.ts
+apps/web/pages/api/quiz-submit.ts
+apps/web/pages/api/paystack-initialize.ts
+apps/web/pages/api/admin-marks-edit.ts
+apps/web/pages/api/admin-user-update.ts
+apps/web/pages/api/upload-student-file.ts
+apps/web/pages/api/session-update.ts
+apps/web/pages/api/auth-login.ts
+apps/web/pages/api/course-create.ts
+apps/web/pages/api/admin-users.ts

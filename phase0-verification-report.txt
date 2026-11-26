@@ -1,0 +1,390 @@
+========== PHASE 0 VERIFICATION ==========
+Date: Fri Nov 20 01:48:37 PM EST 2026
+
+========== 1. INSTITUTION TENANCY ==========
+apps/api/app/routers/attendance.py:93:        if membership.get("institutionId") and membership.get("role") != "student":
+apps/api/app/routers/attendance.py:373:    if membership.get("institutionId") and membership.get("role") != "student":
+
+========== 2. PAYSTACK WEBHOOK ==========
+apps/api/app/routers/finance.py:214:    """Called from payment verification + webhook."""
+apps/api/app/routers/payments.py:14:from app.services import paystack_service as paystack
+apps/api/app/routers/payments.py:23:class PaystackInitRequest(BaseModel):
+apps/api/app/routers/payments.py:27:class PaystackVerifyRequest(BaseModel):
+apps/api/app/routers/payments.py:35:# ── paystack-initialize ────────────────────────────────────────────
+apps/api/app/routers/payments.py:36:@router.post("/paystack-initialize")
+apps/api/app/routers/payments.py:37:async def paystack_initialize(
+apps/api/app/routers/payments.py:38:    payload: PaystackInitRequest,
+apps/api/app/routers/payments.py:64:    init = await paystack.initialize_payment(
+apps/api/app/routers/payments.py:107:# ── paystack-verify ────────────────────────────────────────────────
+apps/api/app/routers/payments.py:108:@router.post("/paystack-verify")
+apps/api/app/routers/payments.py:109:async def paystack_verify(
+apps/api/app/routers/payments.py:110:    payload: PaystackVerifyRequest,
+apps/api/app/routers/payments.py:121:    result = await paystack.verify_payment(payload.reference)
+apps/api/app/routers/payments.py:181:# ── paystack-webhook (unauthenticated, HMAC-verified) ─────────────
+apps/api/app/routers/payments.py:182:@router.post("/paystack-webhook", status_code=200)
+apps/api/app/routers/payments.py:183:async def paystack_webhook(request: Request):
+apps/api/app/routers/payments.py:185:    sig = request.headers.get("x-paystack-signature")
+apps/api/app/routers/payments.py:186:    if not paystack.verify_webhook_signature(raw, sig):
+
+========== 3. ROUTE AUTHENTICATION ==========
+apps/api/app/routers/certificates.py:103:@router.post("/claim/{course_id}")
+apps/api/app/routers/certificates.py-106-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/certificates.py:123:@router.post("/admin/issue")
+apps/api/app/routers/certificates.py-127-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/certificates.py:145:@router.get("/my")
+apps/api/app/routers/certificates.py-146-async def my_certificates(auth: UserInDB = Depends(require_role("student"))):
+apps/api/app/routers/institutions.py:68:@router.post("", response_model=InstitutionInDB, status_code=201)
+apps/api/app/routers/institutions.py-71-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/institutions.py:101:@router.get("", response_model=list[InstitutionInDB])
+apps/api/app/routers/institutions.py-104-    auth: UserInDB = Depends(require_role("admin", "staff", "student", "guardian")),
+apps/api/app/routers/institutions.py:119:@router.patch("/{institution_id}", response_model=InstitutionInDB)
+apps/api/app/routers/institutions.py-123-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/institutions.py:166:@router.post("/memberships", response_model=MembershipInDB, status_code=201)
+apps/api/app/routers/institutions.py-169-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/institutions.py:190:@router.delete("/memberships/{membership_id}")
+apps/api/app/routers/institutions.py-193-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/community.py:60:@router.post("/discussions/threads", response_model=ThreadInDB, status_code=201)
+apps/api/app/routers/community.py-64-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py-65-    _rl: None = Depends(write_rate_guard),
+apps/api/app/routers/community.py:99:@router.get("/discussions/threads", response_model=list[ThreadInDB])
+apps/api/app/routers/community.py:136:@router.get("/discussions/threads/{thread_id}")
+apps/api/app/routers/community.py-139-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:160:@router.patch("/discussions/threads/{thread_id}")
+apps/api/app/routers/community.py-163-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:193:@router.delete("/discussions/threads/{thread_id}")
+apps/api/app/routers/community.py-196-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:215:@router.post(
+apps/api/app/routers/community.py:262:@router.delete("/discussions/replies/{reply_id}")
+apps/api/app/routers/community.py-265-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:285:@router.post("/study-groups", response_model=StudyGroupInDB, status_code=201)
+apps/api/app/routers/community.py-289-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py-290-    _rl: None = Depends(write_rate_guard),
+apps/api/app/routers/community.py:316:@router.get("/study-groups", response_model=list[StudyGroupInDB])
+apps/api/app/routers/community.py-321-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:343:@router.post("/study-groups/{group_id}/join", response_model=StudyGroupInDB)
+apps/api/app/routers/community.py-346-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:368:@router.post("/study-groups/{group_id}/leave", response_model=StudyGroupInDB)
+apps/api/app/routers/community.py-371-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/community.py:392:@router.delete("/study-groups/{group_id}")
+apps/api/app/routers/community.py-395-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/learning.py:62:@router.post("/session-create", response_model=SessionInDB, status_code=201)
+apps/api/app/routers/learning.py-65-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/learning.py:91:@router.get("/session-list", response_model=list[SessionInDB])
+apps/api/app/routers/learning.py-94-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/learning.py:125:@router.patch("/session-update", response_model=SessionInDB)
+apps/api/app/routers/learning.py-128-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/learning.py:156:@router.post("/session-progress", response_model=ProgressInDB)
+apps/api/app/routers/learning.py-159-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/learning.py:205:@router.post("/quiz-submit")
+apps/api/app/routers/learning.py-208-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/learning.py:307:@router.post("/submission-review", response_model=ProgressInDB)
+apps/api/app/routers/learning.py-310-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/public.py:7:@router.get("/public-stats")
+apps/api/app/routers/auth.py:44:@router.post("/auth-register", response_model=RegisterResponse, status_code=201)
+apps/api/app/routers/auth.py:81:@router.post("/auth-login", response_model=LoginResponse)
+apps/api/app/routers/auth.py:126:@router.post("/auth-sessions/revoke-all")
+apps/api/app/routers/auth.py-127-async def revoke_all_sessions(current: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/auth.py:137:@router.post("/auth-logout")
+apps/api/app/routers/auth.py-140-    current: UserInDB = Depends(get_current_user),
+apps/api/app/routers/auth.py:157:@router.get("/auth-me", response_model=UserPublic)
+apps/api/app/routers/auth.py-158-async def me(current: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/auth.py:171:@router.patch("/auth-me/language")
+apps/api/app/routers/auth.py-174-    current: UserInDB = Depends(get_current_user),
+apps/api/app/routers/auth.py:224:@router.post("/auth-password/change")
+apps/api/app/routers/auth.py-225-async def change_password(payload: PasswordChangeRequest, current: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/auth.py:244:@router.post("/auth-password/reset-request")
+apps/api/app/routers/auth.py:275:@router.post("/auth-password/reset")
+apps/api/app/routers/auth.py:302:@router.post("/auth-mfa/enroll", response_model=MFAEnrollResponse)
+apps/api/app/routers/auth.py-303-async def mfa_enroll(current: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/auth.py:323:@router.post("/auth-mfa/verify")
+apps/api/app/routers/auth.py-324-async def mfa_verify(payload: MFAVerifyRequest, current: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/auth.py:343:@router.post("/auth-mfa/login")
+apps/api/app/routers/auth.py:383:@router.post("/auth-mfa/recover-login")
+apps/api/app/routers/auth.py:438:@router.post("/auth-mfa/recover")
+apps/api/app/routers/auth.py-439-async def mfa_recover(payload: MFARecoveryRequest, request: Request, current: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/courses.py:20:@router.get("/course-list", response_model=list[CourseInDB])
+apps/api/app/routers/courses.py:30:@router.post("/course-create", response_model=CourseInDB, status_code=201)
+apps/api/app/routers/courses.py-33-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/courses.py:67:@router.patch("/course-update", response_model=CourseInDB)
+apps/api/app/routers/courses.py-70-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/courses.py:116:@router.delete("/course-delete")
+apps/api/app/routers/courses.py-119-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/payments.py:36:@router.post("/paystack-initialize")
+apps/api/app/routers/payments.py-39-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/payments.py:108:@router.post("/paystack-verify")
+apps/api/app/routers/payments.py-111-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/payments.py:182:@router.post("/paystack-webhook", status_code=200)
+apps/api/app/routers/welfare.py:83:@router.post("/tickets", response_model=TicketInDB, status_code=201)
+apps/api/app/routers/welfare.py-86-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/welfare.py:133:@router.get("/tickets/my", response_model=list[TicketInDB])
+apps/api/app/routers/welfare.py-134-async def my_tickets(auth: UserInDB = Depends(require_role("student"))):
+apps/api/app/routers/welfare.py:146:@router.get("/tickets/{ticket_id}", response_model=TicketInDB)
+apps/api/app/routers/welfare.py-149-    auth: UserInDB = Depends(require_role("student", "staff", "admin")),
+apps/api/app/routers/welfare.py:166:@router.post("/tickets/{ticket_id}/reply", response_model=TicketInDB)
+apps/api/app/routers/welfare.py-170-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/welfare.py:206:@router.get("/admin/tickets", response_model=list[TicketInDB])
+apps/api/app/routers/welfare.py:245:@router.post("/admin/tickets/{ticket_id}/reply", response_model=TicketInDB)
+apps/api/app/routers/welfare.py-249-    auth: UserInDB = Depends(require_role("admin", "staff")),
+apps/api/app/routers/welfare.py:305:@router.patch("/admin/tickets/{ticket_id}/status", response_model=TicketInDB)
+apps/api/app/routers/welfare.py-309-    auth: UserInDB = Depends(require_role("admin", "staff")),
+apps/api/app/routers/welfare.py:358:@router.get("/admin/stats")
+apps/api/app/routers/welfare.py-359-async def admin_stats(auth: UserInDB = Depends(require_role("admin", "staff"))):
+apps/api/app/routers/admissions.py:32:@router.post("/apply", response_model=AdmissionApplicationInDB, status_code=201)
+apps/api/app/routers/admissions.py:68:@router.get("/check")
+apps/api/app/routers/admissions.py:86:@router.get("", response_model=list[AdmissionApplicationInDB])
+apps/api/app/routers/admissions.py-90-    _: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admissions.py:107:@router.get("/{application_id}", response_model=AdmissionApplicationInDB)
+apps/api/app/routers/admissions.py-110-    _: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admissions.py:119:@router.patch("/{application_id}/approve")
+apps/api/app/routers/admissions.py-122-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admissions.py:186:@router.patch("/{application_id}/reject", response_model=AdmissionApplicationInDB)
+apps/api/app/routers/admissions.py-189-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/work_items.py:25:@router.post("/notes", response_model=NoteInDB, status_code=201)
+apps/api/app/routers/work_items.py-26-async def create_note(payload: NoteCreate, auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/work_items.py:46:@router.get("/notes", response_model=list[NoteInDB])
+apps/api/app/routers/work_items.py-49-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/work_items.py:62:@router.get("/notes/{note_id}", response_model=NoteInDB)
+apps/api/app/routers/work_items.py-63-async def get_note(note_id: str, auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/work_items.py:75:@router.delete("/notes/{note_id}")
+apps/api/app/routers/work_items.py-76-async def delete_note(note_id: str, auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/work_items.py:85:@router.post("/tasks", response_model=TaskInDB, status_code=201)
+apps/api/app/routers/work_items.py-86-async def create_task(payload: TaskCreate, auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/work_items.py:105:@router.get("/tasks", response_model=list[TaskInDB])
+apps/api/app/routers/work_items.py-109-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/work_items.py:119:@router.patch("/tasks/{task_id}", response_model=TaskInDB)
+apps/api/app/routers/work_items.py-120-async def update_task(task_id: str, payload: TaskUpdate, auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/reels.py:30:@router.get("/upload-signature")
+apps/api/app/routers/reels.py-31-async def upload_signature(auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/reels.py:44:@router.post("", response_model=ReelInDB, status_code=201)
+apps/api/app/routers/reels.py-47-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/reels.py-48-    _rl: None = Depends(write_rate_guard),
+apps/api/app/routers/reels.py:84:@router.get("", response_model=list[ReelInDB])
+apps/api/app/routers/reels.py:124:@router.post("/{reel_id}/view")
+apps/api/app/routers/reels.py:135:@router.post("/{reel_id}/like")
+apps/api/app/routers/reels.py-138-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/reels.py:161:@router.get("/{reel_id}/liked")
+apps/api/app/routers/reels.py-164-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/reels.py:172:@router.patch("/{reel_id}/approve", response_model=ReelInDB)
+apps/api/app/routers/reels.py-175-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/reels.py:188:@router.patch("/{reel_id}/reject", response_model=ReelInDB)
+apps/api/app/routers/reels.py-191-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/reels.py:205:@router.delete("/{reel_id}")
+apps/api/app/routers/reels.py-208-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/modules.py:37:@router.post("", response_model=ModuleInDB, status_code=201)
+apps/api/app/routers/modules.py-40-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/modules.py:64:@router.get("")
+apps/api/app/routers/modules.py:92:@router.get("/{module_id}", response_model=ModuleInDB)
+apps/api/app/routers/modules.py:101:@router.delete("/{module_id}")
+apps/api/app/routers/modules.py-104-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/modules.py:124:@router.patch("/{module_id}", response_model=ModuleInDB)
+apps/api/app/routers/modules.py-128-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/modules.py:207:@router.post("/{module_id}/move-up", response_model=ModuleInDB)
+apps/api/app/routers/modules.py-210-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/modules.py:215:@router.post("/{module_id}/move-down", response_model=ModuleInDB)
+apps/api/app/routers/modules.py-218-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/modules.py:224:@router.get("/course/{course_id}/curriculum")
+apps/api/app/routers/quizzes.py:57:@router.post("", response_model=QuizInDB, status_code=201)
+apps/api/app/routers/quizzes.py-60-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/quizzes.py:103:@router.get("", response_model=list[QuizInDB])
+apps/api/app/routers/quizzes.py-107-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/quizzes.py:148:@router.get("/{quiz_id}")
+apps/api/app/routers/quizzes.py-151-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/quizzes.py:189:@router.post("/{quiz_id}/start", response_model=AttemptInDB, status_code=201)
+apps/api/app/routers/quizzes.py-192-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/quizzes.py:246:@router.post("/{quiz_id}/submit", response_model=AttemptInDB)
+apps/api/app/routers/quizzes.py-250-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/quizzes.py:334:@router.get("/{quiz_id}/attempts", response_model=list[AttemptInDB])
+apps/api/app/routers/quizzes.py-337-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/quizzes.py:354:@router.get("/my-attempts")
+apps/api/app/routers/quizzes.py-357-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/quizzes.py:384:@router.patch("/attempts/{attempt_id}/grade", response_model=AttemptInDB)
+apps/api/app/routers/quizzes.py-388-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/timetable.py:97:@router.post("/slots", response_model=TimetableSlotInDB, status_code=201)
+apps/api/app/routers/timetable.py-100-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/timetable.py:148:@router.get("/slots", response_model=list[TimetableSlotInDB])
+apps/api/app/routers/timetable.py:181:@router.get("/slots/{slot_id}", response_model=TimetableSlotInDB)
+apps/api/app/routers/timetable.py:190:@router.patch("/slots/{slot_id}", response_model=TimetableSlotInDB)
+apps/api/app/routers/timetable.py-194-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/timetable.py:241:@router.delete("/slots/{slot_id}")
+apps/api/app/routers/timetable.py-244-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/timetable.py:259:@router.get("/my-schedule", response_model=list[TimetableSlotInDB])
+apps/api/app/routers/timetable.py-262-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/timetable.py:285:@router.get("/my-teaching", response_model=list[TimetableSlotInDB])
+apps/api/app/routers/timetable.py-288-    auth: UserInDB = Depends(require_role("staff")),
+apps/api/app/routers/attendance.py:42:@router.post("/mark")
+apps/api/app/routers/attendance.py-45-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/attendance.py:153:@router.get("/slot/{slot_id}", response_model=list[AttendanceRecordInDB])
+apps/api/app/routers/attendance.py-156-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/attendance.py:178:@router.get("/slot/{slot_id}/date/{date_str}", response_model=list[AttendanceRecordInDB])
+apps/api/app/routers/attendance.py-182-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/attendance.py:204:@router.get("/my")
+apps/api/app/routers/attendance.py-207-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/attendance.py:244:@router.get("/my-summary")
+apps/api/app/routers/attendance.py-245-async def my_summary(auth: UserInDB = Depends(require_role("student"))):
+apps/api/app/routers/attendance.py:295:@router.get("/summary/{course_id}")
+apps/api/app/routers/attendance.py-298-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/attendance.py:353:@router.get("/student/{student_id}/course/{course_id}", response_model=list[AttendanceRecordInDB])
+apps/api/app/routers/attendance.py-357-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/uploads.py:43:@router.post("/upload-material")
+apps/api/app/routers/uploads.py-47-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/uploads.py:85:@router.get("/upload-student-file")
+apps/api/app/routers/uploads.py-89-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/uploads.py:123:@router.post("/upload-student-file", response_model=ProgressInDB)
+apps/api/app/routers/uploads.py-127-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/public_api.py:24:@router.get("/courses/search")
+apps/api/app/routers/public_api.py:69:@router.get("/instructors")
+apps/api/app/routers/public_api.py:94:@router.get("/instructors/{instructor_id}")
+apps/api/app/routers/public_api.py:127:@router.get("/events/upcoming")
+apps/api/app/routers/public_api.py:164:@router.get("/certificates/verify/{certificate_id}")
+apps/api/app/routers/resources.py:55:@router.get("/upload-signature")
+apps/api/app/routers/resources.py-56-async def upload_signature(auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/resources.py:67:@router.post("", response_model=ResourceInDB, status_code=201)
+apps/api/app/routers/resources.py-70-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/resources.py-71-    _rl: None = Depends(write_rate_guard),
+apps/api/app/routers/resources.py:148:@router.get("", response_model=list[ResourceInDB])
+apps/api/app/routers/resources.py:216:@router.post("/{resource_id}/download")
+apps/api/app/routers/resources.py-219-    auth: Optional[UserInDB] = Depends(get_optional_user),
+apps/api/app/routers/resources.py:268:@router.delete("/{resource_id}")
+apps/api/app/routers/resources.py-271-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/resources.py:295:@router.patch("/{resource_id}/approve", response_model=ResourceInDB)
+apps/api/app/routers/resources.py-298-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/resources.py:311:@router.patch("/{resource_id}/reject", response_model=ResourceInDB)
+apps/api/app/routers/resources.py-314-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/gamification.py:13:@router.get("/me")
+apps/api/app/routers/gamification.py-14-async def my_gamification(auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/gamification.py:47:@router.get("/leaderboard")
+apps/api/app/routers/live.py:95:@router.post("/sessions", response_model=LiveSessionInDB, status_code=201)
+apps/api/app/routers/live.py-98-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/live.py-99-    _rl: None = Depends(write_rate_guard),
+apps/api/app/routers/live.py:149:@router.get("/sessions", response_model=list[LiveSessionInDB])
+apps/api/app/routers/live.py-154-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/live.py:211:@router.get("/sessions/{session_id}", response_model=LiveSessionInDB)
+apps/api/app/routers/live.py-214-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/live.py:226:@router.patch("/sessions/{session_id}", response_model=LiveSessionInDB)
+apps/api/app/routers/live.py-230-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/live.py:253:@router.post("/sessions/{session_id}/cancel", response_model=LiveSessionInDB)
+apps/api/app/routers/live.py-256-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/live.py:277:@router.post("/sessions/{session_id}/join")
+apps/api/app/routers/live.py-280-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/live.py:321:@router.post("/sessions/{session_id}/leave")
+apps/api/app/routers/live.py-324-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/live.py:352:@router.get(
+apps/api/app/routers/notifications.py:36:@router.get("", response_model=list[NotificationInDB])
+apps/api/app/routers/notifications.py-40-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/notifications.py:54:@router.get("/unread-count")
+apps/api/app/routers/notifications.py-55-async def unread_count(auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/notifications.py:62:@router.patch("/{notification_id}/read")
+apps/api/app/routers/notifications.py-65-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/notifications.py:80:@router.patch("/read-all")
+apps/api/app/routers/notifications.py-81-async def mark_all_read(auth: UserInDB = Depends(get_current_user)):
+apps/api/app/routers/analytics.py:36:@router.get("/overview")
+apps/api/app/routers/analytics.py-37-async def overview(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/analytics.py:108:@router.get("/courses")
+apps/api/app/routers/analytics.py-109-async def course_breakdown(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/analytics.py:143:@router.get("/recent")
+apps/api/app/routers/analytics.py-144-async def recent_activity(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/analytics.py:168:@router.get("/student")
+apps/api/app/routers/analytics.py-169-async def student_analytics(auth: UserInDB = Depends(require_role("student"))):
+apps/api/app/routers/analytics.py:298:@router.get("/staff")
+apps/api/app/routers/analytics.py-299-async def staff_analytics(auth: UserInDB = Depends(require_role("staff"))):
+apps/api/app/routers/analytics.py:411:@router.get("/export/{kind}")
+apps/api/app/routers/analytics.py-412-async def export_csv(kind: str, _: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/homepage.py:70:@router.get("/homepage-content", response_model=HomepageContentInDB)
+apps/api/app/routers/homepage.py:79:@router.get("/admin/homepage-content", response_model=HomepageContentInDB)
+apps/api/app/routers/homepage.py-80-async def homepage_admin_get(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/homepage.py:85:@router.patch("/admin/homepage-content", response_model=HomepageContentInDB)
+apps/api/app/routers/homepage.py-88-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/search.py:16:@router.get("")
+apps/api/app/routers/assignments.py:56:@router.post("", response_model=AssignmentInDB, status_code=201)
+apps/api/app/routers/assignments.py-59-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/assignments.py:104:@router.get("", response_model=list[AssignmentInDB])
+apps/api/app/routers/assignments.py-108-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/assignments.py:168:@router.get("/{assignment_id}")
+apps/api/app/routers/assignments.py-171-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/assignments.py:203:@router.delete("/{assignment_id}")
+apps/api/app/routers/assignments.py-206-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/assignments.py:223:@router.post("/{assignment_id}/submit", response_model=SubmissionInDB, status_code=201)
+apps/api/app/routers/assignments.py-227-    auth: UserInDB = Depends(require_role("student")),
+apps/api/app/routers/assignments.py:279:@router.get("/{assignment_id}/submissions", response_model=list[SubmissionInDB])
+apps/api/app/routers/assignments.py-282-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/assignments.py:300:@router.patch("/submissions/{submission_id}/grade", response_model=SubmissionInDB)
+apps/api/app/routers/assignments.py-304-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/finance.py:29:@router.get("/invoices/my", response_model=list[InvoiceInDB])
+apps/api/app/routers/finance.py-30-async def my_invoices(auth: UserInDB = Depends(require_role("student"))):
+apps/api/app/routers/finance.py:47:@router.get("/invoices/{invoice_id}", response_model=InvoiceInDB)
+apps/api/app/routers/finance.py-50-    auth: UserInDB = Depends(get_current_user),
+apps/api/app/routers/finance.py:64:@router.get("/invoices", response_model=list[InvoiceInDB])
+apps/api/app/routers/finance.py:100:@router.get("/summary")
+apps/api/app/routers/finance.py-101-async def finance_summary(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/finance.py:158:@router.post("/invoices/{invoice_id}/refund", response_model=InvoiceInDB)
+apps/api/app/routers/finance.py-162-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/finance.py:179:@router.get("/invoices.csv")
+apps/api/app/routers/finance.py-181-    _: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:45:@router.post("/semesters", response_model=SemesterInDB, status_code=201)
+apps/api/app/routers/academic.py-48-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:74:@router.get("/semesters", response_model=list[SemesterInDB])
+apps/api/app/routers/academic.py:90:@router.get("/semesters/current", response_model=Optional[SemesterInDB])
+apps/api/app/routers/academic.py:119:@router.get("/semesters/{semester_id}", response_model=SemesterInDB)
+apps/api/app/routers/academic.py:127:@router.patch("/semesters/{semester_id}", response_model=SemesterInDB)
+apps/api/app/routers/academic.py-131-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:160:@router.post("/semesters/{semester_id}/activate", response_model=SemesterInDB)
+apps/api/app/routers/academic.py-163-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:186:@router.post("/semesters/{semester_id}/archive", response_model=SemesterInDB)
+apps/api/app/routers/academic.py-189-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:205:@router.delete("/semesters/{semester_id}")
+apps/api/app/routers/academic.py-208-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:228:@router.post("/calendar/events", response_model=CalendarEventInDB, status_code=201)
+apps/api/app/routers/academic.py-231-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:266:@router.get("/calendar/events", response_model=list[CalendarEventInDB])
+apps/api/app/routers/academic.py:294:@router.get("/calendar/events/{event_id}", response_model=CalendarEventInDB)
+apps/api/app/routers/academic.py:302:@router.patch("/calendar/events/{event_id}", response_model=CalendarEventInDB)
+apps/api/app/routers/academic.py-306-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/academic.py:339:@router.delete("/calendar/events/{event_id}")
+apps/api/app/routers/academic.py-342-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admin.py:30:@router.get("/admin-users", response_model=list[UserPublic])
+apps/api/app/routers/admin.py-31-async def admin_users(admin: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/admin.py:49:@router.patch("/admin-user-update", response_model=UserPublic)
+apps/api/app/routers/admin.py-52-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admin.py:84:@router.delete("/admin-user-delete")
+apps/api/app/routers/admin.py-87-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admin.py:108:@router.post(
+apps/api/app/routers/admin.py:153:@router.get("/admin-logs")
+apps/api/app/routers/admin.py-154-async def admin_logs(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/admin.py:172:@router.patch("/admin-marks-edit", response_model=ProgressInDB)
+apps/api/app/routers/admin.py-175-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/admin.py:198:@router.post("/admin-verify-payment")
+apps/api/app/routers/admin.py-201-    admin: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/media.py:41:@router.post("/media", response_model=MediaAssetInDB, status_code=201)
+apps/api/app/routers/media.py-44-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/media.py:73:@router.get("/media", response_model=list[MediaAssetInDB])
+apps/api/app/routers/media.py-75-    auth: UserInDB = Depends(require_role("staff", "admin")),
+apps/api/app/routers/media.py:89:@router.delete("/media/{media_id}")
+apps/api/app/routers/media.py-92-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/jobs.py:29:@router.post("", response_model=JobInDB, status_code=201)
+apps/api/app/routers/jobs.py-32-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/jobs.py:67:@router.get("/public", response_model=list[JobInDB])
+apps/api/app/routers/jobs.py:106:@router.get("/public/{job_id}", response_model=JobInDB)
+apps/api/app/routers/jobs.py:115:@router.get("", response_model=list[JobInDB])
+apps/api/app/routers/jobs.py-118-    _: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/jobs.py:131:@router.get("/{job_id}", response_model=JobInDB)
+apps/api/app/routers/jobs.py-134-    _: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/jobs.py:143:@router.patch("/{job_id}", response_model=JobInDB)
+apps/api/app/routers/jobs.py-147-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/jobs.py:170:@router.delete("/{job_id}")
+apps/api/app/routers/jobs.py-173-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/guardian.py:141:@router.post("/admin/guardians")
+apps/api/app/routers/guardian.py-144-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/guardian.py:213:@router.post("/admin/guardian-links", response_model=GuardianLinkInDB, status_code=201)
+apps/api/app/routers/guardian.py-216-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/guardian.py:258:@router.get("/admin/guardian-links")
+apps/api/app/routers/guardian.py-259-async def admin_links(_: UserInDB = Depends(require_role("admin"))):
+apps/api/app/routers/guardian.py:279:@router.delete("/admin/guardian-links/{link_id}")
+apps/api/app/routers/guardian.py-282-    auth: UserInDB = Depends(require_role("admin")),
+apps/api/app/routers/guardian.py:294:@router.get("/guardian/students")
+apps/api/app/routers/guardian.py-295-async def guardian_students(auth: UserInDB = Depends(require_role("guardian"))):
+apps/api/app/routers/guardian.py:370:@router.get("/guardian/students/{student_id}")
+apps/api/app/routers/guardian.py-373-    auth: UserInDB = Depends(require_role("guardian")),
+
+========== 4. OPENAPI ROUTE COUNT ==========
+curl: (7) Failed to connect to 127.0.0.1:8000 after 0 ms: Could not connect to server
+OpenAPI unavailable — is FastAPI running?

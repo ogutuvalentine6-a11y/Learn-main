@@ -1,0 +1,65 @@
+=== 1. Baseline-2 files changed or missing ===
+
+=== 2. New files since baseline 2 ===
+
+=== 3. git status diff vs baseline 2 ===
+HEAD: e02e9b0 
+
+=== 4. Workspace contents ===
+README.md
+architecture/AUTHORIZATION_FLOW.md
+architecture/RBAC_ABAC_ARCHITECTURE.md
+architecture/TENANT_ISOLATION.md
+architecture/THREAT_MODEL.md
+baseline/files.nul
+baseline/git_branch.txt
+baseline/git_head.txt
+baseline/git_status.txt
+baseline/manifest.sha256
+baseline2/files.nul
+baseline2/git_status.txt
+baseline2/manifest.sha256
+integration_design/DATABASE_ENFORCEMENT.md
+integration_design/FASTAPI_DEPENDENCIES.md
+integration_design/SERVICE_INTEGRATION.md
+policy_engine/__init__.py
+policy_engine/conditions.py
+policy_engine/decisions.py
+policy_engine/enums.py
+policy_engine/grants.py
+policy_engine/policy.py
+policy_engine/principals.py
+policy_engine/scopes.py
+review/EXISTING_AUTH_SCAN.txt
+review/EXISTING_IMPLEMENTATION_INVENTORY.md
+review/FEATURE_COMPLETENESS_MATRIX.md
+review/IMPLEMENTATION_ROADMAP.md
+review/INTEGRATION_GAPS.md
+review/LEGACY_MATCH.txt
+review/PATCH_PROPOSALS.md
+review/PRESERVATION_CHECK_1.txt
+review/PRESERVATION_CHECK_2.txt
+review/PRESERVATION_CHECK_4.txt
+review/PRESERVATION_CHECK_5.txt
+review/PRESERVATION_REPORT.md
+review/PROPOSED_CHANGES.md
+review/SECURITY_FINDINGS.md
+review/SECURITY_FINDINGS_v2.md
+review/SECURITY_FINDINGS_v3.md
+review/SECURITY_FINDINGS_v3_addendum.md
+review/SECURITY_FINDINGS_v3_addendum2.md
+review/SECURITY_FINDINGS_v3_addendum3.md
+review/STEP11_FACTS.txt
+review/STEP14_FACTS.txt
+review/UNRESOLVED_QUESTIONS.md
+review/_candidate_hashes.tsv
+review/_candidates.txt
+review/_h.tmp.txt
+tests/_helpers.py
+tests/test_global_admin.py
+tests/test_grants.py
+tests/test_negative_authorization.py
+tests/test_policy.py
+tests/test_scopes.py
+tests/test_tenant_isolation.py
+total files: 56

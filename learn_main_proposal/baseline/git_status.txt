@@ -1,0 +1,1250 @@
+ D _legacy_nextjs/.env.local.example
+ D _legacy_nextjs/README.md
+ D _legacy_nextjs/_archived/e2e/auth-flow.spec.ts
+ D _legacy_nextjs/_archived/e2e/public-pages.spec.ts
+ D _legacy_nextjs/_archived/playwright.config.ts
+ D _legacy_nextjs/app/globals.css
+ D _legacy_nextjs/components/CourseCard.tsx
+ D _legacy_nextjs/components/FileUploader.tsx
+ D _legacy_nextjs/components/Footer.tsx
+ D _legacy_nextjs/components/FooterMega.tsx
+ D _legacy_nextjs/components/InstallPrompt.tsx
+ D _legacy_nextjs/components/LanguageSelector.tsx
+ D _legacy_nextjs/components/Layout.tsx
+ D _legacy_nextjs/components/Modal.tsx
+ D _legacy_nextjs/components/Navbar.tsx
+ D _legacy_nextjs/components/PaymentButton.tsx
+ D _legacy_nextjs/components/QuizTimer.tsx
+ D _legacy_nextjs/components/SearchPalette.tsx
+ D _legacy_nextjs/components/SessionStepper.tsx
+ D _legacy_nextjs/components/Sidebar.tsx
+ D _legacy_nextjs/components/StatusBadge.tsx
+ D _legacy_nextjs/components/layout/AppShell.tsx
+ D _legacy_nextjs/components/layout/icons.tsx
+ D _legacy_nextjs/contexts/LanguageContext.tsx
+ D _legacy_nextjs/e2e_selenium.py
+ D _legacy_nextjs/emails/CertificateEmail.tsx
+ D _legacy_nextjs/emails/VerificationEmail.tsx
+ D _legacy_nextjs/lib/auth.ts
+ D _legacy_nextjs/lib/cloudinary.ts
+ D _legacy_nextjs/lib/i18n.ts
+ D _legacy_nextjs/lib/logger.ts
+ D _legacy_nextjs/lib/mongodb.ts
+ D _legacy_nextjs/lib/paystack.ts
+ D _legacy_nextjs/lib/rate-limit.ts
+ D _legacy_nextjs/lib/resend.ts
+ D _legacy_nextjs/lib/validators.ts
+ D _legacy_nextjs/middleware.ts
+ D _legacy_nextjs/models/Certificate.ts
+ D _legacy_nextjs/models/Course.ts
+ D _legacy_nextjs/models/Enrollment.ts
+ D _legacy_nextjs/models/Log.ts
+ D _legacy_nextjs/models/Payment.ts
+ D _legacy_nextjs/models/Progress.ts
+ D _legacy_nextjs/models/Session.ts
+ D _legacy_nextjs/models/StaffAssignment.ts
+ D _legacy_nextjs/models/User.ts
+ D _legacy_nextjs/next.config.js
+ D _legacy_nextjs/package-lock.json
+ D _legacy_nextjs/package.json
+ D _legacy_nextjs/pages/_app.tsx
+ D _legacy_nextjs/pages/_document.tsx
+ D _legacy_nextjs/pages/about.tsx
+ D _legacy_nextjs/pages/academic-calendar.tsx
+ D _legacy_nextjs/pages/admin/admissions.tsx
+ D _legacy_nextjs/pages/admin/analytics.tsx
+ D _legacy_nextjs/pages/admin/assign-staff.tsx
+ D _legacy_nextjs/pages/admin/calendar.tsx
+ D _legacy_nextjs/pages/admin/careers.tsx
+ D _legacy_nextjs/pages/admin/courses.tsx
+ D _legacy_nextjs/pages/admin/dashboard.tsx
+ D _legacy_nextjs/pages/admin/finance.tsx
+ D _legacy_nextjs/pages/admin/guardians.tsx
+ D _legacy_nextjs/pages/admin/homepage.tsx
+ D _legacy_nextjs/pages/admin/logs.tsx
+ D _legacy_nextjs/pages/admin/marks.tsx
+ D _legacy_nextjs/pages/admin/media.tsx
+ D _legacy_nextjs/pages/admin/payments.tsx
+ D _legacy_nextjs/pages/admin/reels.tsx
+ D _legacy_nextjs/pages/admin/resources.tsx
+ D _legacy_nextjs/pages/admin/user-edit.tsx
+ D _legacy_nextjs/pages/admin/users.tsx
+ D _legacy_nextjs/pages/admin/welfare.tsx
+ D _legacy_nextjs/pages/admissions.tsx
+ D _legacy_nextjs/pages/admissions/status.tsx
+ D _legacy_nextjs/pages/api/admin-assign-staff.ts
+ D _legacy_nextjs/pages/api/admin-logs.ts
+ D _legacy_nextjs/pages/api/admin-marks-edit.ts
+ D _legacy_nextjs/pages/api/admin-user-delete.ts
+ D _legacy_nextjs/pages/api/admin-user-update.ts
+ D _legacy_nextjs/pages/api/admin-users.ts
+ D _legacy_nextjs/pages/api/admin-verify-payment.ts
+ D _legacy_nextjs/pages/api/auth-login.ts
+ D _legacy_nextjs/pages/api/auth-logout.ts
+ D _legacy_nextjs/pages/api/auth-me.ts
+ D _legacy_nextjs/pages/api/auth-register.ts
+ D _legacy_nextjs/pages/api/course-create.ts
+ D _legacy_nextjs/pages/api/course-delete.ts
+ D _legacy_nextjs/pages/api/course-list.ts
+ D _legacy_nextjs/pages/api/course-update.ts
+ D _legacy_nextjs/pages/api/paystack-initialize.ts
+ D _legacy_nextjs/pages/api/paystack-verify.ts
+ D _legacy_nextjs/pages/api/paystack-webhook.ts
+ D _legacy_nextjs/pages/api/quiz-submit.ts
+ D _legacy_nextjs/pages/api/session-create.ts
+ D _legacy_nextjs/pages/api/session-list.ts
+ D _legacy_nextjs/pages/api/session-progress.ts
+ D _legacy_nextjs/pages/api/session-update.ts
+ D _legacy_nextjs/pages/api/submission-review.ts
+ D _legacy_nextjs/pages/api/upload-material.ts
+ D _legacy_nextjs/pages/api/upload-student-file.ts
+ D _legacy_nextjs/pages/assignments/[id].tsx
+ D _legacy_nextjs/pages/assignments/index.tsx
+ D _legacy_nextjs/pages/assignments/new.tsx
+ D _legacy_nextjs/pages/careers/[id].tsx
+ D _legacy_nextjs/pages/careers/index.tsx
+ D _legacy_nextjs/pages/certificates.tsx
+ D _legacy_nextjs/pages/contact.tsx
+ D _legacy_nextjs/pages/courses.tsx
+ D _legacy_nextjs/pages/courses/[id].tsx
+ D _legacy_nextjs/pages/discussions/[id].tsx
+ D _legacy_nextjs/pages/discussions/index.tsx
+ D _legacy_nextjs/pages/discussions/new.tsx
+ D _legacy_nextjs/pages/events.tsx
+ D _legacy_nextjs/pages/faq.tsx
+ D _legacy_nextjs/pages/guardian/dashboard.tsx
+ D _legacy_nextjs/pages/help.tsx
+ D _legacy_nextjs/pages/index.tsx
+ D _legacy_nextjs/pages/index.tsx.backup-20261115-083446
+ D _legacy_nextjs/pages/instructors/[id].tsx
+ D _legacy_nextjs/pages/instructors/index.tsx
+ D _legacy_nextjs/pages/leaderboard.tsx
+ D _legacy_nextjs/pages/live/index.tsx
+ D _legacy_nextjs/pages/live/schedule.tsx
+ D _legacy_nextjs/pages/live/sessions/[id].tsx
+ D _legacy_nextjs/pages/login.tsx
+ D _legacy_nextjs/pages/privacy.tsx
+ D _legacy_nextjs/pages/quizzes/[id].tsx
+ D _legacy_nextjs/pages/quizzes/index.tsx
+ D _legacy_nextjs/pages/reels.tsx
+ D _legacy_nextjs/pages/register.tsx
+ D _legacy_nextjs/pages/resources.tsx
+ D _legacy_nextjs/pages/staff/analytics.tsx
+ D _legacy_nextjs/pages/staff/attendance.tsx
+ D _legacy_nextjs/pages/staff/course-manage.tsx
+ D _legacy_nextjs/pages/staff/dashboard.tsx
+ D _legacy_nextjs/pages/staff/quiz-builder.tsx
+ D _legacy_nextjs/pages/staff/quizzes.tsx
+ D _legacy_nextjs/pages/staff/quizzes/new.tsx
+ D _legacy_nextjs/pages/staff/review-submission.tsx
+ D _legacy_nextjs/pages/staff/student-progress.tsx
+ D _legacy_nextjs/pages/staff/timetable.tsx
+ D _legacy_nextjs/pages/staff/videos.tsx
+ D _legacy_nextjs/pages/student/achievements.tsx
+ D _legacy_nextjs/pages/student/analytics.tsx
+ D _legacy_nextjs/pages/student/attendance.tsx
+ D _legacy_nextjs/pages/student/certificate.tsx
+ D _legacy_nextjs/pages/student/course-view.tsx
+ D _legacy_nextjs/pages/student/courses.tsx
+ D _legacy_nextjs/pages/student/dashboard.tsx
+ D _legacy_nextjs/pages/student/invoices.tsx
+ D _legacy_nextjs/pages/student/schedule.tsx
+ D _legacy_nextjs/pages/student/session.tsx
+ D _legacy_nextjs/pages/student/welfare.tsx
+ D _legacy_nextjs/pages/study-groups/index.tsx
+ D _legacy_nextjs/pages/terms.tsx
+ D _legacy_nextjs/postcss.config.js
+ D _legacy_nextjs/public/icon-192.svg
+ D _legacy_nextjs/public/icon-512.svg
+ D _legacy_nextjs/public/images/education/christian-agbede-vBHL9r3332A-unsplash.jpg
+ D _legacy_nextjs/public/images/education/classroom-learning.jpg
+ D _legacy_nextjs/public/images/education/collaborative-learning.jpg
+ D _legacy_nextjs/public/images/education/dan-meyers-0AgtPoAARtE-unsplash.jpg
+ D _legacy_nextjs/public/images/education/desiray-green-d-CVlBe5G0g-unsplash.jpg
+ D _legacy_nextjs/public/images/education/hero-classroom.jpg
+ D _legacy_nextjs/public/images/education/irewolede-PvwdlXqo85k-unsplash.jpg
+ D _legacy_nextjs/public/images/education/james-baltz-YbBWmI4hZys-unsplash.jpg
+ D _legacy_nextjs/public/images/education/james-baltz-jAt6cN6zl8M-unsplash.jpg
+ D _legacy_nextjs/public/images/education/library-study-support.jpg
+ D _legacy_nextjs/public/images/education/marios-gkortsilas-hGzbN1vy_CA-unsplash.jpg
+ D _legacy_nextjs/public/images/education/pexels-katerina-holmes-5905560.jpg
+ D _legacy_nextjs/public/images/education/pexels-max-fischer-5212329.jpg
+ D _legacy_nextjs/public/images/education/pexels-max-fischer-5212363.jpg
+ D _legacy_nextjs/public/images/education/pexels-mikhail-nilov-9159087.jpg
+ D _legacy_nextjs/public/images/education/pexels-tima-miroshnichenko-5427831.jpg
+ D "_legacy_nextjs/public/images/education/pexels-yankrukov-8617888 (1).jpg"
+ D _legacy_nextjs/public/images/education/pexels-yankrukov-8617888.jpg
+ D _legacy_nextjs/public/images/education/shubham-sharan-Z-fq3wBVfMU-unsplash.jpg
+ D _legacy_nextjs/public/images/education/teacher-helping.jpg
+ D _legacy_nextjs/public/manifest.json
+ D _legacy_nextjs/public/offline.html
+ D _legacy_nextjs/public/sw.js
+ D _legacy_nextjs/tailwind.config.ts
+ D _legacy_nextjs/tsconfig.json
+ D _legacy_nextjs/types/index.ts
+ D _legacy_nextjs/verify_pwa.sh
+ D backend/README.md
+ D backend/app/__init__.py
+ D backend/app/core/__init__.py
+ D backend/app/core/config.py
+ D backend/app/core/middleware.py
+ D backend/app/core/security.py
+ D backend/app/core/validators.py
+ D backend/app/db/__init__.py
+ D backend/app/db/mongodb.py
+ D backend/app/dependencies.py
+ D backend/app/main.py
+ D backend/app/models/__init__.py
+ D backend/app/models/_types.py
+ D backend/app/models/academic.py
+ D backend/app/models/admission.py
+ D backend/app/models/assignment.py
+ D backend/app/models/attendance.py
+ D backend/app/models/certificate.py
+ D backend/app/models/community.py
+ D backend/app/models/course.py
+ D backend/app/models/enrollment.py
+ D backend/app/models/gamification.py
+ D backend/app/models/guardian.py
+ D backend/app/models/homepage.py
+ D backend/app/models/invoice.py
+ D backend/app/models/job.py
+ D backend/app/models/live.py
+ D backend/app/models/log.py
+ D backend/app/models/media.py
+ D backend/app/models/module.py
+ D backend/app/models/notification.py
+ D backend/app/models/payment.py
+ D backend/app/models/progress.py
+ D backend/app/models/quiz.py
+ D backend/app/models/reel.py
+ D backend/app/models/resource.py
+ D backend/app/models/session.py
+ D backend/app/models/staff_assignment.py
+ D backend/app/models/timetable.py
+ D backend/app/models/user.py
+ D backend/app/models/welfare.py
+ D backend/app/routers/__init__.py
+ D backend/app/routers/academic.py
+ D backend/app/routers/admin.py
+ D backend/app/routers/admissions.py
+ D backend/app/routers/analytics.py
+ D backend/app/routers/assignments.py
+ D backend/app/routers/attendance.py
+ D backend/app/routers/auth.py
+ D backend/app/routers/certificates.py
+ D backend/app/routers/community.py
+ D backend/app/routers/courses.py
+ D backend/app/routers/finance.py
+ D backend/app/routers/gamification.py
+ D backend/app/routers/guardian.py
+ D backend/app/routers/homepage.py
+ D backend/app/routers/jobs.py
+ D backend/app/routers/learning.py
+ D backend/app/routers/live.py
+ D backend/app/routers/media.py
+ D backend/app/routers/modules.py
+ D backend/app/routers/notifications.py
+ D backend/app/routers/payments.py
+ D backend/app/routers/public.py
+ D backend/app/routers/public_api.py
+ D backend/app/routers/quizzes.py
+ D backend/app/routers/reels.py
+ D backend/app/routers/resources.py
+ D backend/app/routers/search.py
+ D backend/app/routers/timetable.py
+ D backend/app/routers/uploads.py
+ D backend/app/routers/welfare.py
+ D backend/app/services/__init__.py
+ D backend/app/services/cloudinary_service.py
+ D backend/app/services/email_service.py
+ D backend/app/services/finance.py
+ D backend/app/services/gamification.py
+ D backend/app/services/logger.py
+ D backend/app/services/notifier.py
+ D backend/app/services/paystack_service.py
+ D backend/app/services/rate_limiter.py
+ D backend/index.py
+ D backend/main.py
+ D backend/pytest.ini
+ D backend/requirements.txt
+ D backend/run_tests.sh
+ D backend/scripts_init_indexes.py
+ D backend/scripts_seed_reels.py
+ D backend/tests/__init__.py
+ D backend/tests/conftest.py
+ D backend/tests/test_academic.py
+ D backend/tests/test_admissions.py
+ D backend/tests/test_assignments.py
+ D backend/tests/test_attendance.py
+ D backend/tests/test_auth.py
+ D backend/tests/test_certificates.py
+ D backend/tests/test_community.py
+ D backend/tests/test_courses.py
+ D backend/tests/test_dashboards.py
+ D backend/tests/test_finance.py
+ D backend/tests/test_gamification.py
+ D backend/tests/test_guardian.py
+ D backend/tests/test_homepage_cms.py
+ D backend/tests/test_i18n.py
+ D backend/tests/test_jobs.py
+ D backend/tests/test_module_polish.py
+ D backend/tests/test_modules.py
+ D backend/tests/test_notification_wiring.py
+ D backend/tests/test_notifications.py
+ D backend/tests/test_public_api.py
+ D backend/tests/test_quizzes.py
+ D backend/tests/test_reels.py
+ D backend/tests/test_resources.py
+ D backend/tests/test_search.py
+ D backend/tests/test_security.py
+ D backend/tests/test_timetable.py
+ D backend/tests/test_welfare.py
+?? ENGINEERING_REPORT.md.save
+?? _archive/legacy_nextjs_artifacts/README_legacy.md
+?? _archive/legacy_nextjs_artifacts/_archived/e2e/auth-flow.spec.ts
+?? _archive/legacy_nextjs_artifacts/_archived/e2e/public-pages.spec.ts
+?? _archive/legacy_nextjs_artifacts/_archived/playwright.config.ts
+?? _archive/legacy_nextjs_artifacts/e2e_selenium.py
+?? _archive/legacy_nextjs_artifacts/verify_pwa.sh
+?? _claude_learn_main_proposal/baseline/files.nul
+?? _claude_learn_main_proposal/baseline/git_branch.txt
+?? _claude_learn_main_proposal/baseline/git_head.txt
+?? _claude_learn_main_proposal/baseline/git_status.txt
+?? _claude_learn_main_proposal/baseline/manifest.sha256
+?? _claude_learn_main_proposal/policy_engine/__init__.py
+?? _claude_learn_main_proposal/policy_engine/conditions.py
+?? _claude_learn_main_proposal/policy_engine/decisions.py
+?? _claude_learn_main_proposal/policy_engine/enums.py
+?? _claude_learn_main_proposal/policy_engine/grants.py
+?? _claude_learn_main_proposal/policy_engine/policy.py
+?? _claude_learn_main_proposal/policy_engine/principals.py
+?? _claude_learn_main_proposal/policy_engine/scopes.py
+?? _claude_learn_main_proposal/review/EXISTING_AUTH_SCAN.txt
+?? _claude_learn_main_proposal/review/EXISTING_IMPLEMENTATION_INVENTORY.md
+?? _claude_learn_main_proposal/review/INTEGRATION_GAPS.md
+?? _claude_learn_main_proposal/review/LEGACY_MATCH.txt
+?? _claude_learn_main_proposal/review/PRESERVATION_CHECK_1.txt
+?? _claude_learn_main_proposal/review/PRESERVATION_CHECK_2.txt
+?? _claude_learn_main_proposal/review/PROPOSED_CHANGES.md
+?? _claude_learn_main_proposal/review/SECURITY_FINDINGS.md
+?? _claude_learn_main_proposal/review/SECURITY_FINDINGS_v2.md
+?? _claude_learn_main_proposal/review/STEP11_FACTS.txt
+?? _claude_learn_main_proposal/review/_candidate_hashes.tsv
+?? _claude_learn_main_proposal/review/_candidates.txt
+?? _claude_learn_main_proposal/review/_h.tmp.txt
+?? _claude_learn_main_proposal/tests/_helpers.py
+?? _claude_learn_main_proposal/tests/test_global_admin.py
+?? _claude_learn_main_proposal/tests/test_grants.py
+?? _claude_learn_main_proposal/tests/test_negative_authorization.py
+?? _claude_learn_main_proposal/tests/test_policy.py
+?? _claude_learn_main_proposal/tests/test_scopes.py
+?? _claude_learn_main_proposal/tests/test_tenant_isolation.py
+?? _copilot_learn_main_proposal/baseline/git_branch.txt
+?? _copilot_learn_main_proposal/baseline/git_head.txt
+?? _copilot_learn_main_proposal/baseline/git_status.txt
+?? _copilot_learn_main_proposal/baseline/manifest.sha256
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/BUILD_ID
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/app-build-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/app-path-routes-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/build-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/.tsbuildinfo
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/0.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/1.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/2.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/3.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/4.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/5.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/6.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/7.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/8.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/index.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-development/index.pack.gz.old
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-production/0.pack
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/client-production/index.pack
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/edge-server-production/0.pack
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/edge-server-production/index.pack
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/0.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/1.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/2.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/3.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/4.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/5.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/6.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/7.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/index.pack.gz
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-development/index.pack.gz.old
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-production/0.pack
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/cache/webpack/server-production/index.pack
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/export-marker.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/images-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/next-minimal-server.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/next-server.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/package.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/prerender-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/react-loadable-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/required-server-files.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/routes-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/_error.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/app-paths-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/app/_not-found/page_client-reference-manifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/chunks/1763.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/chunks/3424.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/chunks/6309.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/chunks/6859.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/chunks/7735.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/chunks/font-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/edge-runtime-webpack.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/edge-runtime-webpack.js.map
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/font-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/functions-config-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/interception-route-rewrite-manifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/middleware-build-manifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/middleware-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/middleware-react-loadable-manifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/middleware.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/middleware.js.map
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/next-font-manifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/next-font-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/404.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/500.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/_app.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/_app.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/_document.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/_document.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/_error.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/_error.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/about.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/about.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/academic-calendar.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/academic-calendar.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/admissions.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/admissions.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/analytics.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/analytics.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/assign-staff.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/assign-staff.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/calendar.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/calendar.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/careers.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/careers.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/courses.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/courses.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/dashboard.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/dashboard.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/finance.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/finance.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/guardians.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/guardians.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/homepage.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/homepage.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/logs.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/logs.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/marks.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/marks.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/media.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/media.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/payments.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/payments.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/reels.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/reels.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/resources.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/resources.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/user-edit.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/user-edit.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/users.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/users.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/welfare.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admin/welfare.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admissions.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admissions.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admissions/status.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/admissions/status.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-assign-staff.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-assign-staff.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-logs.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-logs.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-marks-edit.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-marks-edit.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-user-delete.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-user-delete.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-user-update.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-user-update.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-users.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-users.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-verify-payment.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/admin-verify-payment.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-login.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-login.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-logout.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-logout.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-me.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-me.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-register.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/auth-register.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-create.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-create.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-delete.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-delete.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-list.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-list.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-update.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/course-update.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/paystack-initialize.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/paystack-initialize.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/paystack-verify.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/paystack-verify.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/paystack-webhook.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/paystack-webhook.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/quiz-submit.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/quiz-submit.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-create.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-create.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-list.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-list.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-progress.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-progress.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-update.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/session-update.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/submission-review.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/submission-review.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/upload-material.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/upload-material.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/upload-student-file.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/api/upload-student-file.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/assignments.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/assignments.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/assignments/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/assignments/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/assignments/new.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/assignments/new.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/careers.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/careers.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/careers/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/careers/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/certificates.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/certificates.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/contact.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/contact.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/courses.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/courses.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/courses/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/courses/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/discussions.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/discussions.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/discussions/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/discussions/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/discussions/new.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/discussions/new.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/events.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/events.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/faq.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/faq.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/guardian/dashboard.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/guardian/dashboard.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/help.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/help.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/index.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/index.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/instructors.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/instructors.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/instructors/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/instructors/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/leaderboard.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/leaderboard.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/live.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/live.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/live/schedule.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/live/schedule.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/live/sessions/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/live/sessions/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/login.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/login.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/privacy.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/privacy.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/quizzes.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/quizzes.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/quizzes/[id].html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/quizzes/[id].js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/reels.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/reels.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/register.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/register.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/resources.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/resources.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/analytics.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/analytics.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/attendance.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/attendance.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/course-manage.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/course-manage.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/dashboard.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/dashboard.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/quiz-builder.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/quiz-builder.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/quizzes.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/quizzes.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/quizzes/new.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/quizzes/new.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/review-submission.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/review-submission.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/student-progress.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/student-progress.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/timetable.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/timetable.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/videos.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/staff/videos.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/achievements.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/achievements.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/analytics.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/analytics.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/attendance.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/attendance.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/certificate.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/certificate.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/course-view.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/course-view.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/courses.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/courses.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/dashboard.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/dashboard.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/invoices.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/invoices.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/schedule.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/schedule.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/session.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/session.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/welfare.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/student/welfare.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/study-groups.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/study-groups.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/terms.html
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/pages/terms.js.nft.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/server-reference-manifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/server-reference-manifest.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/webpack-api-runtime.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/server/webpack-runtime.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/RpOfRHW1T4crKY7MYdEI_/_buildManifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/RpOfRHW1T4crKY7MYdEI_/_ssgManifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/2285-89d9a22283808ba0.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/8051-8c1707b4ccf6f473.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/_error.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/fd9d1056-ed906c26cd34b3ea.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/framework-b70ffab099c0e4eb.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/main-5eb0e7553050e138.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/main-app-304bc7aee74491ba.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/_app-e9657dc10a64de15.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/_error-7ce03bcf1df914ce.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/about-5476ab53d86205af.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/academic-calendar-d8be514b6546ebaa.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/admissions-fdec1d70a67f82db.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/analytics-99963ab8f51692c1.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/assign-staff-2b8157e41d412c3f.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/calendar-bea44fa014cbd17b.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/careers-ab1a3e31ec2671fd.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/courses-443cd1af614ff7fc.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/dashboard-967f6b5b8028303a.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/finance-6524ba87b021c49b.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/guardians-a5250a961ae43c64.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/homepage-c2762a26b2880aee.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/logs-872ea82d305338b7.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/marks-20be437604841389.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/media-9a742a859c7a7529.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/payments-7bcbea77ec7ac130.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/reels-befcf0632a01e219.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/resources-353926d48a0d272d.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/user-edit-eb79b7fa7d8379cd.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/users-9f53b8f01d1b5f31.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admin/welfare-45e4e83c3c5f8ba4.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admissions-32a53c58e1805600.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/admissions/status-c8274b0f0d4b4537.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/assignments-ec113b0d9d876fb1.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/assignments/[id]-0d063c48dc941fbc.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/assignments/new-c255156d0da5f92c.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/careers-c2dfb00e1ea71f56.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/careers/[id]-24520c6f6cd12068.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/certificates-7c8a17adc2b6fedf.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/contact-315bc5127d2ed5ed.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/courses-f8779ab1592ec743.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/courses/[id]-a943b5f7acb30fb4.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/discussions-84443638ca2136a9.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/discussions/[id]-822bc9a249e90cd5.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/discussions/new-bf9b525fc7dacbfa.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/events-37ed403c7c3f7a85.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/faq-c3b687225e03a2f1.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/guardian/dashboard-c5b8013016e90d73.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/help-346d6846451073d5.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/index-0c9c3e7a94f9c1c0.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/instructors-fcfd2723ff32eee3.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/instructors/[id]-c5547cd0190902c7.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/leaderboard-2ae6f76108fc05c0.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/live-a164bb312cdf2e57.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/live/schedule-9f7776fc37075baf.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/live/sessions/[id]-4fb638c40540fcc6.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/login-ac93e5898a411367.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/privacy-2d5139b11973c1c9.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/quizzes-280f486a752115d0.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/quizzes/[id]-240f3d19549d2d3a.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/reels-2ee6467c872e0bf3.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/register-ffd0ebccdbbacd60.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/resources-7cfeb4f13fb32c10.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/analytics-ba61262df48cdc87.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/attendance-0917401b9a6e1ecd.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/course-manage-d933a7305614c7fe.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/dashboard-f295a32c6f5b474f.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/quiz-builder-f6924fbb03c348fe.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/quizzes-d8120d32fcef26d6.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/quizzes/new-30a86317c033e5d0.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/review-submission-2da09d730d49dff8.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/student-progress-0807800934ed0002.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/timetable-b1dd42c5e50e4c44.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/staff/videos-d8eda4e2d22ecd64.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/achievements-a492c91f823da5e3.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/analytics-1b75de185043c571.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/attendance-951185e5f8e9d66a.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/certificate-ef4625b91fd7c0f8.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/course-view-d6f05a6b11539693.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/courses-d4b4f559734f658b.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/dashboard-328d84a591722597.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/invoices-f7d332276cac67ca.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/schedule-a5e339f7cd65ce24.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/session-6498c1fd74b3d8dc.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/student/welfare-dff0b4e69410ae24.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/study-groups-4eaff80ae5250885.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/pages/terms-a0051ae9f79bd236.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/polyfills-42372ed130431b0a.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/webpack-a05bbf75ceaff1dd.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/chunks/webpack.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/css/343b551df1475dea.css
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/development/_buildManifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/development/_ssgManifest.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/webpack/150284f38db575db.webpack.hot-update.json
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/static/webpack/webpack.150284f38db575db.hot-update.js
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/trace
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/types/package.json
+?? _legacy_nextjs/.next.stale-20261117-021010/app-build-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/build-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/0.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/1.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/2.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/3.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/4.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/5.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/index.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/client-development/index.pack.gz.old
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/server-development/0.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/server-development/1.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/server-development/2.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/server-development/3.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/server-development/index.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021010/cache/webpack/server-development/index.pack.gz.old
+?? _legacy_nextjs/.next.stale-20261117-021010/package.json
+?? _legacy_nextjs/.next.stale-20261117-021010/react-loadable-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/server/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/app-paths-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/server/app/_not-found/page.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/app/_not-found/page_client-reference-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/interception-route-rewrite-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/middleware-build-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/middleware-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/server/middleware-react-loadable-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/next-font-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/next-font-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/server/pages-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/server/pages/_app.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/pages/_document.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/pages/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/pages/index.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/pages/instructors.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/server-reference-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/server-reference-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021010/server/vendor-chunks/@swc.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/vendor-chunks/next.js
+?? _legacy_nextjs/.next.stale-20261117-021010/server/webpack-runtime.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/app/_not-found/page.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/main.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/pages/_app.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/pages/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/pages/index.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/pages/instructors.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/polyfills.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/react-refresh.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/chunks/webpack.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/development/_buildManifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/development/_ssgManifest.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/20c39c789a032dee.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/633457081244afec._.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/642c565fe7303954.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/a1caf325b72e9a0d.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/cba4dffb3be2ea7e.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/d4023b16508ac999.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/webpack.20c39c789a032dee.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/webpack.642c565fe7303954.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/webpack.a1caf325b72e9a0d.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/webpack.cba4dffb3be2ea7e.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021010/static/webpack/webpack.d4023b16508ac999.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021010/trace
+?? _legacy_nextjs/.next.stale-20261117-021010/types/package.json
+?? _legacy_nextjs/.next.stale-20261117-021322/app-build-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/build-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/client-development/0.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/client-development/1.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/client-development/2.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/client-development/index.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/client-development/index.pack.gz.old
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/server-development/0.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021322/cache/webpack/server-development/index.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021322/package.json
+?? _legacy_nextjs/.next.stale-20261117-021322/react-loadable-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/server/app-paths-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/server/app/_not-found/page.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/app/_not-found/page_client-reference-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/interception-route-rewrite-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/middleware-build-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/middleware-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/server/middleware-react-loadable-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/next-font-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/next-font-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/server/pages-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/server/pages/_app.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/pages/_document.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/pages/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/pages/index.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/server-reference-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/server-reference-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021322/server/vendor-chunks/@swc.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/vendor-chunks/next.js
+?? _legacy_nextjs/.next.stale-20261117-021322/server/webpack-runtime.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/app-pages-internals.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/app/_not-found/page.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/main-app.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/main.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/pages/_app.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/pages/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/pages/index.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/polyfills.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/react-refresh.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/chunks/webpack.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/development/_buildManifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/development/_ssgManifest.js
+?? _legacy_nextjs/.next.stale-20261117-021322/static/webpack/633457081244afec._.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021322/static/webpack/b4aaae5d322f75f8.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021322/static/webpack/webpack.b4aaae5d322f75f8.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021322/trace
+?? _legacy_nextjs/.next.stale-20261117-021322/types/package.json
+?? _legacy_nextjs/.next.stale-20261117-021936/app-build-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/build-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/client-development/0.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/client-development/1.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/client-development/2.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/client-development/3.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/client-development/index.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/client-development/index.pack.gz.old
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/server-development/0.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/server-development/1.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/server-development/2.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/server-development/3.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/server-development/index.pack.gz
+?? _legacy_nextjs/.next.stale-20261117-021936/cache/webpack/server-development/index.pack.gz.old
+?? _legacy_nextjs/.next.stale-20261117-021936/package.json
+?? _legacy_nextjs/.next.stale-20261117-021936/react-loadable-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/server/app-paths-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/server/app/_not-found/page.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/app/_not-found/page_client-reference-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/interception-route-rewrite-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/middleware-build-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/middleware-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/server/middleware-react-loadable-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/next-font-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/next-font-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/_app.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/_document.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/about.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/academic-calendar.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/careers.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/contact.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/courses.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/courses/[id].js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/index.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/login.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/quizzes.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/register.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/pages/resources.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/server-reference-manifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/server-reference-manifest.json
+?? _legacy_nextjs/.next.stale-20261117-021936/server/vendor-chunks/@swc.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/vendor-chunks/next.js
+?? _legacy_nextjs/.next.stale-20261117-021936/server/webpack-runtime.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/app-pages-internals.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/app/_not-found/page.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/main-app.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/main.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/_app.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/_error.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/about.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/academic-calendar.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/careers.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/contact.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/courses.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/courses/[id].js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/index.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/login.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/quizzes.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/register.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/pages/resources.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/polyfills.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/react-refresh.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/chunks/webpack.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/development/_buildManifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/development/_ssgManifest.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/0531cab72d2095e8.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/24527c3cef789ba5.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/40a9268cdc157b18.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/633457081244afec._.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/642c565fe7303954.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/835485ca93395173.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/a4f16dc927241537.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/b07ba4fded157e04.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/bd403575901a85fc.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/bdd518bfd265ab76.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/cd26fe79a684a833.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/f010fb711813f539.webpack.hot-update.json
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.0531cab72d2095e8.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.24527c3cef789ba5.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.40a9268cdc157b18.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.642c565fe7303954.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.835485ca93395173.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.a4f16dc927241537.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.b07ba4fded157e04.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.bd403575901a85fc.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.bdd518bfd265ab76.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.cd26fe79a684a833.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/static/webpack/webpack.f010fb711813f539.hot-update.js
+?? _legacy_nextjs/.next.stale-20261117-021936/trace
+?? _legacy_nextjs/.next.stale-20261117-021936/types/package.json
+?? _security_proposal/baseline/git_branch.txt
+?? _security_proposal/baseline/git_head.txt
+?? _security_proposal/baseline/git_status.txt
+?? _security_proposal/baseline/hashes.sha256
+?? _security_proposal/policy_engine/__init__.py
+?? _security_proposal/policy_engine/conditions.py
+?? _security_proposal/policy_engine/decisions.py
+?? _security_proposal/policy_engine/enums.py
+?? _security_proposal/policy_engine/grants.py
+?? _security_proposal/policy_engine/policy.py
+?? _security_proposal/policy_engine/principals.py
+?? _security_proposal/policy_engine/scopes.py
+?? _security_proposal/verify_preservation.sh
+?? apps/api/README_legacy.md
+?? apps/api/app/__init__.py
+?? apps/api/app/core/__init__.py
+?? apps/api/app/core/config.py
+?? apps/api/app/core/middleware.py
+?? apps/api/app/core/security.py
+?? apps/api/app/core/validators.py
+?? apps/api/app/db/__init__.py
+?? apps/api/app/db/mongodb.py
+?? apps/api/app/dependencies.py
+?? apps/api/app/main.py
+?? apps/api/app/models/__init__.py
+?? apps/api/app/models/_types.py
+?? apps/api/app/models/academic.py
+?? apps/api/app/models/admission.py
+?? apps/api/app/models/assignment.py
+?? apps/api/app/models/attendance.py
+?? apps/api/app/models/certificate.py
+?? apps/api/app/models/community.py
+?? apps/api/app/models/course.py
+?? apps/api/app/models/enrollment.py
+?? apps/api/app/models/gamification.py
+?? apps/api/app/models/guardian.py
+?? apps/api/app/models/homepage.py
+?? apps/api/app/models/invoice.py
+?? apps/api/app/models/job.py
+?? apps/api/app/models/live.py
+?? apps/api/app/models/log.py
+?? apps/api/app/models/media.py
+?? apps/api/app/models/module.py
+?? apps/api/app/models/notification.py
+?? apps/api/app/models/payment.py
+?? apps/api/app/models/progress.py
+?? apps/api/app/models/quiz.py
+?? apps/api/app/models/reel.py
+?? apps/api/app/models/resource.py
+?? apps/api/app/models/session.py
+?? apps/api/app/models/staff_assignment.py
+?? apps/api/app/models/timetable.py
+?? apps/api/app/models/user.py
+?? apps/api/app/models/welfare.py
+?? apps/api/app/routers/__init__.py
+?? apps/api/app/routers/academic.py
+?? apps/api/app/routers/admin.py
+?? apps/api/app/routers/admissions.py
+?? apps/api/app/routers/analytics.py
+?? apps/api/app/routers/assignments.py
+?? apps/api/app/routers/attendance.py
+?? apps/api/app/routers/auth.py
+?? apps/api/app/routers/certificates.py
+?? apps/api/app/routers/community.py
+?? apps/api/app/routers/courses.py
+?? apps/api/app/routers/finance.py
+?? apps/api/app/routers/gamification.py
+?? apps/api/app/routers/guardian.py
+?? apps/api/app/routers/homepage.py
+?? apps/api/app/routers/jobs.py
+?? apps/api/app/routers/learning.py
+?? apps/api/app/routers/live.py
+?? apps/api/app/routers/media.py
+?? apps/api/app/routers/modules.py
+?? apps/api/app/routers/notifications.py
+?? apps/api/app/routers/payments.py
+?? apps/api/app/routers/public.py
+?? apps/api/app/routers/public_api.py
+?? apps/api/app/routers/quizzes.py
+?? apps/api/app/routers/reels.py
+?? apps/api/app/routers/resources.py
+?? apps/api/app/routers/search.py
+?? apps/api/app/routers/timetable.py
+?? apps/api/app/routers/uploads.py
+?? apps/api/app/routers/welfare.py
+?? apps/api/app/services/__init__.py
+?? apps/api/app/services/cloudinary_service.py
+?? apps/api/app/services/email_service.py
+?? apps/api/app/services/finance.py
+?? apps/api/app/services/gamification.py
+?? apps/api/app/services/logger.py
+?? apps/api/app/services/notifier.py
+?? apps/api/app/services/paystack_service.py
+?? apps/api/app/services/rate_limiter.py
+?? apps/api/index.py
+?? apps/api/main.py
+?? apps/api/pytest.ini
+?? apps/api/requirements.txt
+?? apps/api/scripts/run_tests.sh
+?? apps/api/scripts/scripts_init_indexes.py
+?? apps/api/scripts/scripts_seed_reels.py
+?? apps/api/tests/__init__.py
+?? apps/api/tests/conftest.py
+?? apps/api/tests/test_academic.py
+?? apps/api/tests/test_admissions.py
+?? apps/api/tests/test_assignments.py
+?? apps/api/tests/test_attendance.py
+?? apps/api/tests/test_auth.py
+?? apps/api/tests/test_certificates.py
+?? apps/api/tests/test_community.py
+?? apps/api/tests/test_courses.py
+?? apps/api/tests/test_dashboards.py
+?? apps/api/tests/test_finance.py
+?? apps/api/tests/test_gamification.py
+?? apps/api/tests/test_guardian.py
+?? apps/api/tests/test_homepage_cms.py
+?? apps/api/tests/test_i18n.py
+?? apps/api/tests/test_jobs.py
+?? apps/api/tests/test_module_polish.py
+?? apps/api/tests/test_modules.py
+?? apps/api/tests/test_notification_wiring.py
+?? apps/api/tests/test_notifications.py
+?? apps/api/tests/test_public_api.py
+?? apps/api/tests/test_quizzes.py
+?? apps/api/tests/test_reels.py
+?? apps/api/tests/test_resources.py
+?? apps/api/tests/test_search.py
+?? apps/api/tests/test_security.py
+?? apps/api/tests/test_timetable.py
+?? apps/api/tests/test_welfare.py
+?? apps/web/app/globals.css
+?? apps/web/components/CourseCard.tsx
+?? apps/web/components/FileUploader.tsx
+?? apps/web/components/Footer.tsx
+?? apps/web/components/FooterMega.tsx
+?? apps/web/components/InstallPrompt.tsx
+?? apps/web/components/LanguageSelector.tsx
+?? apps/web/components/Layout.tsx
+?? apps/web/components/Modal.tsx
+?? apps/web/components/Navbar.tsx
+?? apps/web/components/PaymentButton.tsx
+?? apps/web/components/QuizTimer.tsx
+?? apps/web/components/SearchPalette.tsx
+?? apps/web/components/SessionStepper.tsx
+?? apps/web/components/Sidebar.tsx
+?? apps/web/components/StatusBadge.tsx
+?? apps/web/components/layout/AppShell.tsx
+?? apps/web/components/layout/icons.tsx
+?? apps/web/contexts/LanguageContext.tsx
+?? apps/web/emails/CertificateEmail.tsx
+?? apps/web/emails/VerificationEmail.tsx
+?? apps/web/lib/auth.ts
+?? apps/web/lib/cloudinary.ts
+?? apps/web/lib/i18n.ts
+?? apps/web/lib/logger.ts
+?? apps/web/lib/mongodb.ts
+?? apps/web/lib/paystack.ts
+?? apps/web/lib/rate-limit.ts
+?? apps/web/lib/resend.ts
+?? apps/web/lib/validators.ts
+?? apps/web/middleware.ts
+?? apps/web/models/Certificate.ts
+?? apps/web/models/Course.ts
+?? apps/web/models/Enrollment.ts
+?? apps/web/models/Log.ts
+?? apps/web/models/Payment.ts
+?? apps/web/models/Progress.ts
+?? apps/web/models/Session.ts
+?? apps/web/models/StaffAssignment.ts
+?? apps/web/models/User.ts
+?? apps/web/next.config.js
+?? apps/web/package-lock.json
+?? apps/web/package.json
+?? apps/web/pages/_app.tsx
+?? apps/web/pages/_document.tsx
+?? apps/web/pages/about.tsx
+?? apps/web/pages/academic-calendar.tsx
+?? apps/web/pages/admin/admissions.tsx
+?? apps/web/pages/admin/analytics.tsx
+?? apps/web/pages/admin/assign-staff.tsx
+?? apps/web/pages/admin/calendar.tsx
+?? apps/web/pages/admin/careers.tsx
+?? apps/web/pages/admin/courses.tsx
+?? apps/web/pages/admin/dashboard.tsx
+?? apps/web/pages/admin/finance.tsx
+?? apps/web/pages/admin/guardians.tsx
+?? apps/web/pages/admin/homepage.tsx
+?? apps/web/pages/admin/logs.tsx
+?? apps/web/pages/admin/marks.tsx
+?? apps/web/pages/admin/media.tsx
+?? apps/web/pages/admin/payments.tsx
+?? apps/web/pages/admin/reels.tsx
+?? apps/web/pages/admin/resources.tsx
+?? apps/web/pages/admin/user-edit.tsx
+?? apps/web/pages/admin/users.tsx
+?? apps/web/pages/admin/welfare.tsx
+?? apps/web/pages/admissions.tsx
+?? apps/web/pages/admissions/status.tsx
+?? apps/web/pages/api/admin-assign-staff.ts
+?? apps/web/pages/api/admin-logs.ts
+?? apps/web/pages/api/admin-marks-edit.ts
+?? apps/web/pages/api/admin-user-delete.ts
+?? apps/web/pages/api/admin-user-update.ts
+?? apps/web/pages/api/admin-users.ts
+?? apps/web/pages/api/admin-verify-payment.ts
+?? apps/web/pages/api/auth-login.ts
+?? apps/web/pages/api/auth-logout.ts
+?? apps/web/pages/api/auth-me.ts
+?? apps/web/pages/api/auth-register.ts
+?? apps/web/pages/api/course-create.ts
+?? apps/web/pages/api/course-delete.ts
+?? apps/web/pages/api/course-list.ts
+?? apps/web/pages/api/course-update.ts
+?? apps/web/pages/api/paystack-initialize.ts
+?? apps/web/pages/api/paystack-verify.ts
+?? apps/web/pages/api/paystack-webhook.ts
+?? apps/web/pages/api/quiz-submit.ts
+?? apps/web/pages/api/session-create.ts
+?? apps/web/pages/api/session-list.ts
+?? apps/web/pages/api/session-progress.ts
+?? apps/web/pages/api/session-update.ts
+?? apps/web/pages/api/submission-review.ts
+?? apps/web/pages/api/upload-material.ts
+?? apps/web/pages/api/upload-student-file.ts
+?? apps/web/pages/assignments/[id].tsx
+?? apps/web/pages/assignments/index.tsx
+?? apps/web/pages/assignments/new.tsx
+?? apps/web/pages/careers/[id].tsx
+?? apps/web/pages/careers/index.tsx
+?? apps/web/pages/certificates.tsx
+?? apps/web/pages/contact.tsx
+?? apps/web/pages/courses.tsx
+?? apps/web/pages/courses/[id].tsx
+?? apps/web/pages/discussions/[id].tsx
+?? apps/web/pages/discussions/index.tsx
+?? apps/web/pages/discussions/new.tsx
+?? apps/web/pages/events.tsx
+?? apps/web/pages/faq.tsx
+?? apps/web/pages/guardian/dashboard.tsx
+?? apps/web/pages/help.tsx
+?? apps/web/pages/index.tsx
+?? apps/web/pages/index.tsx.backup-20261115-083446
+?? apps/web/pages/index.tsx.before-events-fix-20261117-025733
+?? apps/web/pages/instructors/[id].tsx
+?? apps/web/pages/instructors/index.tsx
+?? apps/web/pages/leaderboard.tsx
+?? apps/web/pages/live/index.tsx
+?? apps/web/pages/live/schedule.tsx
+?? apps/web/pages/live/sessions/[id].tsx
+?? apps/web/pages/login.tsx
+?? apps/web/pages/privacy.tsx
+?? apps/web/pages/quizzes/[id].tsx
+?? apps/web/pages/quizzes/index.tsx
+?? apps/web/pages/reels.tsx
+?? apps/web/pages/register.tsx
+?? apps/web/pages/resources.tsx
+?? apps/web/pages/staff/analytics.tsx
+?? apps/web/pages/staff/attendance.tsx
+?? apps/web/pages/staff/course-manage.tsx
+?? apps/web/pages/staff/dashboard.tsx
+?? apps/web/pages/staff/quiz-builder.tsx
+?? apps/web/pages/staff/quizzes.tsx
+?? apps/web/pages/staff/quizzes/new.tsx
+?? apps/web/pages/staff/review-submission.tsx
+?? apps/web/pages/staff/student-progress.tsx
+?? apps/web/pages/staff/timetable.tsx
+?? apps/web/pages/staff/videos.tsx
+?? apps/web/pages/student/achievements.tsx
+?? apps/web/pages/student/analytics.tsx
+?? apps/web/pages/student/attendance.tsx
+?? apps/web/pages/student/certificate.tsx
+?? apps/web/pages/student/course-view.tsx
+?? apps/web/pages/student/courses.tsx
+?? apps/web/pages/student/dashboard.tsx
+?? apps/web/pages/student/invoices.tsx
+?? apps/web/pages/student/schedule.tsx
+?? apps/web/pages/student/session.tsx
+?? apps/web/pages/student/welfare.tsx
+?? apps/web/pages/study-groups/index.tsx
+?? apps/web/pages/terms.tsx
+?? apps/web/postcss.config.js
+?? apps/web/public_existing/icon-192.svg
+?? apps/web/public_existing/icon-512.svg
+?? apps/web/public_existing/images/education/christian-agbede-vBHL9r3332A-unsplash.jpg
+?? apps/web/public_existing/images/education/classroom-learning.jpg
+?? apps/web/public_existing/images/education/collaborative-learning.jpg
+?? apps/web/public_existing/images/education/dan-meyers-0AgtPoAARtE-unsplash.jpg
+?? apps/web/public_existing/images/education/desiray-green-d-CVlBe5G0g-unsplash.jpg
+?? apps/web/public_existing/images/education/hero-classroom.jpg
+?? apps/web/public_existing/images/education/irewolede-PvwdlXqo85k-unsplash.jpg
+?? apps/web/public_existing/images/education/james-baltz-YbBWmI4hZys-unsplash.jpg
+?? apps/web/public_existing/images/education/james-baltz-jAt6cN6zl8M-unsplash.jpg
+?? apps/web/public_existing/images/education/library-study-support.jpg
+?? apps/web/public_existing/images/education/marios-gkortsilas-hGzbN1vy_CA-unsplash.jpg
+?? apps/web/public_existing/images/education/pexels-katerina-holmes-5905560.jpg
+?? apps/web/public_existing/images/education/pexels-max-fischer-5212329.jpg
+?? apps/web/public_existing/images/education/pexels-max-fischer-5212363.jpg
+?? apps/web/public_existing/images/education/pexels-mikhail-nilov-9159087.jpg
+?? apps/web/public_existing/images/education/pexels-tima-miroshnichenko-5427831.jpg
+?? "apps/web/public_existing/images/education/pexels-yankrukov-8617888 (1).jpg"
+?? apps/web/public_existing/images/education/pexels-yankrukov-8617888.jpg
+?? apps/web/public_existing/images/education/shubham-sharan-Z-fq3wBVfMU-unsplash.jpg
+?? apps/web/public_existing/images/education/teacher-helping.jpg
+?? apps/web/public_existing/manifest.json
+?? apps/web/public_existing/offline.html
+?? apps/web/public_existing/sw.js
+?? apps/web/tailwind.config.ts
+?? apps/web/tsconfig.json
+?? apps/web/types/index.ts
+?? backups/homepage-redesign-20261116-033105/globals.css
+?? backups/homepage-redesign-20261116-033105/index.tsx
+?? data/seeds/.gitkeep
+?? docs/api/.gitkeep
+?? docs/architecture/.gitkeep
+?? docs/architecture/REPO_AUDIT.md
+?? docs/onboarding/.gitkeep
+?? docs/roadmap/.gitkeep
+?? docs/security/.gitkeep
+?? infra/ci/.gitkeep
+?? infra/monitoring/.gitkeep
+?? repo-files.txt
+?? scripts/.gitkeep

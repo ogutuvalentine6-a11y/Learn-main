@@ -1,0 +1,10 @@
+=== 1. Baseline-2 files changed or missing ===
+
+=== 2. New files since baseline 2 ===
+
+=== 3. git status diff vs baseline 2 ===
+HEAD: e02e9b0 
+
+=== 4. Backup integrity ===
+/home/valentine/Learn-main-backup-20261123-110630.tar.gz
+gzip OK, entries: 3866

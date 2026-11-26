@@ -1,0 +1,26 @@
+ D backend/app/services/finance.py
+ M run.sh
+ M vercel.json
+?? 1learn_main_proposal/
+?? ENGINEERING_REPORT.md.save
+?? _archive/
+?? _legacy_nextjs/.next.after-hmr-conflict-20261117-031233/
+?? _legacy_nextjs/.next.stale-20261117-021010/
+?? _legacy_nextjs/.next.stale-20261117-021322/
+?? _legacy_nextjs/.next.stale-20261117-021936/
+?? _security_proposal/
+?? apps/
+?? backups/
+?? data/
+?? docs/
+?? fixed.txt
+?? infra/
+?? learn_main_proposal/
+?? n.fixed.txt
+?? n.txt
+?? phase0-verification-report.txt
+?? repo-files.txt
+?? run.sh.backup-before-production-20261123-173243
+?? scripts/
+?? theme-backup-20261123-174625/
+?? theme-backup-amazon-20261123-175729/

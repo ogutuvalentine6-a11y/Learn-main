@@ -1,0 +1,189 @@
+.
+|-- apps
+|   |-- api
+|   |   |-- app
+|   |   |-- index.py
+|   |   |-- main.py
+|   |   |-- pytest.ini
+|   |   |-- README_legacy.md
+|   |   |-- requirements.txt
+|   |   |-- scripts
+|   |   `-- tests
+|   `-- web
+|       |-- app
+|       |-- components
+|       |-- contexts
+|       |-- emails
+|       |-- lib
+|       |-- middleware.ts
+|       |-- models
+|       |-- next.config.js
+|       |-- next-env.d.ts
+|       |-- package.json
+|       |-- package-lock.json
+|       |-- pages
+|       |-- postcss.config.js
+|       |-- public
+|       |-- public_existing
+|       |-- src.scaffold.bak
+|       |-- tailwind.config.ts
+|       |-- tsconfig.json
+|       |-- tsconfig.tsbuildinfo
+|       `-- types
+|-- _archive
+|   `-- legacy_nextjs_artifacts
+|       |-- _archived
+|       |-- e2e_selenium.py
+|       |-- README_legacy.md
+|       |-- test-results
+|       |-- tsconfig.tsbuildinfo
+|       `-- verify_pwa.sh
+|-- backend
+|-- backups
+|   `-- homepage-redesign-20261116-033105
+|       |-- globals.css
+|       `-- index.tsx
+|-- _claude_learn_main_proposal
+|   |-- architecture
+|   |-- baseline
+|   |   |-- files.nul
+|   |   |-- git_branch.txt
+|   |   |-- git_head.txt
+|   |   |-- git_status.txt
+|   |   `-- manifest.sha256
+|   |-- integration_design
+|   |-- policy_engine
+|   |   |-- conditions.py
+|   |   |-- decisions.py
+|   |   |-- enums.py
+|   |   |-- grants.py
+|   |   |-- __init__.py
+|   |   |-- policy.py
+|   |   |-- principals.py
+|   |   `-- scopes.py
+|   |-- review
+|   |   |-- _candidate_hashes.tsv
+|   |   |-- _candidates.txt
+|   |   |-- EXISTING_AUTH_SCAN.txt
+|   |   |-- EXISTING_IMPLEMENTATION_INVENTORY.md
+|   |   |-- _h.tmp.txt
+|   |   |-- INTEGRATION_GAPS.md
+|   |   |-- LEGACY_MATCH.txt
+|   |   |-- PRESERVATION_CHECK_1.txt
+|   |   |-- PRESERVATION_CHECK_2.txt
+|   |   |-- PROPOSED_CHANGES.md
+|   |   |-- SECURITY_FINDINGS.md
+|   |   |-- SECURITY_FINDINGS_v2.md
+|   |   `-- STEP11_FACTS.txt
+|   `-- tests
+|       |-- _helpers.py
+|       |-- test_global_admin.py
+|       |-- test_grants.py
+|       |-- test_negative_authorization.py
+|       |-- test_policy.py
+|       |-- test_scopes.py
+|       `-- test_tenant_isolation.py
+|-- _copilot_learn_main_proposal
+|   |-- architecture
+|   |-- assessment
+|   |-- baseline
+|   |   |-- git_branch.txt
+|   |   |-- git_head.txt
+|   |   |-- git_status.txt
+|   |   `-- manifest.sha256
+|   |-- logs
+|   |-- reports
+|   |   |-- completion-register.md
+|   |   `-- engineering-completion-report.md
+|   `-- specifications
+|-- data
+|   |-- media
+|   |-- seeds
+|   `-- uploads
+|-- DEPLOYMENT.md
+|-- docs
+|   |-- api
+|   |-- architecture
+|   |   `-- REPO_AUDIT.md
+|   |-- engineering
+|   |   |-- ARCHITECTURE_DECISION_RECORDS.md
+|   |   |-- AUTHENTICATION_MFA_REPORT.md
+|   |   |-- _evidence
+|   |   |-- INTEGRATION_STATUS.md
+|   |   |-- PHASE_2_REPOSITORY_ASSESSMENT.md
+|   |   |-- PHASE_3_1_TEST_REPORT.md
+|   |   |-- PHASE_3_SECURITY_FIX_REPORT.md
+|   |   |-- PHASE_4_2_2_FINAL_REPORT.md
+|   |   |-- PHASE_4_2_3_EXECUTION_REPORT.md
+|   |   |-- PHASE_4_2_4_EXECUTION_REPORT.md
+|   |   |-- PHASE_4_2_4_ROUTE_AUTH_INVENTORY.md
+|   |   |-- PHASE_4_2_EXECUTION_LOG.md
+|   |   |-- PHASE_4_BACKEND_SOURCE_OF_TRUTH.md
+|   |   |-- PHASE_4_FINAL_REPORT.md
+|   |   |-- PHASE_4_ROUTE_INVENTORY.md
+|   |   |-- POLICY_ENFORCEMENT_REPORT.md
+|   |   |-- PRODUCTION_READINESS_REPORT.md
+|   |   |-- REMAINING_GAPS.md
+|   |   |-- REMAINING_IMPLEMENTATION_GAPS.md
+|   |   |-- REPOSITORY_COMPLETION_REGISTER.md
+|   |   |-- REPOSITORY_STRUCTURE.txt
+|   |   |-- SECURITY_ASSESSMENT.md
+|   |   |-- SECURITY_FIX_REPORT.md
+|   |   |-- TENANT_ISOLATION_REPORT.md
+|   |   `-- TESTING_AND_VERIFICATION_REPORT.md
+|   |-- onboarding
+|   |-- roadmap
+|   `-- security
+|-- ENGINEERING_REPORT.md
+|-- ENGINEERING_REPORT.md.save
+|-- fixed.txt
+|-- infra
+|   |-- ci
+|   |-- compose
+|   |-- docker
+|   |-- k8s
+|   `-- monitoring
+|-- _legacy_nextjs
+|-- n.fixed.txt
+|-- n.txt
+|-- packages
+|   |-- api-client
+|   |-- config
+|   |-- design-system
+|   `-- types
+|-- README.md
+|-- repo-files.txt
+|-- run.sh
+|-- scripts
+|-- _security_proposal
+|   |-- architecture
+|   |-- baseline
+|   |   |-- git_branch.txt
+|   |   |-- git_head.txt
+|   |   |-- git_status.txt
+|   |   `-- hashes.sha256
+|   |-- integration_design
+|   |-- policy_engine
+|   |   |-- conditions.py
+|   |   |-- decisions.py
+|   |   |-- enums.py
+|   |   |-- grants.py
+|   |   |-- __init__.py
+|   |   |-- policy.py
+|   |   |-- principals.py
+|   |   `-- scopes.py
+|   |-- review
+|   |-- tests
+|   `-- verify_preservation.sh
+|-- vercel.json
+`-- videos
+    |-- downloads
+    |-- educational
+    |-- mathematics
+    |-- programming
+    |-- science
+    |-- technology
+    |-- thumbnails
+    `-- tutorials
+
+80 directories, 107 files

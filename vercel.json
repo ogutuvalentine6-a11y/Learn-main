@@ -1,11 +1,11 @@
 {
   "services": {
     "web": {
-      "root": "_legacy_nextjs",
+      "root": "apps/web",
       "framework": "nextjs"
     },
     "backend": {
-      "root": "backend",
+      "root": "apps/api",
       "entrypoint": "main:app"
     }
   },
