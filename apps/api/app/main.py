@@ -74,6 +74,10 @@ for mod in (
 async def health():
     return {"status": "ok"}
 
+# ── AI Study Assistant (added 2026-11-26) ──
+from app.routers import study_assistant  # noqa: E402
+app.include_router(study_assistant.router)
+
 
 if __name__ == "__main__":
     import uvicorn
