@@ -12,6 +12,7 @@ import {
   DollarIcon, ShieldIcon, VideoIcon,
 } from "@/components/layout/icons";
 import "@/app/globals.css";
+import { QuickAccess } from "@/components/QuickAccess";
 
 const studentNav: NavItem[] = [
   { href: "/student/dashboard",   label: "Dashboard",    icon: <HomeIcon size={18} /> },
@@ -118,7 +119,7 @@ export default function App({ Component, pageProps }: AppProps) {
       </Head>
       {nav ? (
         <AppShell nav={nav} backgroundVariant={bg}>
-          <Component {...pageProps} />
+          <><Component {...pageProps} /><QuickAccess /></>
         </AppShell>
       ) : (
         <Component {...pageProps} />
