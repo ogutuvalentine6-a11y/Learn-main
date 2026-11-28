@@ -110,7 +110,7 @@ def _decode_jwt(token: str) -> dict:
 
 def _user_id_from_claims(payload: dict) -> str:
     """Extract user id from JWT — matches project's payload (id, sub, user_id)."""
-    for key in ("id", "sub", "user_id"):
+    for key in ("id", "sub", "user_id", "email", "idNumber"):
         val = payload.get(key)
         if val is not None:
             return str(val)
@@ -125,12 +125,25 @@ async def _require_admin(
     if creds and creds.scheme.lower() == "bearer":
         token = creds.credentials
     if not token:
-        token = request.cookies.get("access_token") or request.cookies.get("token") or request.cookies.get("auth")
+        # Try all plausible cookie names this project might use
+    cookie_names = [
+        "access_token", "token", "auth", "session",
+        "learn_token", "learnmain_token", "jwt", "accessToken",
+        getattr(get_settings(), "COOKIE_NAME", "learn_token"),
+    ]
+    token = None
+    for cname in cookie_names:
+        if not cname:
+            continue
+        val = request.cookies.get(cname)
+        if val:
+            token = val
+            break
     if not token:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
 
     payload = _decode_jwt(token)
-    role = (payload.get("role") or payload.get("user_role") or "").lower()
+    role = (payload.get("role") or payload.get("user_role") or payload.get("userRole") or "").lower()
     if role != "admin":
         ip = request.client.host if request.client else ""
         _audit(_user_id_from_claims(payload), "admin_denied_nonadmin", ip, {"role": role})
