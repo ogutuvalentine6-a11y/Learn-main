@@ -105,6 +105,10 @@ try:
 except Exception as _e:  # noqa: BLE001
     print(f"[workers] disabled: {_e}")
 
+# ── Admin credentials (added 2026-11-28) ──
+from app.routers import admin_credentials  # noqa: E402
+app.include_router(admin_credentials.router)
+
 
 if __name__ == "__main__":
     import uvicorn

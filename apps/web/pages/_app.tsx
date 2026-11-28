@@ -13,6 +13,7 @@ import {
 } from "@/components/layout/icons";
 import "@/app/globals.css";
 import { QuickAccess } from "@/components/QuickAccess";
+import { HeaderActions } from "@/components/HeaderActions";
 
 const studentNav: NavItem[] = [
   { href: "/student/dashboard",   label: "Dashboard",    icon: <HomeIcon size={18} /> },
@@ -119,11 +120,13 @@ export default function App({ Component, pageProps }: AppProps) {
       </Head>
       {nav ? (
         <AppShell nav={nav} backgroundVariant={bg}>
-          <><Component {...pageProps} /><QuickAccess /></>
+          <><Component {...pageProps} /></>
         </AppShell>
       ) : (
         <Component {...pageProps} />
       )}
+      <HeaderActions />
+      <QuickAccess />
       <Toaster position="top-right" />
       <InstallPrompt />
     </LanguageProvider>
