@@ -180,9 +180,45 @@ export function PublicAIAssistant() {
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
         data-testid="public-ai-trigger"
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-20 left-4 z-[60] w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-2xl flex items-center justify-center text-2xl hover:scale-105 active:scale-95 transition-transform"
+        className="group fixed bottom-20 left-4 z-[60] w-16 h-16 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center relative overflow-visible"
+        style={{
+          background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%)",
+          boxShadow: "0 0 24px rgba(139, 92, 246, 0.6), 0 8px 32px rgba(99, 102, 241, 0.4)",
+        }}
       >
-        {open ? "×" : "🤖"}
+        <span className="absolute inset-0 rounded-full animate-ping opacity-30"
+          style={{ background: "linear-gradient(135deg, #6366f1, #ec4899)" }} />
+        <span className="absolute inset-0 rounded-full blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: "radial-gradient(circle, #a78bfa 0%, transparent 70%)" }} />
+        {open ? (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            className="w-7 h-7 relative z-10">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        ) : (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"
+            className="w-8 h-8 relative z-10 drop-shadow-lg">
+            <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z"
+              className="group-hover:rotate-45 origin-center transition-transform duration-500"
+              style={{ transformOrigin: "12px 10px" }} />
+            <path d="M19 3L19.5 5L21.5 5.5L19.5 6L19 8L18.5 6L16.5 5.5L18.5 5L19 3Z"
+              opacity="0.9"
+              className="group-hover:scale-125 transition-transform duration-300"
+              style={{ transformOrigin: "19px 5.5px" }} />
+            <path d="M5 15L5.4 16.6L7 17L5.4 17.4L5 19L4.6 17.4L3 17L4.6 16.6L5 15Z"
+              opacity="0.85"
+              className="group-hover:scale-125 transition-transform duration-300"
+              style={{ transformOrigin: "5px 17px" }} />
+          </svg>
+        )}
+        {!open && (
+          <span className="absolute -top-1 -right-1 z-20 text-[9px] font-black tracking-wider text-white px-1.5 py-0.5 rounded-full shadow-md"
+            style={{ background: "linear-gradient(135deg, #ec4899, #f43f5e)" }}>
+            AI
+          </span>
+        )}
       </button>
 
       {open && (

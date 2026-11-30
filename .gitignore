@@ -50,3 +50,12 @@ apps/web.bak-*/
 *.pyc
 __pycache__/
 *.log
+
+# Local backups — not tracked
+*.bak
+*.bak-*
+*.bak-icon
+*.before-*
+*.footer-backup
+nohup.out
+/tmp/*.patch
