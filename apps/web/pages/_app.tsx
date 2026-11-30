@@ -14,6 +14,10 @@ import {
 import "@/app/globals.css";
 import { QuickAccess } from "@/components/QuickAccess";
 import { HeaderActions } from "@/components/HeaderActions";
+import FooterMega from "@/components/FooterMega";
+import "katex/dist/katex.min.css";
+import "highlight.js/styles/github-dark.css";
+import { PublicAIAssistant } from "@/components/PublicAIAssistant";
 
 const studentNav: NavItem[] = [
   { href: "/student/dashboard",   label: "Dashboard",    icon: <HomeIcon size={18} /> },
@@ -129,6 +133,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <QuickAccess />
       <Toaster position="top-right" />
       <InstallPrompt />
-    </LanguageProvider>
+      <PublicAIAssistant />
+      </LanguageProvider>
   );
 }

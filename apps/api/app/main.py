@@ -109,6 +109,10 @@ except Exception as _e:  # noqa: BLE001
 from app.routers import admin_credentials  # noqa: E402
 app.include_router(admin_credentials.router)
 
+# ── Public AI assistant (added 2026-11-30) ──
+from app.routers import public_ai  # noqa: E402
+app.include_router(public_ai.router)
+
 
 if __name__ == "__main__":
     import uvicorn
