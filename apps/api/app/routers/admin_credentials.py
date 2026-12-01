@@ -11,7 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from app.core.config import get_settings
@@ -125,20 +125,19 @@ async def _require_admin(
     if creds and creds.scheme.lower() == "bearer":
         token = creds.credentials
     if not token:
-        # Try all plausible cookie names this project might use
-    cookie_names = [
-        "access_token", "token", "auth", "session",
-        "learn_token", "learnmain_token", "jwt", "accessToken",
-        getattr(get_settings(), "COOKIE_NAME", "learn_token"),
-    ]
-    token = None
-    for cname in cookie_names:
-        if not cname:
-            continue
-        val = request.cookies.get(cname)
-        if val:
-            token = val
-            break
+        # Try all plausible cookie names this project might use.
+        cookie_names = [
+            "access_token", "token", "auth", "session",
+            "learn_token", "learnmain_token", "jwt", "accessToken",
+            getattr(get_settings(), "COOKIE_NAME", "learn_token"),
+        ]
+        for cname in cookie_names:
+            if not cname:
+                continue
+            val = request.cookies.get(cname)
+            if val:
+                token = val
+                break
     if not token:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
 
@@ -175,28 +174,6 @@ async def list_credentials(request: Request, claims: dict = Depends(_require_adm
         "audited_as": uid,
         "ts": datetime.now(timezone.utc).isoformat(),
     }
-
-
-@router.post("/credentials/reveal")
-async def reveal_credentials(
-    request: Request,
-    x_reveal_confirm: str = Header(default=""),
-    claims: dict = Depends(_require_admin),
-):
-    uid = _user_id_from_claims(claims)
-    _rate_check(uid)
-    if x_reveal_confirm != "REVEAL":
-        _audit(uid, "reveal_denied", request.client.host if request.client else "")
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Missing X-Reveal-Confirm: REVEAL header")
-    _audit(uid, "reveal_full", request.client.host if request.client else {})
-
-    s = get_settings()
-    out = {}
-    for key in SENSITIVE_KEYS:
-        val = getattr(s, key, None)
-        if val is not None and val != "":
-            out[key] = str(val)
-    return {"sensitive": out, "ts": datetime.now(timezone.utc).isoformat()}
 
 
 @router.get("/audit-log")
