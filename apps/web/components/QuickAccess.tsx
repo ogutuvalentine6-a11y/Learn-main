@@ -4,7 +4,7 @@ const LINKS = [
   { href: "/student/study-assistant", label: "AI Tutor",      icon: "🤖" },
   { href: "/student/notifications",   label: "Notifications", icon: "🔔" },
   { href: "/groups",                  label: "Groups",        icon: "👥" },
-  { href: "/meetings/test-room",      label: "Meetings",      icon: "📹" },
+  { href: "/live",                    label: "Meetings",      icon: "📹" },
 ];
 
 export function QuickAccess() {

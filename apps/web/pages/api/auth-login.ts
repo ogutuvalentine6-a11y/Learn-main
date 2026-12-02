@@ -25,13 +25,30 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const crypto = await import("node:crypto");
   const sid = crypto.randomBytes(32).toString("base64url");
   const conn = await connectDB();
+  const rawUser = await conn.connection.collection("users").findOne(
+    { _id: user._id },
+    { projection: { mfaEnabled: 1 } }
+  );
+  const mfaEnabled = rawUser?.mfaEnabled === true;
+
   await conn.connection.collection("auth_sessions").insertOne({
     sessionId: sid,
     userId: user._id,
     createdAt: new Date(),
     expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     revokedAt: null,
+    mfaPending: mfaEnabled,
+    mfaVerified: !mfaEnabled,
   });
+
+  if (mfaEnabled) {
+    return res.status(200).json({
+      mfaRequired: true,
+      pendingSessionId: sid,
+      email: user.email,
+    });
+  }
+
   const token = signToken({ id: user._id.toString(), sid, role: user.role, email: user.email });
   setAuthCookie(res, token);
 

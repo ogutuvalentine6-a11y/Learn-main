@@ -7,7 +7,7 @@ import rehypeHighlight from "rehype-highlight";
 
 const ReactMarkdown = dynamic(() => import("react-markdown"), { ssr: false });
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 const K_MSGS = "learn_ai_messages";
 const K_SESS = "learn_ai_session";
 const K_OPEN = "learn_ai_open";

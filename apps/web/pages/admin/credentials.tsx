@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Head from "next/head";
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 interface Safe { [k: string]: string }
 interface Sensitive { [k: string]: { masked: string; present: boolean } }
@@ -15,12 +15,9 @@ interface AuditEntry {
 export default function AdminCredentialsPage() {
   const [safe, setSafe] = useState<Safe>({});
   const [sensitive, setSensitive] = useState<Sensitive>({});
-  const [revealed, setRevealed] = useState<Record<string, string>>({});
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [showRevealConfirm, setShowRevealConfirm] = useState(false);
-  const [confirmText, setConfirmText] = useState("");
 
   async function load() {
     setLoading(true);
@@ -48,24 +45,6 @@ export default function AdminCredentialsPage() {
       const d = await r.json();
       setAudit(d.entries || []);
     } catch {}
-  }
-
-  async function reveal() {
-    if (confirmText !== "REVEAL") return;
-    try {
-      const r = await fetch(`${API}/api/admin/credentials/reveal`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "X-Reveal-Confirm": "REVEAL" },
-      });
-      if (!r.ok) throw new Error(await r.text());
-      const d = await r.json();
-      setRevealed(d.sensitive || {});
-      setShowRevealConfirm(false);
-      setConfirmText("");
-    } catch (e: any) {
-      setError(e.message);
-    }
   }
 
   useEffect(() => { load(); loadAudit(); }, []);
@@ -110,52 +89,19 @@ export default function AdminCredentialsPage() {
 
           <section className="mb-6">
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-sm font-semibold uppercase text-slate-500">Secrets (masked)</h2>
-              {Object.keys(revealed).length === 0 && (
-                <button onClick={() => setShowRevealConfirm(true)}
-                  className="text-xs px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700">
-                  Reveal full values
-                </button>
-              )}
+              <h2 className="text-sm font-semibold uppercase text-slate-500">Secrets (masked; values cannot be revealed)</h2>
             </div>
             <div className="bg-white border rounded-lg divide-y">
               {Object.entries(sensitive).map(([k, info]) => (
                 <div key={k} className="flex items-center justify-between px-4 py-2">
                   <span className="text-sm text-slate-600 font-mono">{k}</span>
                   <span className={`text-sm font-mono ${info.present ? "text-slate-900" : "text-slate-400"}`}>
-                    {revealed[k] || info.masked || <em>not set</em>}
+                    {info.masked || <em>not set</em>}
                   </span>
                 </div>
               ))}
             </div>
-            {Object.keys(revealed).length > 0 && (
-              <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2 mt-2">
-                ⚠ Full values revealed. Access has been logged to audit trail.
-              </p>
-            )}
           </section>
-
-          {showRevealConfirm && (
-            <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-lg p-6 max-w-md w-full">
-                <h3 className="font-semibold mb-2">Confirm reveal</h3>
-                <p className="text-sm text-slate-600 mb-3">
-                  This action will be logged. Type <b>REVEAL</b> to confirm.
-                </p>
-                <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)}
-                  placeholder="Type REVEAL"
-                  className="w-full border rounded px-3 py-2 text-sm mb-3" />
-                <div className="flex justify-end gap-2">
-                  <button onClick={() => { setShowRevealConfirm(false); setConfirmText(""); }}
-                    className="text-sm px-3 py-1.5 border rounded">Cancel</button>
-                  <button onClick={reveal} disabled={confirmText !== "REVEAL"}
-                    className="text-sm px-3 py-1.5 bg-red-600 text-white rounded disabled:opacity-50">
-                    Reveal
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
 
           <section>
             <h2 className="text-sm font-semibold uppercase text-slate-500 mb-2">Recent audit log</h2>

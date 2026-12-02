@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 interface Message {
   id: number | string;
@@ -30,7 +30,7 @@ export default function ChatPage() {
   useEffect(() => {
     (async () => {
       try {
-        const mr = await fetch(`${API}/api/auth/me`, { credentials: "include" });
+        const mr = await fetch(`${API}/api/auth-me`, { credentials: "include" });
         if (!mr.ok) throw new Error("Not logged in");
         setMe(await mr.json());
       } catch (e: any) {

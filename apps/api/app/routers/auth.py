@@ -353,12 +353,20 @@ async def mfa_login_verify(payload: MFALoginVerifyRequest, response: Response, r
     if not session:
         raise HTTPException(status_code=401, detail="Invalid pending MFA session")
     expires_at = session.get("expiresAt")
-    if expires_at is not None:
-        if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=timezone.utc)
-        if expires_at <= datetime.now(timezone.utc):
-            await db.auth_sessions.update_one({"sessionId": payload.pendingSessionId}, {"$set": {"revokedAt": datetime.now(timezone.utc)}})
-            raise HTTPException(status_code=401, detail="MFA challenge expired")
+    if not isinstance(expires_at, datetime):
+        await db.auth_sessions.update_one(
+            {"sessionId": payload.pendingSessionId},
+            {"$set": {"revokedAt": datetime.now(timezone.utc)}},
+        )
+        raise HTTPException(status_code=401, detail="MFA challenge expired")
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if expires_at <= datetime.now(timezone.utc):
+        await db.auth_sessions.update_one(
+            {"sessionId": payload.pendingSessionId},
+            {"$set": {"revokedAt": datetime.now(timezone.utc)}},
+        )
+        raise HTTPException(status_code=401, detail="MFA challenge expired")
     doc = await db.users.find_one({"_id": session["userId"]})
     if not doc or not doc.get("mfaEnabled") or not verify_totp(doc.get("mfaSecret", ""), payload.code):
         raise HTTPException(status_code=401, detail="Invalid MFA code")
@@ -395,12 +403,20 @@ async def mfa_pending_recover(payload: MFAPendingRecoveryRequest, response: Resp
         raise HTTPException(status_code=401, detail="Invalid pending MFA session")
 
     expires_at = session.get("expiresAt")
-    if expires_at is not None:
-        if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=timezone.utc)
-        if expires_at <= datetime.now(timezone.utc):
-            raise HTTPException(status_code=401, detail="MFA challenge expired")
-
+    if not isinstance(expires_at, datetime):
+        await db.auth_sessions.update_one(
+            {"sessionId": payload.pendingSessionId},
+            {"$set": {"revokedAt": datetime.now(timezone.utc)}},
+        )
+        raise HTTPException(status_code=401, detail="MFA challenge expired")
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if expires_at <= datetime.now(timezone.utc):
+        await db.auth_sessions.update_one(
+            {"sessionId": payload.pendingSessionId},
+            {"$set": {"revokedAt": datetime.now(timezone.utc)}},
+        )
+        raise HTTPException(status_code=401, detail="MFA challenge expired")
     doc = await db.users.find_one({"_id": session["userId"]})
     if not doc:
         raise HTTPException(status_code=401, detail="Invalid user")

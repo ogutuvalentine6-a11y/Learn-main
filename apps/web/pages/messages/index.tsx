@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 interface Conversation {
   id: number | string;
@@ -27,7 +27,7 @@ export default function MessagesListPage() {
   useEffect(() => {
     (async () => {
       try {
-        const r = await fetch(`${API}/api/auth/me`, { credentials: "include" });
+        const r = await fetch(`${API}/api/auth-me`, { credentials: "include" });
         if (!r.ok) throw new Error("Not logged in");
         setMe(await r.json());
 

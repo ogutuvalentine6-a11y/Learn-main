@@ -23,7 +23,7 @@ async def test_javascript_url_rejected(admin_client):
     )
     assert r.status_code == 422
     body = r.json()
-    assert body["error"] == "Invalid input"
+    assert body["error"] == "validation_error"
     # Validator message mentions scheme
     fields = body.get("fields", [])
     assert any("scheme" in f.get("msg", "").lower() for f in fields)

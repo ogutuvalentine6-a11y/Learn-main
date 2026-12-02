@@ -1,0 +1,1117 @@
+
+===== SECTION 0 — Preflight =====
+$ git status --short
+ M apps/api/app/core/config.py
+ M apps/api/app/dependencies.py
+ M apps/api/app/main.py
+ M apps/api/app/routers/admin_credentials.py
+ M apps/api/app/routers/auth.py
+ M apps/api/app/routers/public_ai.py
+ M apps/api/app/services/rate_limiter.py
+ M apps/api/tests/test_auth.py
+ M apps/api/tests/test_live.py
+ M apps/api/tests/test_security.py
+ M apps/web/components/HeaderActions.tsx
+ M apps/web/components/PublicAIAssistant.tsx
+ M apps/web/components/QuickAccess.tsx
+ M apps/web/components/layout/AppShell.tsx
+ M apps/web/lib/api.ts
+ M apps/web/next.config.js
+ M apps/web/pages/_app.tsx
+ M apps/web/pages/admin/credentials.tsx
+ M apps/web/pages/api/auth-login.ts
+ M apps/web/pages/live/schedule.tsx
+ M apps/web/pages/messages/[id].tsx
+ M apps/web/pages/messages/index.tsx
+ M apps/web/tailwind.config.ts
+ M apps/web/tsconfig.json
+ M vercel.json
+?? apps/api/.containerignore
+?? apps/api/tests/test_admin_credentials.py
+?? apps/api/tests/test_live.py.bak.20261130-225828
+?? apps/api/tests/test_public_ai_security.py
+?? apps/api/tests/test_rate_limiter_gateway.py
+?? apps/api/tests/test_security.py.bak.20261130-230701
+?? apps/web/.gitignore
+?? apps/web/next.config.js.bak.20261130-181922
+?? apps/web/public/
+?? backups/admin-credentials-hardening-20261201-223640/
+?? backups/pre-auth-syntax-repair-20261201-234933/
+?? backups/pre-container-fix-20261130-224217/
+?? backups/pre-container-fix-20261130-224244/
+?? backups/pre-container-fix-20261130-224352/
+?? backups/pre-cors-cookie-fix-20261130-232253/
+?? backups/pre-deploy-api-routing-20261130-221155/
+?? backups/pre-deploy-jitsi-20261130-212736/
+?? backups/pre-disable-credential-reveal-20261201-075114/
+?? backups/pre-gateway-hardening-20261201-234833/
+?? backups/pre-gateway-implementation-20261201-232510/
+?? backups/pre-live-routing-fix-20261130-221754/
+?? backups/pre-live-routing-fix-20261130-221836/
+?? backups/pre-origin-validation-20261130-233551/
+?? css-audit-report.txt
+?? infra/local/
+$ git rev-parse --abbrev-ref HEAD
+redesign/mobile-first
+Switched to a new branch 'fix/css-styling-restoration'
+M	apps/api/app/core/config.py
+M	apps/api/app/dependencies.py
+M	apps/api/app/main.py
+M	apps/api/app/routers/admin_credentials.py
+M	apps/api/app/routers/auth.py
+M	apps/api/app/routers/public_ai.py
+M	apps/api/app/services/rate_limiter.py
+M	apps/api/tests/test_auth.py
+M	apps/api/tests/test_live.py
+M	apps/api/tests/test_security.py
+M	apps/web/components/HeaderActions.tsx
+M	apps/web/components/PublicAIAssistant.tsx
+M	apps/web/components/QuickAccess.tsx
+M	apps/web/components/layout/AppShell.tsx
+M	apps/web/lib/api.ts
+M	apps/web/next.config.js
+M	apps/web/pages/_app.tsx
+M	apps/web/pages/admin/credentials.tsx
+M	apps/web/pages/api/auth-login.ts
+M	apps/web/pages/live/schedule.tsx
+M	apps/web/pages/messages/[id].tsx
+M	apps/web/pages/messages/index.tsx
+M	apps/web/tailwind.config.ts
+M	apps/web/tsconfig.json
+M	vercel.json
+
+===== SECTION 1.1 — Project tree (top level) =====
+$ ls -la /home/valentine/Desktop/Learn-main/apps/web
+total 580
+drwxrwxr-x  18 valentine valentine   4096 Dec  2 09:14 .
+drwxrwxr-x   7 valentine valentine   4096 Nov 30 08:10 ..
+drwxrwxr-x   2 valentine valentine   4096 Nov 30 08:13 app
+drwxrwxr-x   3 valentine valentine   4096 Nov 30 18:48 components
+drwxrwxr-x   2 valentine valentine   4096 Nov 14 15:44 contexts
+drwxrwxr-x   2 valentine valentine   4096 Oct 16 11:45 emails
+-rw-------   1 valentine valentine     76 Nov 24 09:12 .env.local
+-rw-rw-r--   1 valentine valentine    334 Nov 16 11:07 .env.local.example
+-rw-rw-r--   1 valentine valentine     11 Nov 30 18:19 .gitignore
+drwxrwxr-x   2 valentine valentine   4096 Nov 26 16:44 lib
+-rw-rw-r--   1 valentine valentine   2191 Nov 16 09:59 middleware.ts
+drwxrwxr-x   2 valentine valentine   4096 Oct 16 11:45 models
+drwxrwxr-x   6 valentine valentine   4096 Dec  2 09:12 .next
+drwxrwxr-x   6 valentine valentine   4096 Nov 23 17:21 .next.backup-20261123-172402
+drwxrwxr-x   6 valentine valentine   4096 Nov 24 09:48 .next.backup-20261124-095056
+drwxrwxr-x   6 valentine valentine   4096 Nov 28 22:23 .next.backup-20261128-223807
+-rw-rw-r--   1 valentine valentine    854 Dec  1 23:25 next.config.js
+-rw-rw-r--   1 valentine valentine    697 Nov 19 14:23 next.config.js.bak.20261130-181922
+drwxrwxr-x   6 valentine valentine   4096 Nov 30 18:21 .next-dev
+-rw-rw-r--   1 valentine valentine    294 Nov 14 10:22 next-env.d.ts
+drwxrwxr-x 223 valentine valentine  12288 Dec  2 08:06 node_modules
+-rw-rw-r--   1 valentine valentine   1346 Nov 30 08:14 package.json
+-rw-rw-r--   1 valentine valentine 128916 Nov 24 08:37 package-lock.json
+drwxrwxr-x  19 valentine valentine   4096 Dec  2 09:04 pages
+-rw-rw-r--   1 valentine valentine 114068 Nov 30 08:14 pnpm-lock.yaml
+-rw-rw-r--   1 valentine valentine     83 Oct 15 17:58 postcss.config.js
+drwxrwxr-x   3 valentine valentine   4096 Dec  2 09:14 public
+drwxrwxr-x   3 valentine valentine   4096 Nov 15 16:16 public_existing
+-rw-rw-r--   1 valentine valentine   2388 Nov 30 18:48 tailwind.config.ts
+-rw-rw-r--   1 valentine valentine    236 Nov 30 08:14 tailwind.config.ts.bak-20261130-184728
+-rw-rw-r--   1 valentine valentine   2388 Nov 30 18:47 tailwind.config.ts.bak-20261130-184820
+-rw-rw-r--   1 valentine valentine   2811 Nov 30 08:10 tailwind.config.ts.bak-public-ai
+-rw-rw-r--   1 valentine valentine    773 Nov 30 18:19 tsconfig.json
+-rw-rw-r--   1 valentine valentine 206190 Dec  1 23:27 tsconfig.tsbuildinfo
+drwxrwxr-x   2 valentine valentine   4096 Oct 16 11:45 types
+
+===== SECTION 1.2 — All CSS/SCSS files =====
+/home/valentine/Desktop/Learn-main/apps/web/app/globals.css
+/home/valentine/Desktop/Learn-main/apps/web/.next.backup-20261128-223807/static/css/48157014c59ac4a3.css
+
+===== SECTION 1.3 — Config files present =====
+-rw-rw-r-- 1 valentine valentine  854 Dec  1 23:25 /home/valentine/Desktop/Learn-main/apps/web/next.config.js
+-rw-rw-r-- 1 valentine valentine  697 Nov 19 14:23 /home/valentine/Desktop/Learn-main/apps/web/next.config.js.bak.20261130-181922
+-rw-rw-r-- 1 valentine valentine 1346 Nov 30 08:14 /home/valentine/Desktop/Learn-main/apps/web/package.json
+-rw-rw-r-- 1 valentine valentine   83 Oct 15 17:58 /home/valentine/Desktop/Learn-main/apps/web/postcss.config.js
+-rw-rw-r-- 1 valentine valentine 2388 Nov 30 18:48 /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts
+-rw-rw-r-- 1 valentine valentine  236 Nov 30 08:14 /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts.bak-20261130-184728
+-rw-rw-r-- 1 valentine valentine 2388 Nov 30 18:47 /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts.bak-20261130-184820
+-rw-rw-r-- 1 valentine valentine 2811 Nov 30 08:10 /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts.bak-public-ai
+
+===== SECTION 1.4 — package.json (deps + scripts) =====
+{
+  "name": "learning-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-email/components": "0.0.22",
+    "@upstash/ratelimit": "2.0.2",
+    "@upstash/redis": "1.34.0",
+    "axios": "1.7.3",
+    "bcryptjs": "2.4.3",
+    "cloudinary": "2.4.0",
+    "cookie": "0.6.0",
+    "highlight.js": "^11.12.0",
+    "jose": "^5.10.0",
+    "jsonwebtoken": "9.0.2",
+    "katex": "^0.19.1",
+    "mongoose": "8.5.1",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hot-toast": "2.4.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "resend": "3.5.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/bcryptjs": "2.4.6",
+    "@types/cookie": "0.6.0",
+    "@types/jsonwebtoken": "9.0.6",
+    "@types/node": "20.14.14",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.40",
+    "tailwindcss": "3.4.7",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
+
+===== SECTION 1.5 — Tailwind version resolved =====
+(node:124881) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+learning-platform@1.0.0 /home/valentine/Desktop/Learn-main/apps/web
+├─┬ @react-email/components@0.0.22 -> ./node_modules/.pnpm/@react-email+components@0.0.22_@types+react@18.3.3_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@react-email/components
+│ └─┬ @react-email/tailwind@0.0.19 -> ./node_modules/.pnpm/@react-email+tailwind@0.0.19_react@18.3.1/node_modules/@react-email/tailwind
+│   └── tailwindcss@3.4.7 deduped invalid: "3.3.2" from node_modules/.pnpm/@react-email+tailwind@0.0.19_react@18.3.1/node_modules/@react-email/tailwind -> ./node_modules/.pnpm/tailwindcss@3.4.7/node_modules/tailwindcss
+├─┬ @tailwindcss/typography@0.5.20 -> ./node_modules/.pnpm/@tailwindcss+typography@0.5.20_tailwindcss@3.4.7/node_modules/@tailwindcss/typography
+│ └── tailwindcss@3.4.7 -> ./node_modules/.pnpm/tailwindcss@3.4.7/node_modules/tailwindcss
+└── tailwindcss@3.4.7 -> ./node_modules/.pnpm/tailwindcss@3.4.7/node_modules/tailwindcss
+
+npm error code ELSPROBLEMS
+npm error invalid: tailwindcss@3.4.7 /home/valentine/Desktop/Learn-main/apps/web/node_modules/tailwindcss
+npm error A complete log of this run can be found in: /home/valentine/.npm/_logs/2026-12-02T06_22_27_293Z-debug-0.log
+
+===== SECTION 1.6 — postcss config contents =====
+--- /home/valentine/Desktop/Learn-main/apps/web/postcss.config.js ---
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+
+===== SECTION 1.7 — tailwind config contents =====
+--- /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts ---
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./emails/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50: "#FFF8E7",
+          100: "#FDECC8",
+          200: "#FBD88A",
+          300: "#F7C65F",
+          400: "#F4B544",
+          500: "#E99A16",
+          600: "#C45500",
+          700: "#A84400",
+          800: "#232F3E",
+          900: "#131921",
+        },
+        bg: {
+          DEFAULT: "#F5F7FA",
+          dashboard: "#FFF8E7",
+          workspace: "#FFFFFF",
+          important: "#FFF1D6",
+        },
+        surface: {
+          DEFAULT: "#FFFFFF",
+          2: "#F3F4F6",
+        },
+        footer: "#232F3E",
+        border: "#E2E8F0",
+        fg: {
+          DEFAULT: "#131921",
+          muted: "#475569",
+          subtle: "#64748B",
+        },
+        success: "#16A34A",
+        warning: "#D97706",
+        error: "#DC2626",
+        info: "#0891B2",
+      },
+      fontFamily: {
+        sans: [
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      borderRadius: {
+        card: "0.75rem",
+        sm: "0.5rem",
+        md: "0.75rem",
+        lg: "1rem",
+        xl: "1.25rem",
+        full: "9999px",
+      },
+      boxShadow: {
+        card: "0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)",
+        sm: "0 1px 2px rgb(15 23 42 / 0.05)",
+        md: "0 4px 12px rgb(15 23 42 / 0.08), 0 2px 4px rgb(15 23 42 / 0.04)",
+        lg: "0 12px 24px rgb(15 23 42 / 0.10), 0 4px 8px rgb(15 23 42 / 0.05)",
+      },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "slide-up": {
+          from: { transform: "translateY(8px)", opacity: "0" },
+          to: { transform: "translateY(0)", opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-in": "fade-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "slide-up": "slide-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+      },
+    },
+  },
+  plugins: [require("@tailwindcss/typography")],
+};
+
+export default config;
+--- /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts.bak-20261130-184728 ---
+import type { Config } from "tailwindcss";
+const config: Config = {
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  theme: { extend: {} },
+  plugins: [require("@tailwindcss/typography")],
+};
+export default config;
+--- /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts.bak-20261130-184820 ---
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./emails/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50: "#FFF8E7",
+          100: "#FDECC8",
+          200: "#FBD88A",
+          300: "#F7C65F",
+          400: "#F4B544",
+          500: "#E99A16",
+          600: "#C45500",
+          700: "#A84400",
+          800: "#232F3E",
+          900: "#131921",
+        },
+        bg: {
+          DEFAULT: "#F5F7FA",
+          dashboard: "#FFF8E7",
+          workspace: "#FFFFFF",
+          important: "#FFF1D6",
+        },
+        surface: {
+          DEFAULT: "#FFFFFF",
+          2: "#F3F4F6",
+        },
+        footer: "#232F3E",
+        border: "#E2E8F0",
+        fg: {
+          DEFAULT: "#131921",
+          muted: "#475569",
+          subtle: "#64748B",
+        },
+        success: "#16A34A",
+        warning: "#D97706",
+        error: "#DC2626",
+        info: "#0891B2",
+      },
+      fontFamily: {
+        sans: [
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      borderRadius: {
+        card: "0.75rem",
+        sm: "0.5rem",
+        md: "0.75rem",
+        lg: "1rem",
+        xl: "1.25rem",
+        full: "9999px",
+      },
+      boxShadow: {
+        card: "0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)",
+        sm: "0 1px 2px rgb(15 23 42 / 0.05)",
+        md: "0 4px 12px rgb(15 23 42 / 0.08), 0 2px 4px rgb(15 23 42 / 0.04)",
+        lg: "0 12px 24px rgb(15 23 42 / 0.10), 0 4px 8px rgb(15 23 42 / 0.05)",
+      },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "slide-up": {
+          from: { transform: "translateY(8px)", opacity: "0" },
+          to: { transform: "translateY(0)", opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-in": "fade-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "slide-up": "slide-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+      },
+    },
+  },
+  plugins: [require("@tailwindcss/typography")],
+};
+
+export default config;
+--- /home/valentine/Desktop/Learn-main/apps/web/tailwind.config.ts.bak-public-ai ---
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./emails/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // --brand-* : one hue family, 9 steps. Reskin by editing this block only.
+        brand: {
+          50:  "#FFF8E7",  // Soft Academic Blue
+          100: "#FDECC8",
+          200: "#FBD88A",
+          300: "#F7C65F",
+          400: "#F4B544",
+          500: "#E99A16",
+          600: "#C45500",  // Professional Blue — buttons, links, active state
+          700: "#A84400",  // hover
+          800: "#232F3E",  // Deep Academic Navy — headings on light, dark panels
+          900: "#131921",  // deepest navy
+        },
+        // --bg-* : page-level backgrounds. Use intent, not hex.
+        bg: {
+          DEFAULT:    "#F5F7FA",  // main app background
+          dashboard:  "#FFF8E7",  // dashboard body
+          workspace:  "#FFFFFF",  // learning workspace (course-view, video)
+          important:  "#FFF1D6",  // callout / emphasis section
+        },
+        // --surface-* : card / panel / nav surfaces (always light in this theme)
+        surface: { DEFAULT: "#FFFFFF", 2: "#F3F4F6" },
+        // --footer : deep navy band
+        footer: "#232F3E",
+        // --border
+        border: "#E2E8F0",
+        // --text-*
+        fg: {
+          DEFAULT: "#131921",
+          muted:   "#475569",
+          subtle:  "#64748B",
+        },
+        // --status-*
+        success: "#16A34A",
+        warning: "#D97706",
+        error:   "#DC2626",
+        info:    "#0891B2",
+      },
+      fontFamily: {
+        sans: [
+          "ui-sans-serif", "system-ui", "-apple-system",
+          "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif",
+        ],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      borderRadius: {
+        card: "0.75rem",
+        sm: "0.5rem", md: "0.75rem", lg: "1rem", xl: "1.25rem", full: "9999px",
+      },
+      boxShadow: {
+        card: "0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)",
+        sm:  "0 1px 2px rgb(15 23 42 / 0.05)",
+        md:  "0 4px 12px rgb(15 23 42 / 0.08), 0 2px 4px rgb(15 23 42 / 0.04)",
+        lg:  "0 12px 24px rgb(15 23 42 / 0.10), 0 4px 8px rgb(15 23 42 / 0.05)",
+      },
+      keyframes: {
+        "fade-in":  { from: { opacity: "0" }, to: { opacity: "1" } },
+        "slide-up": {
+          from: { transform: "translateY(8px)", opacity: "0" },
+          to:   { transform: "translateY(0)",   opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-in":  "fade-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "slide-up": "slide-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
+
+===== SECTION 1.8 — next config contents =====
+--- /home/valentine/Desktop/Learn-main/apps/web/next.config.js ---
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Keep development Webpack output separate from production builds.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
+  reactStrictMode: true,
+  images: {
+    domains: ["res.cloudinary.com"],
+  },
+  env: {
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+  },
+  async rewrites() {
+    const backendOrigin =
+      process.env.FASTAPI_BACKEND_URL ||
+      (process.env.VERCEL ? "" : "http://127.0.0.1:8000");
+
+    if (!backendOrigin) {
+      throw new Error("FASTAPI_BACKEND_URL must be configured for Vercel.");
+    }
+
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        {
+          source: "/api/:path*",
+          destination: `${backendOrigin}/api/:path*`,
+        },
+      ],
+      fallback: [],
+    };
+  },
+};
+
+module.exports = nextConfig;
+--- /home/valentine/Desktop/Learn-main/apps/web/next.config.js.bak.20261130-181922 ---
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  images: {
+    domains: ["res.cloudinary.com"],
+  },
+  env: {
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+  },
+  async rewrites() {
+    return {
+      // BEFORE filesystem routes — critical: this makes /api/* go to
+      // FastAPI, not to _legacy_nextjs/pages/api/*.ts which still exist
+      // on disk for preservation.
+      beforeFiles: [
+        {
+          source: '/api/:path*',
+          destination: `${process.env.FASTAPI_BACKEND_URL || 'http://127.0.0.1:8000'}/api/:path*`,
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+};
+
+module.exports = nextConfig;
+
+===== SECTION 1.9 — Global CSS entry contents =====
+--- /home/valentine/Desktop/Learn-main/apps/web/app/globals.css ---
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Backgrounds — mirror tailwind.config.ts for any inline CSS usage */
+    --background:           #F5F7FA;
+    --background-dashboard: #FFF8E7;
+    --background-workspace: #FFFFFF;
+    --background-important: #FFF1D6;
+
+    /* Surfaces */
+    --surface:           #FFFFFF;
+    --surface-secondary: #F3F4F6;
+
+    /* Brand */
+    --primary:      #C45500;
+    --primary-dark: #232F3E;
+    --primary-soft: #FFF1D6;
+
+    /* Text */
+    --text-primary:   #131921;
+    --text-secondary: #475569;
+
+    /* Border */
+    --border: #E2E8F0;
+
+    /* Status */
+    --success: #16A34A;
+    --warning: #D97706;
+    --danger:  #DC2626;
+    --info:    #0891B2;
+
+    /* Footer */
+    --footer: #232F3E;
+  }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { overflow-x: hidden; }
+  html, body, #__next { height: 100%; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  * { box-sizing: border-box; }
+
+  @media (max-width: 767px) {
+    button, [role="button"], input, select, textarea {
+      min-height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* HOME_ANIMATIONS */
+@keyframes homeFadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes homeFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes homeSlideDown {
+  from { opacity: 0; max-height: 0; }
+  to   { opacity: 1; max-height: 600px; }
+}
+@keyframes homeScaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-home-fade-in-up { animation: homeFadeInUp 0.6s ease-out both; }
+.animate-home-fade-in    { animation: homeFadeIn 0.5s ease-out both; }
+.animate-home-slide-down { animation: homeSlideDown 0.25s ease-out both; overflow: hidden; }
+.animate-home-scale-in   { animation: homeScaleIn 0.4s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-home-fade-in-up,
+  .animate-home-fade-in,
+  .animate-home-slide-down,
+  .animate-home-scale-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    max-height: none !important;
+  }
+}
+
+
+/* Accessible typography defaults */
+html {
+  font-size: 17px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+body {
+  line-height: 1.6;
+}
+--- /home/valentine/Desktop/Learn-main/apps/web/pages/_app.tsx ---
+import type { AppProps } from "next/app";
+import { useEffect } from "react";
+import { useRouter } from "next/router";
+import Head from "next/head";
+import { Toaster } from "react-hot-toast";
+import { LanguageProvider } from "@/contexts/LanguageContext";
+import InstallPrompt from "@/components/InstallPrompt";
+import { AppShell, type NavItem } from "@/components/layout/AppShell";
+import {
+  HomeIcon, BookIcon, CalendarIcon, ChartIcon, CardIcon,
+  CheckIcon, AwardIcon, UsersIcon, ClipboardIcon, FileIcon,
+  DollarIcon, ShieldIcon, VideoIcon,
+} from "@/components/layout/icons";
+import "@/app/globals.css";
+import { HeaderActions } from "@/components/HeaderActions";
+import FooterMega from "@/components/FooterMega";
+import "katex/dist/katex.min.css";
+import "highlight.js/styles/github-dark.css";
+import { PublicAIAssistant } from "@/components/PublicAIAssistant";
+
+const studentNav: NavItem[] = [
+  { href: "/student/dashboard",   label: "Dashboard",    icon: <HomeIcon size={18} /> },
+  { href: "/student/courses",     label: "Courses",      icon: <BookIcon size={18} /> },
+  { href: "/student/schedule",    label: "Schedule",     icon: <CalendarIcon size={18} /> },
+  { href: "/student/attendance",  label: "Attendance",   icon: <CheckIcon size={18} /> },
+  { href: "/student/certificate", label: "Certificates", icon: <AwardIcon size={18} /> },
+  { href: "/student/analytics",   label: "Analytics",    icon: <ChartIcon size={18} /> },
+  { href: "/student/invoices",    label: "Invoices",     icon: <CardIcon size={18} /> },
+  { href: "/student/achievements",label: "Achievements", icon: <AwardIcon size={18} /> },
+  { href: "/student/welfare",     label: "Welfare",      icon: <FileIcon size={18} /> },
+  { href: "/student/security",    label: "Security",     icon: <ShieldIcon size={18} /> },
+  { href: "/student/work",         label: "Notes & Tasks", icon: <ClipboardIcon size={18} /> },
+];
+
+const staffNav: NavItem[] = [
+  { href: "/staff/dashboard",          label: "Dashboard",  icon: <HomeIcon size={18} /> },
+  { href: "/staff/course-manage",      label: "Courses",    icon: <BookIcon size={18} /> },
+  { href: "/staff/student-progress",   label: "Students",   icon: <UsersIcon size={18} /> },
+  { href: "/staff/quizzes",            label: "Quizzes",    icon: <ClipboardIcon size={18} /> },
+  { href: "/staff/timetable",          label: "Timetable",  icon: <CalendarIcon size={18} /> },
+  { href: "/staff/analytics",          label: "Analytics",  icon: <ChartIcon size={18} /> },
+  { href: "/staff/attendance",         label: "Attendance", icon: <CheckIcon size={18} /> },
+  { href: "/staff/review-submission",  label: "Submissions",icon: <FileIcon size={18} /> },
+];
+
+const adminNav: NavItem[] = [
+  { href: "/admin/dashboard",  label: "Dashboard", icon: <HomeIcon size={18} /> },
+  { href: "/admin/users",      label: "Users",     icon: <UsersIcon size={18} /> },
+  { href: "/admin/courses",    label: "Courses",   icon: <BookIcon size={18} /> },
+  { href: "/admin/payments",   label: "Payments",  icon: <DollarIcon size={18} /> },
+  { href: "/admin/analytics",  label: "Analytics", icon: <ChartIcon size={18} /> },
+  { href: "/admin/admissions", label: "Admissions",icon: <FileIcon size={18} /> },
+  { href: "/admin/institutions", label: "Institutions", icon: <ShieldIcon size={18} /> },
+  { href: "/admin/finance",    label: "Finance",   icon: <CardIcon size={18} /> },
+  { href: "/admin/marks",      label: "Marks",     icon: <ClipboardIcon size={18} /> },
+  { href: "/admin/calendar",   label: "Calendar",  icon: <CalendarIcon size={18} /> },
+  { href: "/admin/homepage",   label: "Homepage",  icon: <BookIcon size={18} /> },
+  { href: "/admin/media",      label: "Media",     icon: <VideoIcon size={18} /> },
+  { href: "/admin/reels",      label: "Reels",     icon: <VideoIcon size={18} /> },
+  { href: "/admin/resources",  label: "Resources", icon: <FileIcon size={18} /> },
+  { href: "/admin/guardians",  label: "Guardians", icon: <ShieldIcon size={18} /> },
+  { href: "/admin/careers",    label: "Careers",   icon: <FileIcon size={18} /> },
+  { href: "/admin/welfare",    label: "Welfare",   icon: <FileIcon size={18} /> },
+  { href: "/admin/logs",       label: "Logs",      icon: <FileIcon size={18} /> },
+  { href: "/admin/assign-staff", label: "Assign Staff", icon: <UsersIcon size={18} /> },
+];
+
+const guardianNav: NavItem[] = [
+  { href: "/guardian/dashboard", label: "Dashboard", icon: <HomeIcon size={18} /> },
+];
+
+function shellFor(pathname: string): NavItem[] | null {
+  if (pathname === "/student"  || pathname.startsWith("/student/"))  return studentNav;
+  if (pathname === "/staff"    || pathname.startsWith("/staff/"))    return staffNav;
+  if (pathname === "/admin"    || pathname.startsWith("/admin/"))    return adminNav;
+  if (pathname === "/guardian" || pathname.startsWith("/guardian/")) return guardianNav;
+  return null;
+}
+
+// Dashboard pages get the softer blue surface; learning surfaces get the
+// workspace tint. Everything else stays on the main app background.
+function backgroundFor(pathname: string): "default" | "dashboard" | "workspace" {
+  if (
+    pathname.endsWith("/dashboard") ||
+    pathname === "/student" || pathname === "/staff" || pathname === "/admin"
+  ) return "dashboard";
+  if (
+    pathname.startsWith("/student/course-view") ||
+    pathname.startsWith("/student/session")     ||
+    pathname.startsWith("/live/sessions")
+  ) return "workspace";
+  return "default";
+}
+
+export default function App({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    // Service workers are disabled during development.
+    if (process.env.NODE_ENV !== "production") return;
+
+    if (typeof window === "undefined") return;
+    if (!("serviceWorker" in navigator)) return;
+
+    if (
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+    ) {
+      return;
+    }
+
+    navigator.serviceWorker
+      .register("/sw.js")
+      .catch((err) => console.warn("SW registration failed:", err));
+  }, []);
+
+  const { pathname } = useRouter();
+  const nav = shellFor(pathname);
+  const bg  = backgroundFor(pathname);
+
+  return (
+    <LanguageProvider>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </Head>
+      {nav ? (
+        <AppShell nav={nav} backgroundVariant={bg}>
+          <><Component {...pageProps} /></>
+        </AppShell>
+      ) : (
+        <Component {...pageProps} />
+      )}
+      <HeaderActions />
+      <Toaster position="top-right" />
+      <InstallPrompt />
+      <PublicAIAssistant />
+      </LanguageProvider>
+  );
+}
+
+===== SECTION 1.10 — Router type =====
+APP ROUTER present (app/ exists)
+PAGES ROUTER present (pages/ exists)
+
+===== SECTION 1.11 — Dynamic class-name scan (Tailwind cannot see these) =====
+
+===== SECTION 1.12 — Workspace package imports from apps/web =====
+/home/valentine/Desktop/Learn-main/apps/web/components/layout/AppShell.tsx.bak-20261130-184820:7:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/layout/AppShell.tsx.bak-20261130-184728:7:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/layout/AppShell.tsx.bak-layout-20261130-185053:7:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/layout/AppShell.tsx:7:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/Navbar.tsx.before-remove-header-support:6:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/LanguageSelector.tsx:2:import { LANGUAGES } from "@/lib/i18n";
+/home/valentine/Desktop/Learn-main/apps/web/components/LanguageSelector.tsx:3:import { useTranslation } from "@/contexts/LanguageContext";
+/home/valentine/Desktop/Learn-main/apps/web/components/FooterMega.tsx:2:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/FooterMega.tsx.bak-20261130-184728:2:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/Footer.tsx:5:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/FooterMega.tsx.footer-backup:2:import SupportContactLinks from "@/components/SupportContactLinks";
+/home/valentine/Desktop/Learn-main/apps/web/components/FooterMega.tsx.bak-20261130-184820:2:import SupportContactLinks from "@/components/SupportContactLinks";
+
+===== SECTION 1.13 — Image references =====
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.before-style-repair-20261202-090440:365:              src="/images/education/hero-classroom.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/student/dashboard.tsx:115:                <img src="/images/education/hero-classroom.jpg" className="h-20 w-full sm:w-32 object-cover rounded-lg shadow-sm" alt="Course" />
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx:365:              src="/images/education/hero-classroom.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.backup-class-fix-20261123-171531:364:              src="/images/education/hero-classroom.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/login.tsx:135:          src="/images/education/library-study-support.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/register.tsx.backup-before-name-update:137:          src="/images/education/collaborative-learning.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/register.tsx:137:          src="/images/education/collaborative-learning.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.backup-before-class-fix-20261123-171204:364:              src="/images/education/hero-classroom.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.before-events-fix-20261117-025733:305:              src="/images/education/hero-classroom.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.backup-final-class-fix-20261123-171821:364:              src="/images/education/hero-classroom.jpg"
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.backup-20261115-083446:85:            <img className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="/images/education/hero-classroom.jpg" alt="Students learning in a classroom" />
+/home/valentine/Desktop/Learn-main/apps/web/pages/index.tsx.backup-20261115-083446:133:                <img className="w-full rounded-2xl shadow-lg object-cover h-80 lg:h-96" src="/images/education/teacher-helping.jpg" alt="Teacher helping students" />
+
+===== SECTION 1.14 — Homepage image directory contents =====
+/home/valentine/Desktop/Learn-main/apps/web/public/images
+
+===== SECTION 1.15 — Suspected overflow-body hack =====
+/home/valentine/Desktop/Learn-main/apps/web/app/globals.css:40:  html, body { overflow-x: hidden; }
+
+===== SECTION 1.16 — Existing build output CSS size (if any) =====
+total 92K
+-rw-rw-r-- 1 valentine valentine 92K Dec  2 09:11 03eac7100e304723.css
+
+===== SECTION 2 — STOP: apply code fixes now =====
+
+===== SECTION 3.1 — typecheck =====
+(node:125103) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+npm notice run learning-platform@1.0.0 typecheck
+npm notice run tsc --noEmit
+
+===== SECTION 3.2 — build =====
+(node:125233) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+npm notice run learning-platform@1.0.0 build
+npm notice run next build
+  ▲ Next.js 14.2.35
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/92) ...
+   Generating static pages (23/92) 
+   Generating static pages (46/92) 
+   Generating static pages (69/92) 
+ ✓ Generating static pages (92/92)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (pages)                              Size     First Load JS
+┌ ○ /                                      8.41 kB         262 kB
+├   /_app                                  0 B             253 kB
+├ ○ /404                                   184 B           254 kB
+├ ○ /about                                 2.2 kB          260 kB
+├ ○ /academic-calendar (307 ms)            2.44 kB         260 kB
+├ ○ /admin/admissions (432 ms)             3.38 kB         261 kB
+├ ○ /admin/analytics                       3.4 kB          261 kB
+├ ○ /admin/assign-staff                    2.52 kB         261 kB
+├ ○ /admin/calendar                        3.83 kB         262 kB
+├ ○ /admin/careers                         3.89 kB         262 kB
+├ ○ /admin/courses                         2.74 kB         261 kB
+├ ○ /admin/credentials                     1.4 kB          255 kB
+├ ○ /admin/dashboard                       3.63 kB         262 kB
+├ ○ /admin/finance                         3.85 kB         262 kB
+├ ○ /admin/guardians                       3.45 kB         261 kB
+├ ○ /admin/homepage                        4.44 kB         262 kB
+├ ○ /admin/institutions                    3.09 kB         261 kB
+├ ○ /admin/logs                            2.31 kB         260 kB
+├ ○ /admin/marks                           2.4 kB          260 kB
+├ ○ /admin/media                           3.09 kB         261 kB
+├ ○ /admin/payments                        2.7 kB          261 kB
+├ ○ /admin/reels                           2.86 kB         261 kB
+├ ○ /admin/resources                       2.79 kB         261 kB
+├ ○ /admin/user-edit                       2.53 kB         261 kB
+├ ○ /admin/users                           2.77 kB         261 kB
+├ ○ /admin/welfare                         4.01 kB         262 kB
+├ ○ /admissions                            2.31 kB         260 kB
+├ ○ /admissions/status                     1.99 kB         260 kB
+├ ƒ /api/admin-assign-staff                0 B             253 kB
+├ ƒ /api/admin-logs                        0 B             253 kB
+├ ƒ /api/admin-marks-edit                  0 B             253 kB
+├ ƒ /api/admin-user-delete                 0 B             253 kB
+├ ƒ /api/admin-user-update                 0 B             253 kB
+├ ƒ /api/admin-users                       0 B             253 kB
+├ ƒ /api/admin-verify-payment              0 B             253 kB
+├ ƒ /api/auth-login                        0 B             253 kB
+├ ƒ /api/auth-logout                       0 B             253 kB
+├ ƒ /api/auth-me                           0 B             253 kB
+├ ƒ /api/auth-register                     0 B             253 kB
+├ ƒ /api/course-create                     0 B             253 kB
+├ ƒ /api/course-delete                     0 B             253 kB
+├ ƒ /api/course-list                       0 B             253 kB
+├ ƒ /api/course-update                     0 B             253 kB
+├ ƒ /api/paystack-initialize               0 B             253 kB
+├ ƒ /api/paystack-verify                   0 B             253 kB
+├ ƒ /api/paystack-webhook                  0 B             253 kB
+├ ƒ /api/quiz-submit                       0 B             253 kB
+├ ƒ /api/session-create                    0 B             253 kB
+├ ƒ /api/session-list                      0 B             253 kB
+├ ƒ /api/session-progress                  0 B             253 kB
+├ ƒ /api/session-update                    0 B             253 kB
+├ ƒ /api/submission-review                 0 B             253 kB
+├ ƒ /api/upload-material                   0 B             253 kB
+├ ƒ /api/upload-student-file               0 B             253 kB
+├ ○ /assignments                           2.58 kB         261 kB
+├ ○ /assignments/[id]                      1.89 kB         263 kB
+├ ○ /assignments/new                       2.84 kB         261 kB
+├ ○ /careers                               2.34 kB         260 kB
+├ ○ /careers/[id]                          2.04 kB         260 kB
+├ ○ /certificates                          1.92 kB         260 kB
+├ ○ /contact                               1.62 kB         260 kB
+├ ○ /courses                               2.15 kB         256 kB
+├ ○ /courses/[id]                          4.75 kB         263 kB
+├ ○ /discussions                           2.85 kB         261 kB
+├ ○ /discussions/[id]                      3.33 kB         261 kB
+├ ○ /discussions/new                       2.8 kB          261 kB
+├ ○ /events                                1.82 kB         260 kB
+├ ○ /faq                                   3.39 kB         261 kB
+├ ○ /forgot-password                       969 B           254 kB
+├ ○ /groups                                1.76 kB         255 kB
+├ ○ /guardian/dashboard                    2.73 kB         261 kB
+├ ○ /help                                  2.9 kB          261 kB
+├ ○ /instructors                           1.77 kB         260 kB
+├ ○ /instructors/[id]                      1.85 kB         260 kB
+├ ○ /leaderboard                           1.88 kB         260 kB
+├ ○ /live                                  2.82 kB         261 kB
+├ ○ /live/schedule                         2.98 kB         261 kB
+├ ○ /live/sessions/[id]                    2.87 kB         261 kB
+├ ○ /login                                 1.87 kB         255 kB
+├ ○ /meetings/[meetingId]                  2.26 kB         256 kB
+├ ○ /messages                              1.63 kB         255 kB
+├ ○ /messages/[id]                         1.83 kB         255 kB
+├ ○ /mfa                                   1.43 kB         255 kB
+├ ○ /privacy                               3 kB            261 kB
+├ ○ /quizzes                               2.88 kB         261 kB
+├ ○ /quizzes/[id]                          3.47 kB         262 kB
+├ ○ /reels                                 3.34 kB         261 kB
+├ ○ /register                              1.76 kB         255 kB
+├ ○ /reset-password                        1.1 kB          255 kB
+├ ○ /resources                             4.05 kB         262 kB
+├ ○ /staff/analytics                       2.64 kB         261 kB
+├ ○ /staff/attendance                      3.7 kB          262 kB
+├ ○ /staff/course-manage                   2.41 kB         263 kB
+├ ○ /staff/dashboard                       3.38 kB         261 kB
+├ ○ /staff/quiz-builder                    2.64 kB         261 kB
+├ ○ /staff/quizzes                         2.58 kB         261 kB
+├ ○ /staff/quizzes/new                     3.77 kB         262 kB
+├ ○ /staff/review-submission               2.43 kB         260 kB
+├ ○ /staff/student-progress                2.56 kB         261 kB
+├ ○ /staff/timetable                       3.42 kB         261 kB
+├ ○ /staff/videos                          3.48 kB         264 kB
+├ ○ /student/achievements                  3 kB            261 kB
+├ ○ /student/analytics                     2.85 kB         261 kB
+├ ○ /student/attendance                    3.03 kB         261 kB
+├ ○ /student/certificate                   2.28 kB         260 kB
+├ ○ /student/course-view                   2.69 kB         261 kB
+├ ○ /student/courses                       2.83 kB         261 kB
+├ ○ /student/dashboard                     2.4 kB          256 kB
+├ ○ /student/invoices                      3.8 kB          262 kB
+├ ○ /student/notifications                 1.85 kB         255 kB
+├ ○ /student/schedule                      2.86 kB         261 kB
+├ ○ /student/security                      3.1 kB          261 kB
+├ ○ /student/session                       1.61 kB         263 kB
+├ ○ /student/study-assistant               1.95 kB         255 kB
+├ ○ /student/welfare                       4.09 kB         262 kB
+├ ○ /student/work                          3.06 kB         261 kB
+├ ○ /study-groups                          3.13 kB         261 kB
+└ ○ /terms                                 3.08 kB         261 kB
++ First Load JS shared by all              269 kB
+  ├ chunks/framework-7e585640a99ea8c5.js   44.9 kB
+  ├ chunks/main-16136b90831fff97.js        38.6 kB
+  ├ chunks/pages/_app-197b7195e48540a9.js  168 kB
+  ├ css/03eac7100e304723.css               15.7 kB
+  └ other shared chunks (total)            1.56 kB
+
+ƒ Middleware                               32.1 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+===== SECTION 3.3 — Generated CSS bundle size (must be > 5 KB) =====
+total 92K
+-rw-rw-r-- 1 valentine valentine 92K Dec  2 09:23 03eac7100e304723.css
+
+===== SECTION 4.1 — Diff review =====
+$ git status --short
+ M apps/api/app/core/config.py
+ M apps/api/app/dependencies.py
+ M apps/api/app/main.py
+ M apps/api/app/routers/admin_credentials.py
+ M apps/api/app/routers/auth.py
+ M apps/api/app/routers/public_ai.py
+ M apps/api/app/services/rate_limiter.py
+ M apps/api/tests/test_auth.py
+ M apps/api/tests/test_live.py
+ M apps/api/tests/test_security.py
+ M apps/web/components/HeaderActions.tsx
+ M apps/web/components/PublicAIAssistant.tsx
+ M apps/web/components/QuickAccess.tsx
+ M apps/web/components/layout/AppShell.tsx
+ M apps/web/lib/api.ts
+ M apps/web/next.config.js
+ M apps/web/pages/_app.tsx
+ M apps/web/pages/admin/credentials.tsx
+ M apps/web/pages/api/auth-login.ts
+ M apps/web/pages/live/schedule.tsx
+ M apps/web/pages/messages/[id].tsx
+ M apps/web/pages/messages/index.tsx
+ M apps/web/tailwind.config.ts
+ M apps/web/tsconfig.json
+ M vercel.json
+?? apps/api/.containerignore
+?? apps/api/tests/test_admin_credentials.py
+?? apps/api/tests/test_live.py.bak.20261130-225828
+?? apps/api/tests/test_public_ai_security.py
+?? apps/api/tests/test_rate_limiter_gateway.py
+?? apps/api/tests/test_security.py.bak.20261130-230701
+?? apps/web/.gitignore
+?? apps/web/next.config.js.bak.20261130-181922
+?? apps/web/public/
+?? backups/admin-credentials-hardening-20261201-223640/
+?? backups/pre-auth-syntax-repair-20261201-234933/
+?? backups/pre-container-fix-20261130-224217/
+?? backups/pre-container-fix-20261130-224244/
+?? backups/pre-container-fix-20261130-224352/
+?? backups/pre-cors-cookie-fix-20261130-232253/
+?? backups/pre-deploy-api-routing-20261130-221155/
+?? backups/pre-deploy-jitsi-20261130-212736/
+?? backups/pre-disable-credential-reveal-20261201-075114/
+?? backups/pre-gateway-hardening-20261201-234833/
+?? backups/pre-gateway-implementation-20261201-232510/
+?? backups/pre-live-routing-fix-20261130-221754/
+?? backups/pre-live-routing-fix-20261130-221836/
+?? backups/pre-origin-validation-20261130-233551/
+?? css-audit-report.txt
+?? infra/local/
+$ git diff --check
+$ git diff --stat
+ apps/api/app/core/config.py               |  59 +++++++-
+ apps/api/app/dependencies.py              |  43 +++---
+ apps/api/app/main.py                      |  25 +++-
+ apps/api/app/routers/admin_credentials.py | 235 +++++++++++++-----------------
+ apps/api/app/routers/auth.py              |  40 +++--
+ apps/api/app/routers/public_ai.py         |   3 +-
+ apps/api/app/services/rate_limiter.py     | 171 ++++++++++++++++------
+ apps/api/tests/test_auth.py               |  78 ++++++++++
+ apps/api/tests/test_live.py               |  74 ++++++++++
+ apps/api/tests/test_security.py           |   2 +-
+ apps/web/components/HeaderActions.tsx     |   4 +-
+ apps/web/components/PublicAIAssistant.tsx |   2 +-
+ apps/web/components/QuickAccess.tsx       |   2 +-
+ apps/web/components/layout/AppShell.tsx   |   8 +-
+ apps/web/lib/api.ts                       |  18 +--
+ apps/web/next.config.js                   |  21 ++-
+ apps/web/pages/_app.tsx                   |   2 -
+ apps/web/pages/admin/credentials.tsx      |  60 +-------
+ apps/web/pages/api/auth-login.ts          |  17 +++
+ apps/web/pages/live/schedule.tsx          |  56 +++++--
+ apps/web/pages/messages/[id].tsx          |   4 +-
+ apps/web/pages/messages/index.tsx         |   4 +-
+ apps/web/tailwind.config.ts               |  90 +++++++++++-
+ apps/web/tsconfig.json                    |   5 +-
+ vercel.json                               |  17 +--
+ 25 files changed, 698 insertions(+), 342 deletions(-)
+
+===== SECTION 4.2 — Commit + push =====

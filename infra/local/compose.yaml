@@ -1,0 +1,36 @@
+services:
+  learn-api:
+    container_name: learn-main-api
+
+    build:
+      context: ../../apps/api
+      dockerfile: Containerfile
+
+    network_mode: host
+
+    env_file:
+      - ../../apps/api/.env
+
+    environment:
+      ENV: development
+      COOKIE_SECURE: "false"
+      MONGODB_URI: mongodb://127.0.0.1:27017/learn_db
+      DATABASE_NAME: learn_db
+      REDIS_URL: redis://127.0.0.1:6379/0
+      FRONTEND_URL: http://localhost:3000
+
+    restart: "no"
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s

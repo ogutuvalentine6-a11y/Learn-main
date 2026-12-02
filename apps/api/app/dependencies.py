@@ -1,4 +1,5 @@
 from typing import Optional
+from datetime import datetime, timezone
 
 from bson import ObjectId
 from fastapi import Cookie, Depends, HTTPException, Request, status
@@ -11,6 +12,24 @@ from app.services.rate_limiter import enforce
 from app.models.user import UserInDB
 
 settings = get_settings()
+
+
+def _is_authenticated_session(session: Optional[dict]) -> bool:
+    """Accept only active, MFA-verified sessions with a valid expiry."""
+    if not session or session.get("revokedAt") is not None:
+        return False
+    if session.get("mfaPending") is True or session.get("mfaVerified") is not True:
+        return False
+
+    expires_at = session.get("expiresAt")
+    if not isinstance(expires_at, datetime):
+        return False
+
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+
+    return expires_at > datetime.now(timezone.utc)
+
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/api/auth-login", auto_error=False
@@ -46,17 +65,8 @@ async def get_current_user(
     if not sid:
         raise HTTPException(status_code=401, detail="Server-side session required")
     session = await get_database().auth_sessions.find_one({"sessionId": sid, "userId": user_id})
-    if not session or session.get("revokedAt") is not None:
-        raise HTTPException(status_code=401, detail="Session revoked")
-    if session.get("mfaPending") is True or session.get("mfaVerified") is False:
-        raise HTTPException(status_code=401, detail="MFA verification required")
-    expires_at = session.get("expiresAt")
-    if expires_at is not None:
-        from datetime import datetime, timezone
-        if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=timezone.utc)
-        if expires_at <= datetime.now(timezone.utc):
-            raise HTTPException(status_code=401, detail="Session expired")
+    if not _is_authenticated_session(session):
+        raise HTTPException(status_code=401, detail="Session invalid, expired, or not MFA verified")
 
     doc = await get_database().users.find_one({"_id": user_id})
     if not doc:
@@ -105,17 +115,8 @@ async def get_optional_user(
     if not sid:
         return None
     session = await get_database().auth_sessions.find_one({"sessionId": sid, "userId": user_id})
-    if not session or session.get("revokedAt") is not None:
+    if not _is_authenticated_session(session):
         return None
-    if session.get("mfaPending") is True or session.get("mfaVerified") is False:
-        return None
-    expires_at = session.get("expiresAt")
-    if expires_at is not None:
-        from datetime import datetime, timezone
-        if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=timezone.utc)
-        if expires_at <= datetime.now(timezone.utc):
-            return None
     doc = await get_database().users.find_one({"_id": user_id})
     if not doc:
         return None

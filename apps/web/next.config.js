@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep development Webpack output separate from production builds.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   reactStrictMode: true,
   images: {
     domains: ["res.cloudinary.com"],
@@ -8,17 +10,22 @@ const nextConfig = {
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   },
   async rewrites() {
+    const backendOrigin =
+      process.env.FASTAPI_BACKEND_URL ||
+      (process.env.VERCEL ? "" : "http://127.0.0.1:8000");
+
+    if (!backendOrigin) {
+      throw new Error("FASTAPI_BACKEND_URL must be configured for Vercel.");
+    }
+
     return {
-      // BEFORE filesystem routes — critical: this makes /api/* go to
-      // FastAPI, not to _legacy_nextjs/pages/api/*.ts which still exist
-      // on disk for preservation.
-      beforeFiles: [
+      beforeFiles: [],
+      afterFiles: [
         {
-          source: '/api/:path*',
-          destination: `${process.env.FASTAPI_BACKEND_URL || 'http://127.0.0.1:8000'}/api/:path*`,
+          source: "/api/:path*",
+          destination: `${backendOrigin}/api/:path*`,
         },
       ],
-      afterFiles: [],
       fallback: [],
     };
   },

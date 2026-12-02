@@ -19,11 +19,23 @@ except Exception as e:
     print(f"[reconstruct] SecurityHeadersMiddleware skipped: {e}")
 
 # ── CORS ──
-_origins = getattr(settings, "origins", None) or getattr(settings, "allowed_origins", None)
-if isinstance(_origins, str):
-    _origins = [o.strip() for o in _origins.split(",") if o.strip()]
+_origins = [
+    origin.strip().rstrip("/")
+    for origin in settings.CORS_ORIGINS.split(",")
+    if origin.strip()
+]
+
 if not _origins:
-    _origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+    _origins = [settings.FRONTEND_URL.rstrip("/")]
+
+if settings.ENV != "production":
+    _origins.extend([
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ])
+
+_origins = list(dict.fromkeys(_origins))
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_origins,
@@ -78,9 +90,8 @@ async def health():
 from app.routers import study_assistant  # noqa: E402
 app.include_router(study_assistant.router)
 
-# ── WebRTC meeting signaling (added 2026-11-26) ──
-from app.routers import meetings  # noqa: E402
-app.include_router(meetings.router)
+# The unauthenticated demo meeting WebSocket router is intentionally
+# not registered. Authenticated Jitsi sessions use the live router.
 
 # ── Background workers (added 2026-11-26) ──
 # Self-disabling: any failure here is logged, never crashes the app.

@@ -30,6 +30,7 @@ from app.ai.providers.base import get_provider, MockProvider, OpenAIProvider
 
 router = APIRouter(prefix="/api/public/ai", tags=["public-ai"])
 log = logging.getLogger("public.ai")
+settings = get_settings()
 
 AUDIT_FILE = os.environ.get("PUBLIC_AI_AUDIT_FILE", "/tmp/public_ai_audit.log")
 ANON_COOKIE = "learn_anon_ai"
@@ -166,7 +167,7 @@ def _set_cookie(response: Response, sid: str):
     response.set_cookie(
         key=ANON_COOKIE, value=sid,
         max_age=SESSION_TTL, path="/",
-        httponly=True, samesite="lax", secure=False,
+        httponly=True, samesite="lax", secure=settings.COOKIE_SECURE,
     )
 
 

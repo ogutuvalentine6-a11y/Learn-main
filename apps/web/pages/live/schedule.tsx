@@ -25,24 +25,48 @@ export default function ScheduleLive() {
   }, [router]);
 
   async function submit() {
-    if (!form.title || !form.scheduledAt) return setMsg("Title and time required");
-    setBusy(true);
-    const res = await fetch("/api/live/sessions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...form,
-        courseId: form.courseId || null,
-        scheduledAt: new Date(form.scheduledAt).toISOString(),
-      }),
-    });
-    setBusy(false);
-    if (!res.ok) {
-      const b = await res.json();
-      return setMsg(b.error || "Failed");
+    if (!form.title.trim() || !form.scheduledAt) {
+      setMsg("Title and time required");
+      return;
     }
-    const created = await res.json();
-    router.push(`/live/sessions/${created._id}/manage`);
+
+    const scheduledDate = new Date(form.scheduledAt);
+    if (Number.isNaN(scheduledDate.getTime())) {
+      setMsg("Please select a valid session date and time.");
+      return;
+    }
+
+    setBusy(true);
+    setMsg(null);
+
+    try {
+      const res = await fetch("/api/live/sessions", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          title: form.title.trim(),
+          courseId: form.courseId || null,
+          scheduledAt: scheduledDate.toISOString(),
+        }),
+      });
+
+      const body = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setMsg(body.detail || body.error || "Failed to schedule session.");
+        return;
+      }
+
+      // No /manage page exists yet; return to the live sessions list.
+      await router.push("/live");
+    } catch (error) {
+      console.error("Unable to schedule live session:", error);
+      setMsg("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (!me) return null;

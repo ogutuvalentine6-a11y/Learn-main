@@ -36,7 +36,7 @@ function titleFromPath(pathname: string): string {
 
 function DefaultFooter() {
   return (
-    <footer className="hidden md:block bg-footer text-white/80 text-sm">
+    <footer className="block bg-footer text-white/80 text-sm pb-20 md:pb-0">
       <div className="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
         <span>© {new Date().getFullYear()} Learn</span>
         <nav className="flex gap-6">
@@ -87,7 +87,7 @@ export function AppShell({
   const showFooter = footer !== false;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="flex min-h-screen flex-col bg-bg text-fg">
       {/* Desktop sidebar */}
       <aside className="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:w-64 border-r border-border bg-surface">
         <div className="h-16 flex items-center px-5 border-b border-border">
@@ -160,7 +160,7 @@ export function AppShell({
       )}
 
       {/* Content column — bg variant applied here (sidebar stays white) */}
-      <div className={"md:pl-64 " + bgClass}>
+      <div className={"flex min-h-screen flex-1 flex-col md:pl-64 " + bgClass}>
         <header className="sticky top-0 z-30 h-16 bg-surface/90 backdrop-blur border-b border-border flex items-center px-4 gap-3">
           <button
             type="button"
@@ -174,7 +174,7 @@ export function AppShell({
           {headerRight}
         </header>
 
-        <main className="max-w-7xl mx-auto p-4 sm:p-6 pb-24 md:pb-6">
+        <main className="max-w-7xl mx-auto flex-1 p-4 sm:p-6 pb-24 md:pb-6">
           {children}
         </main>
 

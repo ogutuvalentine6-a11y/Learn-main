@@ -115,3 +115,77 @@ async def test_host_can_view_attendance_report(
     assert report.status_code == 200, report.text
     assert len(report.json()) == 1
     assert report.json()[0]["userRole"] == "student"
+
+
+async def test_unpaid_student_cannot_view_or_join_course_session(
+    admin_client, student_client, sample_course,
+):
+    session = await _create_session(
+        admin_client,
+        courseId=sample_course["_id"],
+    )
+
+    viewed = await student_client.get(
+        f"/api/live/sessions/{session['_id']}"
+    )
+    assert viewed.status_code == 403
+
+    joined = await student_client.post(
+        f"/api/live/sessions/{session['_id']}/join"
+    )
+    assert joined.status_code == 403
+
+
+async def test_student_enrolled_in_different_course_cannot_access_session(
+    admin_client, student_client, student_user, sample_course, db,
+):
+    from bson import ObjectId
+
+    other_course_id = ObjectId()
+
+    await db.enrollments.insert_one({
+        "studentId": ObjectId(student_user["_id"]),
+        "courseId": other_course_id,
+        "paymentStatus": "paid",
+    })
+
+    session = await _create_session(
+        admin_client,
+        courseId=sample_course["_id"],
+    )
+
+    viewed = await student_client.get(
+        f"/api/live/sessions/{session['_id']}"
+    )
+    assert viewed.status_code == 403
+
+    joined = await student_client.post(
+        f"/api/live/sessions/{session['_id']}/join"
+    )
+    assert joined.status_code == 403
+
+
+async def test_staff_assigned_to_different_course_cannot_access_session(
+    admin_client, staff_client, staff_user, sample_course, db,
+):
+    from bson import ObjectId
+
+    await db.staffassignments.insert_one({
+        "staffId": ObjectId(staff_user["_id"]),
+        "courseId": ObjectId(),
+    })
+
+    session = await _create_session(
+        admin_client,
+        courseId=sample_course["_id"],
+    )
+
+    viewed = await staff_client.get(
+        f"/api/live/sessions/{session['_id']}"
+    )
+    assert viewed.status_code == 403
+
+    joined = await staff_client.post(
+        f"/api/live/sessions/{session['_id']}/join"
+    )
+    assert joined.status_code == 403

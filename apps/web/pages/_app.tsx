@@ -12,7 +12,6 @@ import {
   DollarIcon, ShieldIcon, VideoIcon,
 } from "@/components/layout/icons";
 import "@/app/globals.css";
-import { QuickAccess } from "@/components/QuickAccess";
 import { HeaderActions } from "@/components/HeaderActions";
 import FooterMega from "@/components/FooterMega";
 import "katex/dist/katex.min.css";
@@ -130,7 +129,6 @@ export default function App({ Component, pageProps }: AppProps) {
         <Component {...pageProps} />
       )}
       <HeaderActions />
-      <QuickAccess />
       <Toaster position="top-right" />
       <InstallPrompt />
       <PublicAIAssistant />

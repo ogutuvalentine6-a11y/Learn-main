@@ -1,10 +1,10 @@
 /**
  * Minimal API helper for new pages.
  * Does not touch existing lib/auth.ts, lib/mongodb.ts, etc.
- * Base URL comes from NEXT_PUBLIC_API_BASE_URL (.env.local) with localhost fallback.
+ * Base URL uses same-origin requests by default; local overrides remain supported.
  */
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 export async function apiFetch<T = unknown>(
   path: string,
@@ -13,13 +13,13 @@ export async function apiFetch<T = unknown>(
   const headers = new Headers(init.headers);
   headers.set("Content-Type", "application/json");
 
-  // Reuse existing session cookie if present
-  if (typeof document !== "undefined") {
-    const cookie = document.cookie;
-    if (cookie) headers.set("Cookie", cookie);
-  }
-
-  const res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
+  // Browser JavaScript cannot set the Cookie header directly.
+  // Let the browser send the HTTP-only session cookie.
+  const res = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers,
+    credentials: init.credentials ?? "include",
+  });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     throw new Error(`${res.status} ${res.statusText}${text ? " — " + text.slice(0, 200) : ""}`);

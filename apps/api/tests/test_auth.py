@@ -217,3 +217,81 @@ async def test_logout_clears_cookie(student_client):
     # After logout, /me should 401
     r2 = await student_client.get("/api/auth-me")
     assert r2.status_code == 401
+
+
+async def test_authenticated_session_without_expiry_is_denied(
+    student_client, student_user, db
+):
+    from bson import ObjectId
+    from app.core.security import decode_token
+
+    token = student_client.cookies.get("token")
+    payload = decode_token(token) if token else None
+    assert payload and payload.get("sid")
+
+    await db.auth_sessions.update_one(
+        {
+            "sessionId": payload["sid"],
+            "userId": ObjectId(student_user["_id"]),
+        },
+        {"$unset": {"expiresAt": ""}},
+    )
+
+    response = await student_client.get("/api/auth-me")
+    assert response.status_code == 401
+
+
+async def test_mfa_login_without_expiry_is_denied_and_revoked(
+    client, student_user, db
+):
+    from bson import ObjectId
+    from app.core.security import create_session_id
+
+    sid = create_session_id()
+    await db.auth_sessions.insert_one({
+        "sessionId": sid,
+        "userId": ObjectId(student_user["_id"]),
+        "createdAt": __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc
+        ),
+        "revokedAt": None,
+        "mfaPending": True,
+        "mfaVerified": False,
+    })
+
+    response = await client.post(
+        "/api/auth-mfa/login",
+        json={"pendingSessionId": sid, "code": "123456"},
+    )
+
+    assert response.status_code == 401
+    session = await db.auth_sessions.find_one({"sessionId": sid})
+    assert session["revokedAt"] is not None
+
+
+async def test_mfa_recovery_without_expiry_is_denied_and_revoked(
+    client, student_user, db
+):
+    from bson import ObjectId
+    from app.core.security import create_session_id
+
+    sid = create_session_id()
+    await db.auth_sessions.insert_one({
+        "sessionId": sid,
+        "userId": ObjectId(student_user["_id"]),
+        "createdAt": __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc
+        ),
+        "revokedAt": None,
+        "mfaPending": True,
+        "mfaVerified": False,
+    })
+
+    response = await client.post(
+        "/api/auth-mfa/recover-login",
+        json={"pendingSessionId": sid, "recoveryCode": "ABCDEF1234"},
+    )
+
+    assert response.status_code == 401
+    session = await db.auth_sessions.find_one({"sessionId": sid})
+    assert session["revokedAt"] is not None

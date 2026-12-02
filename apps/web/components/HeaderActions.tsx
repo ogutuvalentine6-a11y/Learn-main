@@ -8,7 +8,7 @@ interface Me {
   email?: string;
 }
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 export function HeaderActions() {
   const [user, setUser] = useState<Me | null>(null);
@@ -16,7 +16,7 @@ export function HeaderActions() {
 
   useEffect(() => {
     let cancel = false;
-    fetch(`${API}/api/auth/me`, { credentials: "include" })
+    fetch(`${API}/api/auth-me`, { credentials: "include" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
       .then((d) => { if (!cancel) { setUser(d); setReady(true); } });
